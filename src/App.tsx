@@ -73,20 +73,36 @@ export default function App() {
     }
     if (!pending) return;
 
+    const userId = session.user.id;
+    const clearMarker = () => {
+      try {
+        localStorage.removeItem("ertegi_privacy_consent_pending");
+      } catch {
+        // ignore
+      }
+    };
+    // The consent time is written once (DB trigger profiles_guard, migration
+    // 20261111000000_db_hardening): a returning Google user who already agreed
+    // keeps the original time, and the marker is cleared all the same.
     supabase
       .from("profiles")
       .update({ agreed_to_privacy_policy: true, privacy_agreed_at: new Date().toISOString() })
-      .eq("id", session.user.id)
+      .eq("id", userId)
+      .is("privacy_agreed_at", null)
       .select("id")
       .then(({ data, error }) => {
         // Keep the marker until the consent is really on the profile, so the
         // next visit tries again instead of losing it.
-        if (error || !data?.length) return;
-        try {
-          localStorage.removeItem("ertegi_privacy_consent_pending");
-        } catch {
-          // ignore
-        }
+        if (error) return;
+        if (data?.length) return clearMarker();
+        supabase
+          .from("profiles")
+          .select("privacy_agreed_at")
+          .eq("id", userId)
+          .maybeSingle()
+          .then(({ data: row, error: readError }) => {
+            if (!readError && row?.privacy_agreed_at) clearMarker();
+          });
       });
   }, [session]);
 
