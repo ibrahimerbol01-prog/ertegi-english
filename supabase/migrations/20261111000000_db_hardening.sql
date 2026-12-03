@@ -1,6 +1,11 @@
 -- DB hardening from the 09.11.2026 security audit. NOT applied to production yet:
 -- run on a Supabase branch first, then apply after the pitch.
 -- Everything here is a narrowing of rights; RLS policies stay as they are.
+-- Before running: supabase/checks/db_hardening_precheck.sql (every row must say ok).
+-- One transaction: if any statement fails, nothing is applied.
+-- After running: supabase/checks/db_hardening_postcheck.sql.
+
+begin;
 
 -- 1. anon never needs table rights: signed-out visitors use only SECURITY DEFINER RPCs.
 revoke all on all tables in schema public from anon;
@@ -52,3 +57,5 @@ create policy "profiles: update own" on public.profiles
   for update to authenticated
   using (auth.uid() = id)
   with check (auth.uid() = id);
+
+commit;
