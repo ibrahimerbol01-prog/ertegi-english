@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite'
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 
 /* Search discoverability (docs/seo.md). One plugin, so the address of the site is set in one place:
    VITE_SITE_URL (default: the vercel.app address). The ordinary site gets a canonical link, Open Graph
@@ -60,8 +60,12 @@ export function seoPlugin(opts: { research: boolean; siteUrl?: string; google?: 
     '<p>Қазақ ертегілері мен аңыздары арқылы ағылшын тілін үйрен: A1-ден C1-ге дейінгі бес деңгейдегі әңгімелер, сөздік, квиздер және айтылым жаттығулары. Қосымша жұмыс істеуі үшін JavaScript қосу керек.</p>' +
     '<p>Learn English through Kazakh folk tales: stories at five levels (A1–C1), vocabulary, quizzes and pronunciation practice. Please enable JavaScript to use the app.</p></main></noscript>'
 
+  let outDir = join(process.cwd(), 'dist')
   return {
     name: 'ertegi-seo',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
     transformIndexHtml(html) {
       let out = html
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
@@ -74,7 +78,7 @@ export function seoPlugin(opts: { research: boolean; siteUrl?: string; google?: 
     },
     closeBundle() {
       // Written after Vite copied public/: this is the only robots.txt and sitemap.xml of the build.
-      const dir = join(process.cwd(), 'dist')
+      const dir = outDir
       mkdirSync(dir, { recursive: true })
       writeFileSync(
         join(dir, 'robots.txt'),
