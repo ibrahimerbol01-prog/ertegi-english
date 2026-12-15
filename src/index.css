@@ -1,60 +1,64 @@
 @import "tailwindcss";
 
-/* Ertegi "modern nomad" tokens.
-   Apple: light sand canvas, white cards, frosted bars, large titles.
-   Duolingo: saturated colours, chunky 3D buttons and tiles, learning path.
-   Nomad: kiiz felt cream, Kazakh sky blue, altyn sun, felt red, jade;
-   qoşqar müiız ornaments as accents only. Use these instead of raw hex. */
+/* Ertegi brand tokens ("steppe zine", the same as the RKNP presentation, 15.12.2026):
+   warm paper, near-black ink, pomegranate (ember) for the brand and the one main
+   action, altyn gold for rewards and the selected word, a muted steppe teal (sky)
+   for audio and links, jade = right, vermilion rose = wrong (always with ✕ and text).
+   Flat, quiet surfaces; colour carries meaning, not decoration.
+   Token names are kept from earlier versions so the code needs no rename; use these
+   instead of raw hex. docs/design-system.md has the rules. */
 @theme static {
-  --color-sand: #FBF6EE;         /* page background (kiiz felt) */
-  --color-sand-2: #F3EADB;       /* grouped background, tracks, inputs */
-  --color-sand-3: #E9DDC7;       /* pressed / disabled */
-  --color-card: #FFFFFF;         /* cards, sheets */
-  --color-line: #E8DECB;         /* hairlines and tile borders */
-  --color-line-2: #D9CBB0;       /* 3D tile bottom edge */
+  --color-sand: #F7F3EC;         /* page background (kiiz felt) */
+  --color-sand-2: #EEE8DE;       /* grouped background, tracks, inputs */
+  --color-sand-3: #E2DACC;       /* pressed / disabled */
+  --color-card: #FFFDF9;         /* cards, sheets */
+  --color-line: #E5DDD0;         /* hairlines and tile borders */
+  --color-line-2: #D3C8B6;       /* 3D tile bottom edge */
 
-  --color-ink: #1C2333;          /* primary text */
-  --color-ink-2: #5E6573;        /* secondary text */
-  --color-ink-3: #5F6570;        /* tertiary text; 4.5:1+ on sand and sand-2 (WCAG AA) */
+  --color-ink: #1E1C19;          /* primary text */
+  --color-ink-2: #57524A;        /* secondary text */
+  --color-ink-3: #5B554C;        /* tertiary text; 4.5:1+ on sand and sand-2 (WCAG AA) */
 
-  --color-sky: #12A3C6;          /* primary action (Kazakh flag blue) */
-  --color-sky-deep: #0B7E9A;     /* 3D edge, pressed */
-  --color-sky-soft: #E1F4F9;     /* selected tint */
-  --color-sky-ink: #075F75;      /* sky text on sand and glass (6.7:1); sky-deep is 4.4:1 there */
+  --color-sky: #2F6F73;          /* primary action (Kazakh flag blue) */
+  --color-sky-deep: #255A5E;     /* 3D edge, pressed */
+  --color-sky-soft: #E4EFEE;     /* selected tint */
+  --color-sky-ink: #1D4C50;      /* sky text on sand and glass (6.7:1); sky-deep is 4.4:1 there */
 
-  --color-sun: #FFB81F;          /* XP, rewards, highlight */
-  --color-sun-deep: #D98E00;
-  --color-sun-soft: #FFF2D2;
+  --color-sun: #D9A441;          /* XP, rewards, highlight */
+  --color-sun-deep: #A8761C;
+  --color-sun-soft: #F6EBD3;
 
-  --color-felt: #E4572E;         /* hearts, streak, errors */
-  --color-felt-deep: #B53D1A;
-  --color-felt-soft: #FDE6DE;
+  --color-felt: #B5462B;         /* hearts, streak, errors */
+  --color-felt-deep: #8C341F;
+  --color-felt-soft: #F6E2DA;
 
-  --color-jade: #22B07D;         /* correct, success, continue */
-  --color-jade-deep: #178A60;
-  --color-jade-soft: #DDF5EA;
+  --color-jade: #2F8A63;         /* correct, success, continue */
+  --color-jade-deep: #23704F;
+  --color-jade-soft: #E2F1E8;
 
   /* Shanyraq 2.0 (docs/design-system.md): ember = brand and the one main action, rose = errors. */
-  --color-ember: #C2410C;        /* main action fill; white label 5.18:1 */
-  --color-ember-deep: #8F2F08;   /* 3D edge of the main action */
-  --color-ember-ink: #B93A12;    /* orange text on sand and white (5.7:1) */
-  --color-ember-soft: #FFE9E1;   /* active tab, icon wells */
-  --color-rose: #B42335;         /* errors: border, fill with white (6.5:1) */
-  --color-rose-ink: #8E1B29;     /* error text on rose-soft */
-  --color-rose-soft: #FDECEE;    /* wrong-answer background */
-  --color-jade-ink: #157A56;     /* correct / "I know it" text and fill with white (5.32:1) */
-  --color-sun-hl: #FFE7A3;       /* selected word in the reader */
-  --color-word-learning: #8A5A00; /* "learning" word chip text on sun-soft */
-  --color-word-known: #0F5E42;   /* "known" word chip text on jade-soft */
+  --color-ember: #9E1B32;        /* main action fill; white label 5.18:1 */
+  --color-ember-deep: #741224;   /* 3D edge of the main action */
+  --color-ember-ink: #8E1A2E;    /* orange text on sand and white (5.7:1) */
+  --color-ember-soft: #F5E3E5;   /* active tab, icon wells */
+  --color-rose: #C2412D;         /* errors: border, fill with white (6.5:1) */
+  --color-rose-ink: #8F2A1D;     /* error text on rose-soft */
+  --color-rose-soft: #FBE9E5;    /* wrong-answer background */
+  --color-jade-ink: #1E6A4A;     /* correct / "I know it" text and fill with white (5.32:1) */
+  --color-sun-hl: #F4DFA6;       /* selected word in the reader */
+  --color-word-learning: #7A5410; /* "learning" word chip text on sun-soft */
+  --color-word-known: #1E6A4A;   /* "known" word chip text on jade-soft */
 
-  --color-night: #1F2B4D;        /* hero story cards (steppe night) */
-  --color-night-2: #2B3B66;
+  --color-night: #26231E;        /* hero story cards (steppe night) */
+  --color-night-2: #3A342C;
 
-  --font-display: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  /* UI and body: Golos Text. Display (large titles, tale titles): Cormorant Garamond, the storybook face of the brand. */
+  --font-display: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
-  --radius-tile: 16px;
-  --radius-card: 24px;
+  --radius-tile: 14px;
+  --radius-card: 20px;
 }
 
 @layer base {
@@ -62,7 +66,7 @@
     color-scheme: light;
     /* Depth tokens. Shadows are warm umber (between ink and sun-deep), never grey or black,
        and plain rgb() so an old WebView without color-mix() still draws them. */
-    --shadow-rgb: 82 58 24;
+    --shadow-rgb: 60 45 25;
     --elev-1: 0 1px 1px rgb(var(--shadow-rgb) / 0.05), 0 6px 12px -10px rgb(var(--shadow-rgb) / 0.35);
     --elev-2: 0 1px 2px rgb(var(--shadow-rgb) / 0.05), 0 4px 10px -4px rgb(var(--shadow-rgb) / 0.07), 0 16px 32px -18px rgb(var(--shadow-rgb) / 0.24);
     --elev-press: 0 1px 2px rgb(var(--shadow-rgb) / 0.06);
@@ -91,83 +95,85 @@
   .font-display { font-family: var(--font-display); }
   .font-body { font-family: var(--font-sans); }
 
-  /* Apple large title and small caps label */
+  /* Large title in the storybook serif; small caps label in the brand colour. */
   .large-title {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 30px;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
     color: var(--color-ink);
   }
+  .font-serif { font-family: var(--font-serif); }
+
   .eyebrow {
-    font-family: var(--font-display);
-    font-weight: 800;
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: 12px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-ink-2);
+    color: var(--color-ember-ink);
   }
 
-  /* Apple card: white, soft shadow, hairline */
+  /* Card: paper white, hairline, a shadow you feel more than see. */
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    box-shadow: var(--elev-2);
+    box-shadow: var(--elev-1);
   }
 
-  /* Duolingo tile: 2px border with a thicker bottom edge, presses down */
+  /* Tile: a quiet selectable surface; pressing scales it a little. */
   .tile {
     background: var(--color-card);
-    border: 2px solid var(--color-line);
-    border-bottom-width: 4px;
+    border: 1.5px solid var(--color-line);
     border-radius: var(--radius-tile);
     box-shadow: var(--elev-1);
     transition: transform var(--press-ms) ease, box-shadow var(--press-ms) ease, border-color 0.15s ease, background-color 0.15s ease;
   }
-  .tile:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; box-shadow: var(--elev-press); }
+  .tile:active:not(:disabled) { transform: scale(0.985); box-shadow: var(--elev-press); }
   .tile-selected { background: var(--color-sky-soft); border-color: var(--color-sky); color: var(--color-sky-ink); }
-  .tile-correct { background: var(--color-jade-soft); border-color: var(--color-jade); color: #0F6E4B; }
+  .tile-correct { background: var(--color-jade-soft); border-color: var(--color-jade); color: var(--color-jade-ink); }
   .tile-wrong { background: var(--color-rose-soft); border-color: var(--color-rose); color: var(--color-rose-ink); }
 
-  /* Duolingo 3D button. Colour comes from a modifier. */
-  /* Fills are one step deeper than the brand tokens so white labels keep 4.5:1 (WCAG AA). */
+  /* Button: flat fill, one quiet shadow. The default is the brand action (pomegranate);
+     every fill keeps a white label at 4.5:1 or more (WCAG AA). */
   .btn {
-    --b: var(--color-sky-deep);
-    --e: var(--color-sky-ink);
+    --b: var(--color-ember);
     --f: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 50px;
-    padding: 0 20px;
+    min-height: 52px;
+    padding: 0 22px;
     border-radius: var(--radius-tile);
-    background: var(--btn-sheen), var(--b);
+    background: var(--b);
     color: var(--f);
-    /* Light top edge, the 3D bottom edge, then a soft warm shadow under the edge. */
-    box-shadow: var(--edge-light), 0 4px 0 var(--e), 0 10px 16px -10px rgb(var(--shadow-rgb) / 0.5);
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 17px;
-    letter-spacing: 0;
-    transition: transform var(--press-ms) ease, box-shadow var(--press-ms) ease, filter 0.15s ease;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 1px 2px rgb(var(--shadow-rgb) / 0.20), 0 6px 14px -8px rgb(var(--shadow-rgb) / 0.35);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.005em;
+    transition: transform var(--press-ms) ease, box-shadow var(--press-ms) ease, filter 0.15s ease, background-color 0.15s ease;
     user-select: none;
   }
-  .btn:hover:not(:disabled) { filter: brightness(1.05); }
-  .btn:active:not(:disabled) { transform: translateY(3px) scale(var(--press-scale)); box-shadow: var(--edge-light), 0 1px 0 var(--e), var(--elev-press); }
-  .btn:disabled { --b: var(--color-sand-3); --e: var(--color-line-2); --f: var(--color-ink-3); background: var(--b); box-shadow: 0 4px 0 var(--e); cursor: not-allowed; }
-  .btn-sun { --b: var(--color-sun); --e: var(--color-sun-deep); --f: var(--color-ink); }
-  .btn-jade { --b: #15805A; --e: #0F6446; }
-  .btn-felt { --b: #C4441E; --e: #973213; }
-  .btn-ember { --b: var(--color-ember); --e: var(--color-ember-deep); }
-  .btn-rose { --b: var(--color-rose); --e: var(--color-rose-ink); }
-  .btn-night { --b: var(--color-night); --e: #121a31; }
+  .btn:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn:active:not(:disabled) { transform: scale(var(--press-scale)); box-shadow: var(--elev-press); }
+  .btn:disabled { --b: var(--color-sand-3); --f: var(--color-ink-3); box-shadow: none; cursor: not-allowed; }
+  .btn-sun { --b: var(--color-sun); --f: var(--color-ink); }
+  .btn-jade { --b: var(--color-jade-deep); }
+  .btn-felt { --b: var(--color-felt); }
+  .btn-ember { --b: var(--color-ember); }
+  .btn-rose { --b: var(--color-rose); }
+  .btn-night { --b: var(--color-night); }
   .btn-ghost {
-    --b: var(--color-card); --e: var(--color-line-2); --f: var(--color-sky-deep);
-    border: 2px solid var(--color-line);
+    --b: var(--color-card); --f: var(--color-ink);
+    border: 1.5px solid var(--color-line-2);
+    box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.08);
   }
+  .btn-ghost:hover:not(:disabled) { filter: none; background: var(--color-sand); }
   .btn-sm { min-height: 44px; padding: 0 14px; font-size: 15px; }
 
   /* Pill chip for stats and labels */
@@ -352,11 +358,22 @@
    (sun 2.7:1, sky 3:1, felt 3.7:1, jade 2.8:1 on white). These rules sit
    outside Tailwind's layers, so they win over the generated utilities and
    every `text-*` use gets the darker, readable shade at once. */
-.text-sun-deep { color: #9A6200; }
+.text-sun-deep { color: #7A5410; }
 .text-sky { color: var(--color-sky-deep); }
 /* The -deep tones are also used as text on their pale tints (selected, correct). */
-.text-sky-deep { color: #09718B; }
-.text-jade-deep { color: #0F6E4B; }
-.text-felt { color: #C4441E; }
-.text-jade { color: #147A55; }
+.text-sky-deep { color: var(--color-sky-ink); }
+.text-jade-deep { color: var(--color-jade-ink); }
+.text-felt { color: var(--color-felt-deep); }
+.text-jade { color: var(--color-jade-ink); }
 
+/* Outside the layers on purpose: it must win over the Tailwind font utilities. */
+/* Type rule: display headings (h1-h3) from 22 px up are set in the storybook serif;
+   everything else in the display style (list titles, buttons, counts) stays in Golos,
+   never heavier than 700. Counts stay in Golos on purpose: the serif figures are too light. */
+:is(h1, h2, h3).font-display:is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-\[22px\], .text-\[24px\], .text-\[26px\], .text-\[28px\], .text-\[30px\], .text-\[32px\], .text-\[36px\], .text-\[40px\], .text-\[44px\]) {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  font-variant-numeric: lining-nums; /* full-height figures: counts must read at a glance */
+}
+.font-display:is(.font-black, .font-extrabold) { font-weight: 700; }

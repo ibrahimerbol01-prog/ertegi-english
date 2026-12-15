@@ -104,26 +104,12 @@ export const OrnamentFrame = ({ className = "text-sun-deep/40", size = "w-7 h-7"
   </div>
 );
 
-/* Page background: warm kiiz sand with a very faint repeating horn
-   lattice. Sits behind every authenticated tab and the auth screen. */
+/* Page background: plain warm paper. Sits behind every authenticated tab and the auth screen. */
 export const SteppeBackground = () => {
-  const id = useId();
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none" style={{ zIndex: 0 }} aria-hidden="true">
       <div className="absolute inset-0 bg-sand" />
-      <svg className="absolute inset-0 w-full h-full text-sun-deep" style={{ opacity: 0.045 }}>
-        <defs>
-          <pattern id={id} width="96" height="96" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <g transform="translate(16 8)"><path d={HORN_PATH} /></g>
-              <g transform="translate(-32 88) scale(1 -1)"><path d={HORN_PATH} /></g>
-              <g transform="translate(64 88) scale(1 -1)"><path d={HORN_PATH} /></g>
-            </g>
-            <path d="M48 52 L54 58 L48 64 L42 58 Z" fill="currentColor" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${id})`} />
-      </svg>
+      {/* Plain paper (15.12.2026): the horn lattice was one ornament too many (design audit P2 #14). */}
     </div>
   );
 };
