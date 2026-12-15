@@ -65,7 +65,35 @@ def load_events(rows, study_id):
     return ev, code_of, bad
 
 
-def build(events_rows, assignment_rows, allocation_rows, study_id, allowed_versions=None):
+def load_key(path):
+    """Answer key {item id: answer} from the item bank (src/data/researchTest.json)."""
+    with open(path, encoding="utf-8") as f:
+        bank = json.load(f)
+    return {it["id"]: it["answer"] for it in bank.get("items", []) if "id" in it and "answer" in it}
+
+
+def score(e, key, tally):
+    """Correctness of one test_answer. Without a key: what the browser sent.
+    With a key: recomputed from the chosen option, so a changed client or a
+    forged event cannot raise a score; disagreements are counted."""
+    r = e["res"]
+    sent = r.get("correct")
+    if key is None:
+        return sent
+    if e["object_id"] not in key:
+        tally["answers_item_not_in_key"] += 1
+        return sent
+    choice = r.get("choice")
+    if choice is None:
+        tally["answers_without_choice"] += 1
+        return sent
+    right = int(choice == key[e["object_id"]])
+    if sent is not None and int(sent) != right:
+        tally["answers_rescored"] += 1
+    return right
+
+
+def build(events_rows, assignment_rows, allocation_rows, study_id, allowed_versions=None, key=None):
     ev, code_of, bad = load_events(events_rows, study_id)
     cond = {(a["code"], a["story_id"]): a["condition"].strip().upper() for a in assignment_rows}
     pos_given = {(a["code"], a["story_id"]): a.get("position") for a in assignment_rows}
@@ -79,6 +107,7 @@ def build(events_rows, assignment_rows, allocation_rows, study_id, allowed_versi
         evs.sort(key=lambda e: e["occurred_at"])
 
     words, students = [], []
+    tally = defaultdict(int)
     for code, evs in sorted(by_code.items()):
         # First answer per item and timepoint wins (an item is answered once; a repeat would be a client replay).
         ans = {}
@@ -124,7 +153,7 @@ def build(events_rows, assignment_rows, allocation_rows, study_id, allowed_versi
             if r.get("pseudo"):
                 continue
             items.setdefault(iid, {"story_id": e["story_id"], "word": (r.get("word") or "").lower(), "format": r.get("format")})
-            items[iid][tp] = r.get("correct")
+            items[iid][tp] = score(e, key, tally)
             items[iid]["form_" + tp] = r.get("form")
         # A word is one row: pool its meaning items across forms (A/B items of the same word share the word).
         agg = {}
@@ -162,6 +191,8 @@ def build(events_rows, assignment_rows, allocation_rows, study_id, allowed_versi
         ("version_mismatch", sum(1 - s["version_ok"] for s in st)),
         ("students_without_assignment", sum(1 for w in {x["code"] for x in words if x["folk"] == ""})),
     ]
+    if key is not None:
+        consort += [(k, tally[k]) for k in ("answers_rescored", "answers_item_not_in_key", "answers_without_choice")]
     return words, students, consort
 
 
@@ -186,6 +217,7 @@ def selftest():
         ev.append({"user_id": u, "verb": verb, "object_type": "", "object_id": oid or "", "story_id": story or "", "level": "",
                    "result": json.dumps(res or {}), "occurred_at": t,
                    "context": json.dumps({"research": True, "study_id": sid, "study_code": code, "content_version": "v1", "class_id": cls})})
+    pick = lambda ok: {"choice": "right" if ok else "wrong", "correct": ok}
     for n in range(4):
         u, code = f"u{n}", f"ERT-{1000 + n}"
         alloc.append({"code": code, "sequence": "AB"})
@@ -195,7 +227,7 @@ def selftest():
             if n == 3 and tp == "delayed":
                 continue  # dropout
             for s in tales:
-                add(u, code, "test_answer", base + "0" + str(tales.index(s)), s, f"{s}-w", {"timepoint": tp, "format": "meaning", "form": "A", "word": f"{s}word", "correct": rnd.randint(0, 1)})
+                add(u, code, "test_answer", base + "0" + str(tales.index(s)), s, f"{s}-w", {"timepoint": tp, "format": "meaning", "form": "A", "word": f"{s}word", **pick(rnd.randint(0, 1))})
             add(u, code, "test_answer", base + "05", tales[0], "pseudo1", {"timepoint": tp, "format": "recognition", "pseudo": True, "correct": 1})
             add(u, code, "test_complete", base + "09", None, None, {"timepoint": tp, "form": "A"})
             if tp == "pre":
@@ -215,6 +247,16 @@ def selftest():
     assert {w["folk"] for w in words} <= {0, 1}
     assert all(s["early_exposure"] == 0 for s in students), "story_open came after pretest"
     assert next(w for w in words if w["code"] == "ERT-1000" and w["story_id"] == "t1")["taps"] == 1
+    # With the answer key: the same scores, then a forged answer (wrong choice sent as correct) is scored 0.
+    key = {"t1-w": "right", "t2-w": "right", "pseudo1": "no"}
+    w2, _, c2 = build(ev, assign, alloc, sid, allowed_versions=["v1"], key=key)
+    assert [w["known_pre"] for w in w2] == [w["known_pre"] for w in words] and dict(c2)["answers_rescored"] == 0, c2
+    forged = [dict(e) for e in ev]
+    i = next(i for i, e in enumerate(forged) if e["user_id"] == "u1" and e["object_id"] == "t1-w" and '"pre"' in e["result"])
+    forged[i]["result"] = json.dumps({**json.loads(forged[i]["result"]), "choice": "wrong", "correct": 1})
+    w3, _, c3 = build(forged, assign, alloc, sid, allowed_versions=["v1"], key=key)
+    assert next(w for w in w3 if w["code"] == "ERT-1001" and w["story_id"] == "t1")["known_pre"] == 0, "forged answer kept"
+    assert dict(c3)["answers_rescored"] == 1, c3
     d = tempfile.mkdtemp()
     write_csv(os.path.join(d, "words.csv"), words)
     print("selftest ok:", c)
@@ -225,6 +267,7 @@ def main():
     p.add_argument("--events"); p.add_argument("--assignment"); p.add_argument("--allocation")
     p.add_argument("--study-id"); p.add_argument("--out", default="out")
     p.add_argument("--content-versions", help="comma-separated allowed content_version values")
+    p.add_argument("--key", help="item bank JSON (src/data/researchTest.json): rescore answers from the chosen option")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
     if a.selftest:
@@ -233,7 +276,8 @@ def main():
         if not getattr(a, k):
             p.error(f"--{k.replace('_', '-')} is required")
     words, students, consort = build(read_csv(a.events), read_csv(a.assignment), read_csv(a.allocation), a.study_id,
-                                     a.content_versions.split(",") if a.content_versions else None)
+                                     a.content_versions.split(",") if a.content_versions else None,
+                                     load_key(a.key) if a.key else None)
     os.makedirs(a.out, exist_ok=True)
     write_csv(os.path.join(a.out, "words.csv"), words)
     write_csv(os.path.join(a.out, "students.csv"), students)

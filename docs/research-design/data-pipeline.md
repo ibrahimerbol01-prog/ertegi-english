@@ -7,7 +7,8 @@
 1. В Supabase SQL Editor выгрузить события исследования в CSV:
    `select user_id, verb, object_type, object_id, story_id, level, result, context, occurred_at from learning_events where context->>'research' = 'true' and context->>'study_id' = 'ertegi-stage0-2027';`
 2. Положить рядом `allocation.csv` (выход `scripts/study-codes.mjs`) и `assignment.csv` (`code,story_id,condition[,position]`, F = фольклор, C = контроль; план рандомизации, приложение его не пишет).
-3. `python3 -I scripts/study-dataset.py --events events.csv --assignment assignment.csv --allocation allocation.csv --study-id ertegi-stage0-2027 --content-versions <даты через запятую> --out out/`
+3. `python3 -I scripts/study-dataset.py --events events.csv --assignment assignment.csv --allocation allocation.csv --study-id ertegi-stage0-2027 --content-versions <даты через запятую> --key src/data/researchTest.json --out out/`
+   `--key` пересчитывает правильность каждого ответа по выбранному варианту (`choice`) и ключу банка пунктов, а не берёт `correct`, присланный браузером. В `consort.csv` появляются строки `answers_rescored` (браузер и ключ разошлись; ожидается 0, иначе разобраться до анализа), `answers_item_not_in_key` и `answers_without_choice` (для них остаётся значение браузера).
 4. Проверка самого скрипта: `python3 -I scripts/study-dataset.py --selftest` (синтетика, только для проверки; эти числа нигде не использовать).
 
 Выгрузки с кодами и таблица «код → ученик» хранятся только у ответственного исследователя, не в репозитории (`research-evidence.md`, 9.2).
