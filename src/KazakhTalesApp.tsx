@@ -21,6 +21,8 @@ const FlashcardsScreen = lazy(() => loadWords().then((m) => ({ default: m.Flashc
 // research build gets no chunk (__ERTEGI_RESEARCH__ is a build-time literal).
 const PracticeWordsOverview = __ERTEGI_RESEARCH__ ? null : lazy(() => import("./components/PracticeWordsOverview").then((m) => ({ default: m.PracticeWordsOverview })));
 const MatchingGame = lazy(() => loadWords().then((m) => ({ default: m.MatchingGame })));
+// «Тыңда да жаз» (listen & type), ordinary site only.
+const ListenTypeScreen = RESEARCH_MODE ? null : lazy(() => loadWords().then((m) => ({ default: m.ListenTypeScreen })));
 // «Сөздік қоры», ordinary site only (R4); its data is a lazy chunk per level (src/data/wordbank).
 const WordbankScreen = RESEARCH_MODE ? null : lazy(() => import("./components/screens/WordbankScreen"));
 // Nickname and avatar editor, ordinary site only (R4; alias to ProfileEditor.off in the research build).
@@ -759,6 +761,8 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
                   </div>}
                   {!RESEARCH_MODE && WordbankScreen && wordsMode === "bank" ? (
                     <WordbankScreen savedWords={savedWords} onAdd={(w, tr) => handleSaveWord(w, tr, "wordbank")} mode={wordsMode} setMode={setWordsMode} />
+                  ) : !RESEARCH_MODE && ListenTypeScreen && wordsMode === "listen" ? (
+                    <ListenTypeScreen mode={wordsMode} setMode={setWordsMode} startLevel={selectedLevel} />
                   ) : wordsMode === "match" ? (
                     <MatchingGame savedWords={savedWords} onReward={addXp} mode={wordsMode} setMode={setWordsMode} />
                   ) : PracticeWordsOverview && wordsOverview ? (
