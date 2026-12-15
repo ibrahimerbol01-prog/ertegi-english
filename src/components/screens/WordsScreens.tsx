@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { Volume2, Check } from "lucide-react";
+import { useState, useMemo, useRef } from "react";
+import { Volume2, Check, Turtle, Lightbulb } from "lucide-react";
 import { KilimStrip } from "../Ornaments";
 import { safePlayVoice } from "../../utils/voice";
 import type { SavedWord } from "../../types";
@@ -12,12 +12,16 @@ import { MATCH_XP } from "../../research/params";
 import { RESEARCH_MODE } from "../../research/mode";
 import { DICT } from "../../dict";
 import { useLang } from "../../lang";
+import { check, firstLetterHint, LISTEN_LEVELS, listenItems, shuffled, type ListenLevel, type WordMark } from "../../utils/listenType";
 
 /* Words tab switcher shared by flashcards, matching and the wordbank (ordinary site only). */
 export function WordsHeader({ mode, setMode, trailing }: { mode?: string; setMode?: (m: string) => void; trailing?: React.ReactNode }) {
   const tr = useTr();
   const t = DICT[useLang() === "kk" ? "kk" : "en"];
-  const title = mode === "match" ? tr("Жұбын тап", "Find the pair") : mode === "bank" && !RESEARCH_MODE ? t.wbTitle : tr("Карточкалар", "Flashcards");
+  const title = mode === "match" ? tr("Жұбын тап", "Find the pair")
+    : mode === "bank" && !RESEARCH_MODE ? t.wbTitle
+    : mode === "listen" && !RESEARCH_MODE ? tr("Тыңда да жаз", "Listen & type")
+    : tr("Карточкалар", "Flashcards");
   return (
     <>
       <ScreenHeader eyebrow={tr("Сөздік", "Vocabulary")} title={title} trailing={trailing} />
@@ -27,6 +31,8 @@ export function WordsHeader({ mode, setMode, trailing }: { mode?: string; setMod
           <button aria-pressed={mode === "match"} onClick={() => setMode("match")}>{tr("Сәйкестендіру", "Matching")}</button>
           {/* R4: no wordbank in the research build. */}
           {!RESEARCH_MODE && <button aria-pressed={mode === "bank"} onClick={() => setMode("bank")}>{t.wbTab}</button>}
+          {/* Listen & type: ordinary site only, no study target words (src/utils/listenType.ts). */}
+          {!RESEARCH_MODE && <button aria-pressed={mode === "listen"} onClick={() => setMode("listen")}>{tr("Тыңда", "Listen")}</button>}
         </div>
       )}
     </>
@@ -332,6 +338,87 @@ function MatchingRound({ savedWords, onReward, mode, setMode, onNextRound }: Mat
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/* «Тыңда да жаз» / Listen & type: hear one short sentence of a tale, type it.
+   No timer, no lives; hints are a slower replay and the next first letter;
+   after two checks the sentence can be shown. Ordinary site only. */
+export function ListenTypeScreen({ mode, setMode, startLevel }: { mode?: string; setMode?: (m: string) => void; startLevel?: string | null }) {
+  const tr = useTr();
+  const [level, setLevel] = useState<ListenLevel>(LISTEN_LEVELS.includes(startLevel as ListenLevel) ? (startLevel as ListenLevel) : "A1");
+  const [seed] = useState(() => Date.now() % 100000);
+  const items = useMemo(() => shuffled(listenItems(level), seed), [level, seed]);
+  const [index, setIndex] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [marks, setMarks] = useState<WordMark[] | null>(null);
+  const [checks, setChecks] = useState(0);
+  const [shown, setShown] = useState(false);
+  const [done, setDone] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const item = items[index % Math.max(items.length, 1)];
+
+  const reset = () => { setTyped(""); setMarks(null); setChecks(0); setShown(false); setDone(false); };
+  const play = (rate = 1) => item && safePlayVoice(item.text, undefined, rate);
+  const next = () => { reset(); setIndex((i) => i + 1); inputRef.current?.focus(); };
+  const changeLevel = (l: ListenLevel) => { setLevel(l); setIndex(0); reset(); };
+  const submit = () => {
+    if (!item || done) return;
+    const r = check(item.words, typed);
+    setMarks(r.marks);
+    setChecks((c) => c + 1);
+    if (r.done) setDone(true);
+  };
+
+  if (!item) return <div className="animate-pop-in"><WordsHeader mode={mode} setMode={setMode} /><EmptyState text={tr("Бұл деңгейде сөйлем жоқ.", "No sentences at this level.")} /></div>;
+
+  const live = check(item.words, typed).marks;
+  return (
+    <div className="animate-pop-in">
+      <WordsHeader mode={mode} setMode={setMode} trailing={<span className="chip text-ink-2">{(index % items.length) + 1} / {items.length}</span>} />
+      <div className="segmented mb-4" role="group" aria-label={tr("Деңгей", "Level")}>
+        {LISTEN_LEVELS.map((l) => <button key={l} aria-pressed={level === l} onClick={() => changeLevel(l)}>{l}</button>)}
+      </div>
+
+      <div className="flex gap-2 mb-4">
+        <button className="btn flex-1" onClick={() => play(1)}><Volume2 className="w-4 h-4" /> {tr("Тыңдау", "Listen")}</button>
+        <button className="btn btn-ghost" onClick={() => play(0.7)} aria-label={tr("Баяу тыңдау", "Listen slowly")}><Turtle className="w-4 h-4" /> {tr("Баяу", "Slow")}</button>
+      </div>
+
+      {/* One slot per word, one dash per letter; typed letters fill the slots. */}
+      <p className="flex flex-wrap gap-x-3 gap-y-2 mb-4 font-mono text-[17px]" aria-hidden="true" data-testid="listen-slots">
+        {item.words.map((w, i) => {
+          const got = (typed.match(/[^\s]+/g) ?? [])[i] ?? "";
+          const mark = done || shown ? "right" : marks?.[i] ?? (live[i] === "right" ? "right" : "empty");
+          const text = shown ? w : w.split("").map((_, k) => got[k] ?? "_").join("");
+          return <span key={i} className={mark === "right" && (done || shown || got) ? "text-jade" : mark === "wrong" ? "text-rose-ink" : "text-ink-2"}>{text}</span>;
+        })}
+      </p>
+
+      <form onSubmit={(e) => { e.preventDefault(); if (done) next(); else submit(); }}>
+        <label className="sr-only" htmlFor="listen-input">{tr("Естігеніңді жаз", "Type what you hear")}</label>
+        <input id="listen-input" ref={inputRef} value={typed} disabled={done} autoComplete="off" autoCapitalize="off" spellCheck={false} lang="en"
+          onChange={(e) => { setTyped(e.target.value); setMarks(null); }}
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 text-[17px] mb-3" placeholder={tr("Естігеніңді жаз…", "Type what you hear…")} />
+        {done ? (
+          <>
+            <p role="status" className="text-jade font-bold mb-3"><Check className="inline w-4 h-4" /> {tr("Дұрыс!", "Right!")} {item.text}</p>
+            <button type="submit" className="btn w-full">{tr("Келесі", "Next")}</button>
+          </>
+        ) : (
+          <div className="flex gap-2">
+            <button type="button" className="btn btn-ghost" onClick={() => { setTyped(firstLetterHint(item.words, typed) + ""); inputRef.current?.focus(); }}>
+              <Lightbulb className="w-4 h-4" /> {tr("Әріп", "Letter")}
+            </button>
+            <button type="submit" className="btn flex-1">{tr("Тексеру", "Check")}</button>
+          </div>
+        )}
+      </form>
+
+      {!done && checks >= 2 && (shown
+        ? <><p className="mt-4 text-ink"><span className="text-ink-2">{tr("Дұрыс жауап:", "The right answer:")}</span> {item.text}</p><button className="btn btn-ghost w-full mt-3" onClick={next}>{tr("Келесі", "Next")}</button></>
+        : <button className="btn btn-ghost w-full mt-4" onClick={() => setShown(true)}>{tr("Жауабын көрсет", "Show the answer")}</button>)}
     </div>
   );
 }
