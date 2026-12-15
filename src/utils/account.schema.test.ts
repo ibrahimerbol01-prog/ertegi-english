@@ -53,11 +53,13 @@ describe("privacy policy names every outside service", () => {
   });
   it.each(bodies)("%s text", (_name, body) => {
     expect(body.length).toBeGreaterThan(1000);
-    for (const s of ["Supabase", "Vercel", "Google Gemini", "Anthropic Claude", "Microsoft Azure Speech", "POLICY_UPDATED"]) {
+    for (const s of ["Supabase", "Vercel", "Anthropic Claude", "Microsoft Azure Speech", "POLICY_UPDATED"]) {
       expect(body, s).toContain(s);
     }
     // Fonts are self-hosted (src/fonts.css): Google Fonts is no longer an outside service.
     expect(body).not.toContain("Google Fonts");
+    // Shoqan runs on Claude only (api/shoqan.js): Gemini terms exclude services for under-18s.
+    expect(body).not.toContain("Gemini");
   });
-  it("the update date is 06.11.2026", () => expect(policy).toContain('POLICY_UPDATED = "06.11.2026"'));
+  it("the update date is 15.12.2026", () => expect(policy).toContain('POLICY_UPDATED = "15.12.2026"'));
 });

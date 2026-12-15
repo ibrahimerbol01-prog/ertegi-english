@@ -37,7 +37,7 @@ npm test           # vitest
 Сервер (Vercel → Settings → Environment Variables):
 
 - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` — счётчик лимитов и проверка токена.
-- `GEMINI_API_KEY`, `GEMINI_MODEL` — Шоқан (запасной вариант: `ANTHROPIC_API_KEY`).
+- `ANTHROPIC_API_KEY` (и необязательный `SHOQAN_MODEL`) — Шоқан, безопасный режим для детей (`api/_safety.js`). Gemini не используется: его условия запрещают сервисы для людей младше 18 лет.
 - `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` — нейронные голоса и оценка произношения.
 - `CORS_ORIGINS` — дополнительные разрешённые origin через запятую.
 

@@ -238,6 +238,8 @@ export const ShoqanChat = ({ hidden = false }: { hidden?: boolean }) => {
                 <div>
                   <p className="font-display text-[17px] font-black text-ink leading-tight">{tr("Шоқан", "Shoqan")}</p>
                   <p className="text-xs text-ink-2">{tr("Ағылшын және қазақ тілі көмекшісі", "English & Kazakh helper")}</p>
+                  {/* Required for products where minors talk to Claude: say it is an AI. Kazakh text is a draft for the owner to check. */}
+                  <p className="text-xs text-ink-2" data-testid="shoqan-ai-notice">{tr("Мен — жасанды интеллект, адам емес. Жеке деректеріңді жазба.", "I'm an AI, not a person. Don't share personal details.")}</p>
                 </div>
               </div>
               <CloseButton onClick={() => setOpen(false)} />
