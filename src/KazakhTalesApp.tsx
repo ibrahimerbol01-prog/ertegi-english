@@ -1,12 +1,12 @@
 import { lazy, Suspense, useState, useRef, useEffect, startTransition } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { IconYurt, IconBook, IconTrophy, IconCards, IconShield, IconLearner, IconTarget, IconFlame, IconBolt, IconBoard } from "./components/Icons";
+import { IconShield, IconFlame, IconBolt } from "./components/Icons";
+import { NavBoard, NavHome, NavMe, NavPractice, NavQuiz, NavTales, NavWords } from "./components/NavIcons";
 import { ChevronRight, X } from "lucide-react";
 import {
   LevelUpModal, AchievementBanner, XpToast,
   StaticOrnamentBg, SaveErrorToast, BrandMark, DailyGoalRing
 } from "./components/UIHelpers";
-import { KilimStrip } from "./components/Ornaments";
 import { ShoqanChat } from "./components/ShoqanChat";
 import { HomeScreen } from "./components/screens/HomeScreen";
 import { ReaderScreen } from "./components/screens/ReaderScreen";
@@ -65,6 +65,7 @@ import { clearPendingClass, flushQuizResults, peekPendingClass, saveQuizResult }
 import { setEventsUser, track } from "./utils/events";
 import { setSyncUser } from "./utils/learnerSync";
 import { useOnline } from "./utils/useOnline";
+import { BankInNavContext } from "./components/screens/shared";
 import { clearNav, loadNav, saveNav } from "./utils/navState";
 import {
   loadProgress, saveProgress, progressKey, loadLocalReviews, saveReview,
@@ -540,26 +541,26 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
     return <div className="min-h-dvh w-full bg-sand" />;
   }
 
-  const tabs: { id: string; label: string; Icon: typeof IconYurt }[] = teacher ? [
-    { id: "teacher", label: lang === "kk" ? "Сыныптар" : "Classes", Icon: IconBoard },
-    { id: "read",    label: lang === "kk" ? "Ертегілер" : "Tales", Icon: IconBook },
-    { id: "profile", label: t.navProfile, Icon: IconLearner },
+  const tabs: { id: string; label: string; Icon: typeof NavHome }[] = teacher ? [
+    { id: "teacher", label: lang === "kk" ? "Сыныптар" : "Classes", Icon: NavBoard },
+    { id: "read",    label: lang === "kk" ? "Ертегілер" : "Tales", Icon: NavTales },
+    { id: "profile", label: t.navProfile, Icon: NavMe },
   ] : RESEARCH_MODE ? [
     // R4: the core loop only (reading with glosses and narration, quiz, word review) and the test.
-    { id: "home",    label: t.navHome,    Icon: IconYurt },
-    { id: "read",    label: t.navRead,    Icon: IconBook },
-    { id: "quiz",    label: t.navQuiz,    Icon: IconTrophy },
-    { id: "words",   label: lang === "kk" ? "Сөздер" : "Words", Icon: IconCards },
-    { id: "test",    label: lang === "kk" ? "Тест" : "Test", Icon: IconBoard },
-    { id: "profile", label: t.navProfile, Icon: IconLearner },
+    { id: "home",    label: t.navHome,    Icon: NavHome },
+    { id: "read",    label: t.navRead,    Icon: NavTales },
+    { id: "quiz",    label: t.navQuiz,    Icon: NavQuiz },
+    { id: "words",   label: lang === "kk" ? "Сөздер" : "Words", Icon: NavWords },
+    { id: "test",    label: lang === "kk" ? "Тест" : "Test", Icon: NavBoard },
+    { id: "profile", label: t.navProfile, Icon: NavMe },
   ] : [
     // Shanyraq 2.0: five tabs. Practice holds word review, speaking and the quiz; Words is the word bank;
     // the hero cards open from Me. Inner tab ids stay as they were, so every setTab() call keeps working.
-    { id: "home",     label: t.navHome,     Icon: IconYurt },
-    { id: "read",     label: t.navTales,    Icon: IconBook },
-    { id: "practice", label: t.navPractice, Icon: IconTarget },
-    { id: "bank",     label: t.navBank,     Icon: IconCards },
-    { id: "profile",  label: t.navMe,       Icon: IconLearner },
+    { id: "home",     label: t.navHome,     Icon: NavHome },
+    { id: "read",     label: t.navTales,    Icon: NavTales },
+    { id: "practice", label: t.navPractice, Icon: NavPractice },
+    { id: "bank",     label: t.navBank,     Icon: NavWords },
+    { id: "profile",  label: t.navMe,       Icon: NavMe },
   ];
   const fiveTabs = !teacher && !RESEARCH_MODE;
   // Practice → Words opens on the overview (stage 6) until a review is started.
@@ -597,12 +598,6 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
       </span>
     ) : null;
 
-  const LangToggle = () => (
-    <div className="segmented w-[104px]" role="group" aria-label={lang === "kk" ? "Тіл" : "Language"}>
-      <button aria-pressed={lang === "kk"} onClick={() => setLang("kk")}>ҚАЗ</button>
-      <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>ENG</button>
-    </div>
-  );
 
   const StatChips = () => (fiveTabs && streakDays === 0 && xp === 0) ? null : (
     <div className="flex items-center gap-2">
@@ -618,6 +613,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
 
   const app = (
     <LangContext.Provider value={lang}>
+    <BankInNavContext.Provider value={fiveTabs}>
     <div className="relative h-dvh w-full bg-sand font-body text-ink overflow-hidden flex">
       <LevelUpModal show={showLevelUp} rank={levelUpRank} onClose={() => setShowLevelUp(false)} />
       <BataModal storyId={bataStory} lang={lang} onClose={() => setBataStory(null)} />
@@ -626,9 +622,9 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
         onDone={() => setAchievementQueue((prev) => prev.slice(1))}
       />
       {/* The quiz is a focus mode: Shoqan steps aside so he never covers the answer buttons. */}
-      {/* Teachers meet Shoqan only while previewing a tale, as their learners do. */}
+      {/* Shoqan's bubble sits only inside an opened tale (not over the tale list), for learners and teachers alike. */}
       {/* R4: no Shoqan in the research build. */}
-      {!RESEARCH_MODE && <ShoqanChat hidden={(tab === "quiz" && quizStarted) || (teacher && tab !== "read") || (fiveTabs && tab !== "read")} />}
+      {!RESEARCH_MODE && <ShoqanChat hidden={(tab === "quiz" && quizStarted) || ((teacher || fiveTabs) && (tab !== "read" || !selectedStory))} />}
       <SaveErrorToast show={showSaveError} message={t.saveError} onClose={() => setShowSaveError(false)} />
       <JoinClassSheet
         open={!!pendingCode && !teacher}
@@ -641,7 +637,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
       <StaticOrnamentBg />
 
       {/* Sidebar — desktop only (Duolingo-style rail) */}
-      <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:border-r-2 md:border-line md:bg-card/70 relative z-10">
+      <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:border-r md:border-line md:bg-card/60 relative z-10">
         <div className="px-6 pt-7 pb-6">
           <BrandMark />
         </div>
@@ -653,21 +649,18 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
                 key={id}
                 onClick={() => navTo(id)}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-4 px-4 min-h-[52px] rounded-2xl border-2 transition-colors w-full ${active ? (fiveTabs ? "bg-ember-soft border-ember/40 text-ember-ink" : "bg-sky-soft border-sky/60 text-sky-deep") : "border-transparent text-ink-2 hover:bg-sand-2"}`}
+                className={`flex items-center gap-3.5 px-3.5 min-h-[48px] rounded-xl transition-colors w-full ${active ? (fiveTabs ? "bg-ember-soft text-ember-ink" : "bg-sky-soft text-sky-ink") : "text-ink-2 hover:bg-sand-2 hover:text-ink"}`}
               >
                 <span className="relative">
-                  <Icon size={30} />
+                  <Icon size={24} muted={!active} />
                   {wordsBadge(id)}
                 </span>
-                <span className="font-display text-[16px] font-extrabold">{label}</span>
+                <span className={`text-[15px] ${active ? "font-semibold" : "font-medium"}`}>{label}</span>
               </button>
             );
           })}
         </nav>
-        <div className="px-6 pb-6 space-y-4">
-          <LangToggle />
-          <KilimStrip className="h-2 w-full opacity-80" />
-        </div>
+        {/* The language switch lives in Me (Profile): it is set once, not on every screen. */}
       </aside>
 
       {/* Main column */}
@@ -676,7 +669,6 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
         {/* Top bar — Apple frosted, stats on the right */}
         <header className="xl:hidden glass border-b border-line/70 flex items-center gap-3 px-4 md:px-8 pt-[max(env(safe-area-inset-top),12px)] pb-3">
           <div className="md:hidden"><BrandMark compact /></div>
-          <div className="md:hidden"><LangToggle /></div>
           {!teacher && <div className="ml-auto"><StatChips /></div>}
         </header>
         {/* A strip under the header, not an overlay: it never covers the achievement banner or the quiz. */}
@@ -920,8 +912,8 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
                   className={`flex flex-col items-center justify-center gap-0.5 min-h-[50px] ${active ? (fiveTabs ? "text-ember-ink" : "text-sky-ink") : "text-ink-2"}`}
                 >
                   {/* The active tab is in colour on a soft pill; the rest stay grey, so the state reads at a glance. */}
-                  <span className={`relative px-2 py-0.5 rounded-full transition-colors ${active ? (fiveTabs ? "bg-ember-soft" : "bg-sky-soft") : ""}`}>
-                    <Icon size={28} muted={!active} className={`transition-transform duration-200 ${active ? "scale-110" : ""}`} />
+                  <span className={`relative px-3.5 py-1 rounded-full transition-colors ${active ? (fiveTabs ? "bg-ember-soft" : "bg-sky-soft") : ""}`}>
+                    <Icon size={24} muted={!active} />
                     {wordsBadge(id)}
                   </span>
                   <span className={`${fiveTabs ? "text-xs" : "text-[10px]"} max-w-full truncate px-0.5 ${active ? "font-bold" : "font-medium"}`}>{label}</span>
@@ -932,6 +924,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
         </nav>
       </div>
     </div>
+    </BankInNavContext.Provider>
     </LangContext.Provider>
   );
   // R4: a learner of the research build types the participant code first.

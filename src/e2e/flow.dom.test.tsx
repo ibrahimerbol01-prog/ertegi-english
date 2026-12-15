@@ -114,8 +114,9 @@ describe("learner path with a faked Supabase", () => {
     expect(order.map((v) => verbs.indexOf(v))).toEqual(order.map((v) => verbs.indexOf(v)).sort((a, b) => a - b));
 
     // Wordbank: the Сөздік tab → the wordbank of A1 (five-tab navigation).
+    // The bank opens straight away: its own tab shows no practice switcher (15.12.2026).
     fireEvent.click(screen.getAllByRole("button", { name: "Сөздік" })[0]);
-    fireEvent.click(await waitFor(() => button(/^Сөздік қоры$/)));
+    expect(screen.queryByRole("button", { name: /^Сөздік қоры$/ })).toBeNull();
     expect(await screen.findByRole("group", { name: "Деңгей" })).toBeTruthy();
     expect(await screen.findByText("action", {}, { timeout: 5000 })).toBeTruthy();
 

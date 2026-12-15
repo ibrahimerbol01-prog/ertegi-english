@@ -1,3 +1,4 @@
+import { createContext } from "react";
 import { useLang } from "../../lang";
 import type { DICT } from "../../dict";
 
@@ -10,10 +11,14 @@ export function useTr() {
   return (kkText: string, enText: string) => (kk ? kkText : enText);
 }
 
+/** true when the word bank has its own tab in the navigation (five-tab learner app):
+    the Words switcher then leaves it out instead of showing it twice. */
+export const BankInNavContext = createContext(false);
+
 export const LEVEL_COLORS: Record<string, { bg: string; edge: string; island: string; soft: string }> = {
-  A1: { bg: "bg-[#15805A]", edge: "shadow-[0_4px_0_#0F6446]", island: "shadow-[0_7px_0_#0F6446]", soft: "text-jade-deep" },
-  A2: { bg: "bg-sky-deep", edge: "shadow-[0_4px_0_#075F75]", island: "shadow-[0_7px_0_#075F75]", soft: "text-sky-deep" },
+  A1: { bg: "bg-jade-deep", edge: "shadow-[0_4px_0_var(--color-jade-ink)]", island: "shadow-[0_7px_0_var(--color-jade-ink)]", soft: "text-jade-deep" },
+  A2: { bg: "bg-sky-deep", edge: "shadow-[0_4px_0_var(--color-sky-ink)]", island: "shadow-[0_7px_0_var(--color-sky-ink)]", soft: "text-sky-deep" },
   B1: { bg: "bg-sun", edge: "shadow-[0_4px_0_var(--color-sun-deep)]", island: "shadow-[0_7px_0_var(--color-sun-deep)]", soft: "text-sun-deep" },
   B2: { bg: "bg-felt", edge: "shadow-[0_4px_0_var(--color-felt-deep)]", island: "shadow-[0_7px_0_var(--color-felt-deep)]", soft: "text-felt-deep" },
-  C1: { bg: "bg-night", edge: "shadow-[0_4px_0_#121a31]", island: "shadow-[0_7px_0_#121a31]", soft: "text-night" },
+  C1: { bg: "bg-night", edge: "shadow-[0_4px_0_#100e0b]", island: "shadow-[0_7px_0_#100e0b]", soft: "text-night" },
 };

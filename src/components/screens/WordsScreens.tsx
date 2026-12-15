@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useContext } from "react";
 import { Volume2, Check, Turtle, Lightbulb } from "lucide-react";
 import { KilimStrip } from "../Ornaments";
 import { safePlayVoice } from "../../utils/voice";
@@ -6,7 +6,7 @@ import type { SavedWord } from "../../types";
 import { cardDirection, isDue, MAX_MASTERY, type CardDirection } from "../../utils/progress";
 import { exampleFor } from "../../utils/lexicon";
 import { IconCards, IconTrophy } from "../Icons";
-import { useTr } from "./shared";
+import { BankInNavContext, useTr } from "./shared";
 import { ScreenHeader } from "../UIHelpers";
 import { MATCH_XP } from "../../research/params";
 import { RESEARCH_MODE } from "../../research/mode";
@@ -18,6 +18,7 @@ import { check, firstLetterHint, LISTEN_LEVELS, listenItems, shuffled, type List
 export function WordsHeader({ mode, setMode, trailing }: { mode?: string; setMode?: (m: string) => void; trailing?: React.ReactNode }) {
   const tr = useTr();
   const t = DICT[useLang() === "kk" ? "kk" : "en"];
+  const bankInNav = useContext(BankInNavContext);
   const title = mode === "match" ? tr("Жұбын тап", "Find the pair")
     : mode === "bank" && !RESEARCH_MODE ? t.wbTitle
     : mode === "listen" && !RESEARCH_MODE ? tr("Тыңда да жаз", "Listen & type")
@@ -25,12 +26,13 @@ export function WordsHeader({ mode, setMode, trailing }: { mode?: string; setMod
   return (
     <>
       <ScreenHeader eyebrow={tr("Сөздік", "Vocabulary")} title={title} trailing={trailing} />
-      {setMode && (
-        <div className="segmented mb-5" role="group" aria-label={tr("Жаттығу түрі", "Practice mode")}>
+      {/* The word bank opened from its own tab is a screen of its own: no practice switcher there. */}
+      {setMode && !(bankInNav && mode === "bank") && (
+        <div className="subtabs mb-5" role="group" aria-label={tr("Жаттығу түрі", "Practice mode")}>
           <button aria-pressed={mode === "cards"} onClick={() => setMode("cards")}>{tr("Карточкалар", "Flashcards")}</button>
           <button aria-pressed={mode === "match"} onClick={() => setMode("match")}>{tr("Сәйкестендіру", "Matching")}</button>
           {/* R4: no wordbank in the research build. */}
-          {!RESEARCH_MODE && <button aria-pressed={mode === "bank"} onClick={() => setMode("bank")}>{t.wbTab}</button>}
+          {!RESEARCH_MODE && !bankInNav && <button aria-pressed={mode === "bank"} onClick={() => setMode("bank")}>{t.wbTab}</button>}
           {/* Listen & type: ordinary site only, no study target words (src/utils/listenType.ts). */}
           {!RESEARCH_MODE && <button aria-pressed={mode === "listen"} onClick={() => setMode("listen")}>{tr("Тыңда", "Listen")}</button>}
         </div>

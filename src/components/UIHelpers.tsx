@@ -15,15 +15,15 @@ export const KazakhOrnament = ({ className = "w-6 h-6 text-sun-deep" }: { classN
 /* Kept under its old name so callers don't change. */
 export const StaticOrnamentBg = SteppeBackground;
 
-/* Logo: şañyraq in a sky tile plus the ERTEGI ENGLISH wordmark. */
+/* Logo: şañyraq in a pomegranate tile plus the ERTEGI ENGLISH wordmark (one brand with the landing). */
 export const BrandMark = ({ compact = false }: { compact?: boolean }) => (
   <div className="flex items-center gap-2.5">
-    <span className="w-9 h-9 rounded-[11px] bg-sky flex items-center justify-center shadow-[0_3px_0_var(--color-sky-deep)]">
+    <span className="w-9 h-9 rounded-[11px] bg-ember flex items-center justify-center">
       <Shanyraq className="w-6 h-6 text-white" strokeWidth={4.5} />
     </span>
     {!compact && (
       <span className="font-display font-black text-[17px] tracking-[0.02em] text-ink leading-none whitespace-nowrap">
-        ERTEGI <span className="text-sky">ENGLISH</span>
+        ERTEGI <span className="text-ember-ink">ENGLISH</span>
       </span>
     )}
   </div>
@@ -57,7 +57,7 @@ export const CloseButton = ({ onClick, className = "" }: { onClick: () => void; 
   );
 };
 
-const CONFETTI_COLORS = ["var(--color-sky)", "var(--color-sun)", "var(--color-felt)", "var(--color-jade)"];
+const CONFETTI_COLORS = ["var(--color-ember)", "var(--color-sun)", "var(--color-sky)", "var(--color-jade)"];
 
 export const LevelUpModal = ({ show, rank, onClose }: { show: boolean; rank: number; onClose: () => void }) => {
   const kk = useLang() === "kk";
@@ -126,16 +126,17 @@ export const AchievementBanner = ({ achievement, onDone }: { achievement: { icon
 
   return (
     <div role="status" className="fixed top-[max(env(safe-area-inset-top),12px)] left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-32px)] max-w-[380px] pointer-events-none">
-      <div className="animate-achievement card glass p-3 flex items-center gap-3 pointer-events-auto">
+      {/* Dark brand toast: night with a gold label, the same as the hero blocks. */}
+      <div className="animate-achievement rounded-2xl bg-night text-white shadow-[0_12px_32px_-12px_rgb(30_28_25/0.6)] p-3 flex items-center gap-3 pointer-events-auto">
         {achievement.badge
           ? <Badge glyph={achievement.badge.glyph} color={achievement.badge.color} size={48} className="shrink-0" />
           : <span className="w-11 h-11 rounded-full bg-sun-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">{achievement.icon}</span>}
         <div className="min-w-0">
-          <p className="eyebrow text-sun-deep">{kk ? "Белгі ашылды" : "Badge unlocked"}</p>
-          <p className="font-display text-[15px] font-extrabold text-ink truncate">{kk && achievement.kk ? achievement.kk.title : achievement.title}</p>
-          <p className="text-xs text-ink-2 truncate">{kk && achievement.kk ? achievement.kk.desc : achievement.desc}</p>
+          <p className="eyebrow !text-sun">{kk ? "Белгі ашылды" : "Badge unlocked"}</p>
+          <p className="font-display text-[15px] font-semibold text-white truncate">{kk && achievement.kk ? achievement.kk.title : achievement.title}</p>
+          <p className="text-[13px] text-white/75 truncate">{kk && achievement.kk ? achievement.kk.desc : achievement.desc}</p>
         </div>
-        <CloseButton onClick={() => onDoneRef.current()} className="ml-auto" />
+        <CloseButton onClick={() => onDoneRef.current()} className="ml-auto !bg-white/10 !text-white hover:!bg-white/20" />
       </div>
     </div>
   );

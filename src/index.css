@@ -210,6 +210,14 @@
   .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border-radius: 12px; background: var(--color-sand-2); }
   .segmented > button { min-height: 44px; border-radius: 9px; font-weight: 600; font-size: 13px; color: var(--color-ink-2); transition: background-color 0.2s ease, color 0.2s ease; }
   .segmented > button[aria-pressed="true"], .segmented > button[role="tab"][aria-selected="true"] { background: var(--color-card); color: var(--color-ink); box-shadow: 0 1px 3px rgba(28, 35, 51, 0.12); }
+  /* Second-level tabs under a segmented control (Practice → Words: cards, matching, listen):
+     text with an underline, so the two levels never look alike. */
+  .subtabs { display: flex; gap: 22px; border-bottom: 1px solid var(--color-line); overflow-x: auto; scrollbar-width: none; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtabs > button { position: relative; min-height: 44px; padding: 0 2px; font-size: 15px; font-weight: 500; color: var(--color-ink-2); white-space: nowrap; transition: color 0.15s ease; }
+  .subtabs > button:hover { color: var(--color-ink); }
+  .subtabs > button[aria-pressed="true"] { color: var(--color-ink); font-weight: 600; }
+  .subtabs > button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--color-ember); }
 
   /* Audio slider: filled part in sky, set --fill (0-100%) inline */
   .seek { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; touch-action: none; }

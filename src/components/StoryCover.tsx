@@ -1,24 +1,24 @@
 import { useId } from "react";
 
-/* Cover art for each tale: flat steppe scene in the app's palette with the
+/* Cover art for each tale: flat steppe scene in the brand's earth palette (15.12.2026) with the
    tale's key motif. Drawn as SVG, so it is ours, sharp at any size and light. */
 
 type Palette = { top: string; bottom: string; hill: string; front: string };
 
 const P: Record<string, Palette> = {
-  sky: { top: "#3CC0E0", bottom: "#0B7E9A", hill: "#0F92B3", front: "#0A6E87" },
-  night: { top: "#2B3B66", bottom: "#141C36", hill: "#253459", front: "#1A2546" },
-  jade: { top: "#4CCB9A", bottom: "#178A60", hill: "#1E9E6E", front: "#137551" },
-  sun: { top: "#FFD36B", bottom: "#E59A00", hill: "#F0A915", front: "#D98E00" },
-  felt: { top: "#F07E5A", bottom: "#B53D1A", hill: "#D24E27", front: "#A3361A" },
-  dusk: { top: "#FFB36B", bottom: "#C2492A", hill: "#D9692F", front: "#9E3A1E" },
-  deep: { top: "#33467A", bottom: "#0F1630", hill: "#24335C", front: "#141C36" },
+  sky: { top: "#6FA3A3", bottom: "#2F6F73", hill: "#3F8285", front: "#255A5E" },
+  night: { top: "#4A4236", bottom: "#1E1B17", hill: "#3A342C", front: "#26231E" },
+  jade: { top: "#93B89D", bottom: "#2F7A57", hill: "#4F8F6C", front: "#23704F" },
+  sun: { top: "#E9C27A", bottom: "#B9862F", hill: "#CB9A45", front: "#A8761C" },
+  felt: { top: "#D98A6A", bottom: "#9E3E26", hill: "#B5543A", front: "#8C341F" },
+  dusk: { top: "#E2A07E", bottom: "#9E1B32", hill: "#B8453F", front: "#741224" },
+  deep: { top: "#46506A", bottom: "#1A1F2C", hill: "#2E3648", front: "#1E2330" },
 };
 
-const CREAM = "#FFF6E3";
-const SUN = "#FFB81F";
-const SUN_DEEP = "#D98E00";
-const INK = "#1C2333";
+const CREAM = "#FBF3E4";
+const SUN = "#D9A441";
+const SUN_DEEP = "#A8761C";
+const INK = "#1E1C19";
 
 function Motif({ id }: { id: string }) {
   switch (id) {
@@ -45,8 +45,8 @@ function Motif({ id }: { id: string }) {
           <path d="M30 60h40v18H30z" fill={CREAM} />
           <path d="M50 40 36 58M50 40 64 58M50 40V58" stroke={SUN_DEEP} strokeWidth="1.6" />
           <circle cx="50" cy="41" r="3" fill="none" stroke={SUN_DEEP} strokeWidth="1.6" />
-          <path d="M30 64h40" stroke="#E4572E" strokeWidth="2.5" />
-          <path d="M45 66h10v12H45z" fill="#E4572E" />
+          <path d="M30 64h40" stroke="#B5462B" strokeWidth="2.5" />
+          <path d="M45 66h10v12H45z" fill="#B5462B" />
         </g>
       );
     case "er_tostik": // the golden Samruk over the great tree
@@ -73,7 +73,7 @@ function Motif({ id }: { id: string }) {
           <path d="M30 76c-4-12 4-22 16-22 10 0 16 8 14 22Z" fill="#E9DDC7" />
           <path d="M36 66c4-3 8-4 12-2M44 72c3-2 6-2 9 0" stroke="#C9B898" strokeWidth="1.6" fill="none" strokeLinecap="round" />
           {[[44, 46], [50, 40], [38, 40]].map(([x, y]) => (
-            <path key={`${x}${y}`} d={`M${x} ${y - 5}c-2.5 3.5-3.5 5.5-3.5 7a3.5 3.5 0 0 0 7 0c0-1.5-1-3.5-3.5-7Z`} fill="#E1F4F9" />
+            <path key={`${x}${y}`} d={`M${x} ${y - 5}c-2.5 3.5-3.5 5.5-3.5 7a3.5 3.5 0 0 0 7 0c0-1.5-1-3.5-3.5-7Z`} fill="#E4EFEE" />
           ))}
           <circle cx="20" cy="56" r="6" fill={CREAM} />
           <path d="M12 78c0-10 3-15 8-15s8 5 8 15Z" fill={CREAM} />
@@ -87,8 +87,8 @@ function Motif({ id }: { id: string }) {
           <path d="M28 50 34 36h32l6 14Z" fill="#7A3A1E" />
           <path d="M33 39h34" stroke={SUN} strokeWidth="2" />
           <path d="M30 50h40v6H30z" fill="#4A2412" />
-          <path d="M40 56c0-7 5-10 10-10s10 3 10 10Z" fill="#12A3C6" />
-          <path d="M43 52l-5 4M57 52l5 4" stroke="#0B7E9A" strokeWidth="2" strokeLinecap="round" />
+          <path d="M40 56c0-7 5-10 10-10s10 3 10 10Z" fill="#2F6F73" />
+          <path d="M43 52l-5 4M57 52l5 4" stroke="#255A5E" strokeWidth="2" strokeLinecap="round" />
           <path d="M26 54h48v24H26z" fill="#8E4A26" />
           <path d="M26 58h48M26 74h48" stroke={SUN} strokeWidth="2.5" />
           <rect x="46" y="62" width="8" height="8" rx="2" fill={SUN} />
