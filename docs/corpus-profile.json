@@ -1,7 +1,7 @@
 {
   "generator": "src/research/corpus.ts via scripts/corpus-report.mjs (npm run corpus)",
-  "contentVersion": "2026-11-04",
-  "contentHash": "e317c8c2",
+  "contentVersion": "2026-12-15",
+  "contentHash": "6ec57457",
   "sources": [
     "The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies (via openlanguageprofiles/olp-en-cefrj). Free for research and commercial use with citation.",
     "Octanove Vocabulary Profile C1/C2, version 1.0. Octanove Labs (via openlanguageprofiles/olp-en-cefrj). CC BY-SA 4.0.",
@@ -442,16 +442,16 @@
     {
       "story": "zhirenshe",
       "label": "A1",
-      "words": 138,
+      "words": 139,
       "sentences": 20,
-      "meanSentence": 6.9,
+      "meanSentence": 7,
       "maxSentence": 10,
       "lemmaTypes": 62,
-      "mattr": 0.608,
+      "mattr": 0.623,
       "levelTokens": {
-        "A1": 118,
-        "A2": 6,
-        "B1": 1,
+        "A1": 126,
+        "A2": 0,
+        "B1": 0,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -459,8 +459,8 @@
       },
       "nameTokens": 6,
       "coverage": {
-        "A1": 0.894,
-        "A2": 0.939,
+        "A1": 0.947,
+        "A2": 0.947,
         "B1": 0.947,
         "B2": 0.947,
         "C1": 0.947,
@@ -468,42 +468,11 @@
       },
       "estimatedAdequate": "above C2",
       "estimatedOptimal": "above C2",
-      "estimatedAdequateOffListKnown": "A2",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
       "newLemmas": null,
-      "aboveLabel": [
-        {
-          "lemma": "advisor",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "wise",
-          "count": 2,
-          "level": "A2"
-        },
-        {
-          "lemma": "anywhere",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "last",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "truly",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "trust",
-          "count": 1,
-          "level": "A2"
-        }
-      ],
+      "aboveLabel": [],
       "offList": [
         {
           "lemma": "khan",
@@ -531,16 +500,16 @@
     {
       "story": "zhirenshe",
       "label": "A2",
-      "words": 173,
+      "words": 166,
       "sentences": 12,
-      "meanSentence": 14.4,
+      "meanSentence": 13.8,
       "maxSentence": 23,
-      "lemmaTypes": 90,
-      "mattr": 0.729,
+      "lemmaTypes": 85,
+      "mattr": 0.715,
       "levelTokens": {
-        "A1": 138,
-        "A2": 17,
-        "B1": 6,
+        "A1": 140,
+        "A2": 14,
+        "B1": 0,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -548,46 +517,20 @@
       },
       "nameTokens": 6,
       "coverage": {
-        "A1": 0.826,
-        "A2": 0.928,
-        "B1": 0.964,
-        "B2": 0.964,
-        "C1": 0.964,
-        "C2": 0.964
+        "A1": 0.875,
+        "A2": 0.963,
+        "B1": 0.963,
+        "B2": 0.963,
+        "C1": 0.963,
+        "C2": 0.963
       },
-      "estimatedAdequate": "B1",
+      "estimatedAdequate": "A2",
       "estimatedOptimal": "above C2",
       "estimatedAdequateOffListKnown": "A2",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 37,
-      "aboveLabel": [
-        {
-          "lemma": "advisor",
-          "count": 2,
-          "level": "B1"
-        },
-        {
-          "lemma": "cruel",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "declare",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "respect",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "satisfaction",
-          "count": 1,
-          "level": "B1"
-        }
-      ],
+      "newLemmas": 32,
+      "aboveLabel": [],
       "offList": [
         {
           "lemma": "khan",
@@ -654,7 +597,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 42,
+      "newLemmas": 45,
       "aboveLabel": [
         {
           "lemma": "profound",
@@ -958,16 +901,16 @@
     {
       "story": "er_tostik",
       "label": "A1",
-      "words": 119,
+      "words": 120,
       "sentences": 21,
       "meanSentence": 5.7,
       "maxSentence": 10,
       "lemmaTypes": 59,
-      "mattr": 0.674,
+      "mattr": 0.665,
       "levelTokens": {
-        "A1": 92,
-        "A2": 6,
-        "B1": 2,
+        "A1": 97,
+        "A2": 3,
+        "B1": 1,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -975,25 +918,20 @@
       },
       "nameTokens": 14,
       "coverage": {
-        "A1": 0.876,
-        "A2": 0.933,
-        "B1": 0.952,
-        "B2": 0.952,
-        "C1": 0.952,
-        "C2": 0.952
+        "A1": 0.915,
+        "A2": 0.943,
+        "B1": 0.953,
+        "B2": 0.953,
+        "C1": 0.953,
+        "C2": 0.953
       },
       "estimatedAdequate": "B1",
       "estimatedOptimal": "above C2",
-      "estimatedAdequateOffListKnown": "A2",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
       "newLemmas": null,
       "aboveLabel": [
-        {
-          "lemma": "giant",
-          "count": 1,
-          "level": "B1"
-        },
         {
           "lemma": "sword",
           "count": 1,
@@ -1002,21 +940,6 @@
         {
           "lemma": "brave",
           "count": 3,
-          "level": "A2"
-        },
-        {
-          "lemma": "dead",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "safe",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "send",
-          "count": 1,
           "level": "A2"
         }
       ],
@@ -1060,16 +983,16 @@
     {
       "story": "er_tostik",
       "label": "A2",
-      "words": 206,
+      "words": 207,
       "sentences": 30,
       "meanSentence": 6.9,
       "maxSentence": 12,
-      "lemmaTypes": 104,
-      "mattr": 0.782,
+      "lemmaTypes": 102,
+      "mattr": 0.768,
       "levelTokens": {
-        "A1": 168,
+        "A1": 171,
         "A2": 9,
-        "B1": 3,
+        "B1": 1,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -1077,30 +1000,20 @@
       },
       "nameTokens": 19,
       "coverage": {
-        "A1": 0.898,
-        "A2": 0.947,
+        "A1": 0.91,
+        "A2": 0.957,
         "B1": 0.963,
         "B2": 0.963,
         "C1": 0.963,
         "C2": 0.963
       },
-      "estimatedAdequate": "B1",
+      "estimatedAdequate": "A2",
       "estimatedOptimal": "above C2",
       "estimatedAdequateOffListKnown": "A2",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 53,
+      "newLemmas": 52,
       "aboveLabel": [
-        {
-          "lemma": "giant",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "huge",
-          "count": 1,
-          "level": "B1"
-        },
         {
           "lemma": "sword",
           "count": 1,
@@ -1134,6 +1047,11 @@
         {
           "lemma": "bird",
           "count": 5,
+          "level": "A1"
+        },
+        {
+          "lemma": "big",
+          "count": 3,
           "level": "A1"
         },
         {
@@ -1185,7 +1103,7 @@
       "estimatedAdequateOffListKnown": "A2",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 85,
+      "newLemmas": 86,
       "aboveLabel": [
         {
           "lemma": "evil",
@@ -1260,7 +1178,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 106,
+      "newLemmas": 107,
       "aboveLabel": [],
       "offList": [
         {
@@ -1457,16 +1375,16 @@
     {
       "story": "tazsha_bala",
       "label": "A1",
-      "words": 120,
+      "words": 124,
       "sentences": 26,
-      "meanSentence": 4.6,
+      "meanSentence": 4.8,
       "maxSentence": 9,
-      "lemmaTypes": 58,
-      "mattr": 0.674,
+      "lemmaTypes": 59,
+      "mattr": 0.678,
       "levelTokens": {
-        "A1": 107,
-        "A2": 2,
-        "B1": 4,
+        "A1": 114,
+        "A2": 0,
+        "B1": 3,
         "B2": 3,
         "C1": 0,
         "C2": 0,
@@ -1474,16 +1392,16 @@
       },
       "nameTokens": 3,
       "coverage": {
-        "A1": 0.915,
-        "A2": 0.932,
-        "B1": 0.966,
-        "B2": 0.991,
-        "C1": 0.991,
-        "C2": 0.991
+        "A1": 0.942,
+        "A2": 0.942,
+        "B1": 0.967,
+        "B2": 0.992,
+        "C1": 0.992,
+        "C2": 0.992
       },
       "estimatedAdequate": "B1",
       "estimatedOptimal": "B2",
-      "estimatedAdequateOffListKnown": "B1",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
       "newLemmas": null,
@@ -1497,21 +1415,6 @@
           "lemma": "giant",
           "count": 3,
           "level": "B1"
-        },
-        {
-          "lemma": "sand",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "safe",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "soft",
-          "count": 1,
-          "level": "A2"
         }
       ],
       "offList": [
@@ -1546,16 +1449,16 @@
     {
       "story": "tazsha_bala",
       "label": "A2",
-      "words": 198,
+      "words": 205,
       "sentences": 29,
-      "meanSentence": 6.8,
+      "meanSentence": 7.1,
       "maxSentence": 11,
-      "lemmaTypes": 94,
-      "mattr": 0.701,
+      "lemmaTypes": 93,
+      "mattr": 0.696,
       "levelTokens": {
-        "A1": 175,
+        "A1": 184,
         "A2": 6,
-        "B1": 7,
+        "B1": 5,
         "B2": 5,
         "C1": 0,
         "C2": 0,
@@ -1563,9 +1466,9 @@
       },
       "nameTokens": 4,
       "coverage": {
-        "A1": 0.902,
-        "A2": 0.933,
-        "B1": 0.969,
+        "A1": 0.915,
+        "A2": 0.945,
+        "B1": 0.97,
         "B2": 0.995,
         "C1": 0.995,
         "C2": 0.995
@@ -1575,7 +1478,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 45,
+      "newLemmas": 44,
       "aboveLabel": [
         {
           "lemma": "squeeze",
@@ -1585,16 +1488,6 @@
         {
           "lemma": "giant",
           "count": 5,
-          "level": "B1"
-        },
-        {
-          "lemma": "huge",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "sand",
-          "count": 1,
           "level": "B1"
         }
       ],
@@ -1617,16 +1510,16 @@
         },
         {
           "lemma": "big",
-          "count": 3,
-          "level": "A1"
-        },
-        {
-          "lemma": "can",
-          "count": 3,
+          "count": 4,
           "level": "A1"
         },
         {
           "lemma": "cheese",
+          "count": 4,
+          "level": "A1"
+        },
+        {
+          "lemma": "can",
           "count": 3,
           "level": "A1"
         },
@@ -1669,7 +1562,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 65,
+      "newLemmas": 67,
       "aboveLabel": [
         {
           "lemma": "squeeze",
@@ -1752,7 +1645,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 102,
+      "newLemmas": 103,
       "aboveLabel": [
         {
           "lemma": "crumble",
@@ -1852,7 +1745,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 139,
+      "newLemmas": 138,
       "aboveLabel": [],
       "offList": [
         {
@@ -1926,16 +1819,16 @@
     {
       "story": "ayaz_bi",
       "label": "A1",
-      "words": 118,
+      "words": 120,
       "sentences": 22,
-      "meanSentence": 5.4,
+      "meanSentence": 5.5,
       "maxSentence": 10,
-      "lemmaTypes": 59,
-      "mattr": 0.698,
+      "lemmaTypes": 58,
+      "mattr": 0.661,
       "levelTokens": {
-        "A1": 88,
-        "A2": 9,
-        "B1": 3,
+        "A1": 97,
+        "A2": 5,
+        "B1": 0,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -1943,52 +1836,27 @@
       },
       "nameTokens": 12,
       "coverage": {
-        "A1": 0.83,
-        "A2": 0.915,
-        "B1": 0.943,
-        "B2": 0.943,
-        "C1": 0.943,
-        "C2": 0.943
+        "A1": 0.898,
+        "A2": 0.944,
+        "B1": 0.944,
+        "B2": 0.944,
+        "C1": 0.944,
+        "C2": 0.944
       },
       "estimatedAdequate": "above C2",
       "estimatedOptimal": "above C2",
-      "estimatedAdequateOffListKnown": "A2",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
       "newLemmas": null,
       "aboveLabel": [
         {
-          "lemma": "boot",
-          "count": 2,
-          "level": "B1"
-        },
-        {
-          "lemma": "calm",
-          "count": 1,
-          "level": "B1"
-        },
-        {
           "lemma": "chest",
-          "count": 3,
+          "count": 4,
           "level": "A2"
         },
         {
           "lemma": "wise",
-          "count": 3,
-          "level": "A2"
-        },
-        {
-          "lemma": "shout",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "trust",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "truth",
           "count": 1,
           "level": "A2"
         }
@@ -2018,6 +1886,11 @@
           "level": "A1"
         },
         {
+          "lemma": "angry",
+          "count": 3,
+          "level": "A1"
+        },
+        {
           "lemma": "clothes",
           "count": 3,
           "level": "A1"
@@ -2032,16 +1905,16 @@
     {
       "story": "ayaz_bi",
       "label": "A2",
-      "words": 217,
+      "words": 218,
       "sentences": 27,
-      "meanSentence": 8,
+      "meanSentence": 8.1,
       "maxSentence": 14,
-      "lemmaTypes": 101,
-      "mattr": 0.703,
+      "lemmaTypes": 100,
+      "mattr": 0.705,
       "levelTokens": {
-        "A1": 178,
+        "A1": 183,
         "A2": 9,
-        "B1": 4,
+        "B1": 0,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -2049,8 +1922,8 @@
       },
       "nameTokens": 12,
       "coverage": {
-        "A1": 0.868,
-        "A2": 0.912,
+        "A1": 0.888,
+        "A2": 0.932,
         "B1": 0.932,
         "B2": 0.932,
         "C1": 0.932,
@@ -2058,27 +1931,11 @@
       },
       "estimatedAdequate": "above C2",
       "estimatedOptimal": "above C2",
-      "estimatedAdequateOffListKnown": "A2",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 55,
-      "aboveLabel": [
-        {
-          "lemma": "boot",
-          "count": 2,
-          "level": "B1"
-        },
-        {
-          "lemma": "honest",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "measure",
-          "count": 1,
-          "level": "B1"
-        }
-      ],
+      "newLemmas": 51,
+      "aboveLabel": [],
       "offList": [
         {
           "lemma": "khan",
@@ -2166,7 +2023,7 @@
       "estimatedAdequateOffListKnown": "A2",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 71,
+      "newLemmas": 77,
       "aboveLabel": [
         {
           "lemma": "humble",
@@ -2473,15 +2330,15 @@
     {
       "story": "asan_kaigy",
       "label": "A1",
-      "words": 120,
+      "words": 121,
       "sentences": 19,
-      "meanSentence": 6.3,
+      "meanSentence": 6.4,
       "maxSentence": 10,
-      "lemmaTypes": 58,
-      "mattr": 0.674,
+      "lemmaTypes": 59,
+      "mattr": 0.683,
       "levelTokens": {
-        "A1": 96,
-        "A2": 8,
+        "A1": 103,
+        "A2": 2,
         "B1": 3,
         "B2": 0,
         "C1": 0,
@@ -2490,8 +2347,8 @@
       },
       "nameTokens": 9,
       "coverage": {
-        "A1": 0.865,
-        "A2": 0.937,
+        "A1": 0.92,
+        "A2": 0.938,
         "B1": 0.964,
         "B2": 0.964,
         "C1": 0.964,
@@ -2499,7 +2356,7 @@
       },
       "estimatedAdequate": "B1",
       "estimatedOptimal": "above C2",
-      "estimatedAdequateOffListKnown": "A2",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
       "newLemmas": null,
@@ -2511,22 +2368,7 @@
         },
         {
           "lemma": "land",
-          "count": 5,
-          "level": "A2"
-        },
-        {
-          "lemma": "across",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "nobody",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "wise",
-          "count": 1,
+          "count": 2,
           "level": "A2"
         }
       ],
@@ -2547,6 +2389,11 @@
           "level": "A1"
         },
         {
+          "lemma": "home",
+          "count": 3,
+          "level": "A1"
+        },
+        {
           "lemma": "water",
           "count": 3,
           "level": "A1"
@@ -2556,16 +2403,16 @@
     {
       "story": "asan_kaigy",
       "label": "A2",
-      "words": 220,
+      "words": 221,
       "sentences": 26,
       "meanSentence": 8.5,
       "maxSentence": 14,
-      "lemmaTypes": 102,
-      "mattr": 0.724,
+      "lemmaTypes": 103,
+      "mattr": 0.727,
       "levelTokens": {
-        "A1": 185,
+        "A1": 187,
         "A2": 11,
-        "B1": 4,
+        "B1": 3,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -2573,8 +2420,8 @@
       },
       "nameTokens": 12,
       "coverage": {
-        "A1": 0.889,
-        "A2": 0.942,
+        "A1": 0.895,
+        "A2": 0.947,
         "B1": 0.962,
         "B2": 0.962,
         "C1": 0.962,
@@ -2590,11 +2437,6 @@
         {
           "lemma": "camel",
           "count": 3,
-          "level": "B1"
-        },
-        {
-          "lemma": "huge",
-          "count": 1,
           "level": "B1"
         }
       ],
@@ -2919,11 +2761,11 @@
       "sentences": 24,
       "meanSentence": 5,
       "maxSentence": 7,
-      "lemmaTypes": 59,
+      "lemmaTypes": 58,
       "mattr": 0.722,
       "levelTokens": {
-        "A1": 93,
-        "A2": 6,
+        "A1": 98,
+        "A2": 1,
         "B1": 4,
         "B2": 0,
         "C1": 0,
@@ -2932,7 +2774,7 @@
       },
       "nameTokens": 14,
       "coverage": {
-        "A1": 0.877,
+        "A1": 0.925,
         "A2": 0.934,
         "B1": 0.972,
         "B2": 0.972,
@@ -2941,7 +2783,7 @@
       },
       "estimatedAdequate": "B1",
       "estimatedOptimal": "above C2",
-      "estimatedAdequateOffListKnown": "A2",
+      "estimatedAdequateOffListKnown": "A1",
       "glossCoverage": 1,
       "glossMissing": [],
       "newLemmas": null,
@@ -2952,32 +2794,7 @@
           "level": "B1"
         },
         {
-          "lemma": "deep",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "far",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "pull",
-          "count": 1,
-          "level": "A2"
-        },
-        {
           "lemma": "rope",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "safe",
-          "count": 1,
-          "level": "A2"
-        },
-        {
-          "lemma": "trick",
           "count": 1,
           "level": "A2"
         }
@@ -3026,12 +2843,12 @@
       "sentences": 24,
       "meanSentence": 9.1,
       "maxSentence": 14,
-      "lemmaTypes": 106,
+      "lemmaTypes": 103,
       "mattr": 0.755,
       "levelTokens": {
-        "A1": 168,
+        "A1": 171,
         "A2": 17,
-        "B1": 8,
+        "B1": 5,
         "B2": 0,
         "C1": 0,
         "C2": 0,
@@ -3039,8 +2856,8 @@
       },
       "nameTokens": 19,
       "coverage": {
-        "A1": 0.844,
-        "A2": 0.93,
+        "A1": 0.859,
+        "A2": 0.945,
         "B1": 0.97,
         "B2": 0.97,
         "C1": 0.97,
@@ -3051,31 +2868,11 @@
       "estimatedAdequateOffListKnown": "A2",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 55,
+      "newLemmas": 56,
       "aboveLabel": [
         {
           "lemma": "pit",
-          "count": 4,
-          "level": "B1"
-        },
-        {
-          "lemma": "cruel",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "loyalty",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "prison",
-          "count": 1,
-          "level": "B1"
-        },
-        {
-          "lemma": "protect",
-          "count": 1,
+          "count": 5,
           "level": "B1"
         }
       ],
@@ -3119,12 +2916,12 @@
           "level": "A1"
         },
         {
-          "lemma": "hope",
+          "lemma": "bad",
           "count": 3,
           "level": "A1"
         },
         {
-          "lemma": "long",
+          "lemma": "hope",
           "count": 3,
           "level": "A1"
         }
@@ -3162,7 +2959,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 52,
+      "newLemmas": 53,
       "aboveLabel": [],
       "offList": [
         {
@@ -3252,7 +3049,7 @@
       "estimatedAdequateOffListKnown": "B1",
       "glossCoverage": 1,
       "glossMissing": [],
-      "newLemmas": 90,
+      "newLemmas": 91,
       "aboveLabel": [],
       "offList": [
         {
@@ -3417,12 +3214,12 @@
     {
       "label": "A1",
       "texts": 7,
-      "wordsMean": 120.7,
+      "wordsMean": 122,
       "wordsMin": 110,
-      "wordsMax": 138,
+      "wordsMax": 139,
       "meanSentence": 5.6,
-      "mattr": 0.663,
-      "coverageAtLabel": 0.887,
+      "mattr": 0.661,
+      "coverageAtLabel": 0.928,
       "glossCoverage": 1,
       "adequateBelow": 0,
       "adequateAt": 1,
@@ -3431,16 +3228,16 @@
     {
       "label": "A2",
       "texts": 7,
-      "wordsMean": 195.6,
+      "wordsMean": 196,
       "wordsMin": 137,
-      "wordsMax": 220,
-      "meanSentence": 9.2,
-      "mattr": 0.728,
-      "coverageAtLabel": 0.937,
+      "wordsMax": 221,
+      "meanSentence": 9.1,
+      "mattr": 0.724,
+      "coverageAtLabel": 0.951,
       "glossCoverage": 1,
       "adequateBelow": 0,
-      "adequateAt": 1,
-      "adequateAbove": 6
+      "adequateAt": 3,
+      "adequateAbove": 4
     },
     {
       "label": "B1",

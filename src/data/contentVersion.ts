@@ -6,5 +6,5 @@
    Rule: when a tale text, a quiz question or a council question changes,
    set CONTENT_VERSION to the date of the change and CONTENT_HASH to the
    value contentVersion.test.ts prints. The test fails until both are done. */
-export const CONTENT_VERSION = "2026-11-04";
-export const CONTENT_HASH = "e317c8c2";
+export const CONTENT_VERSION = "2026-12-15";
+export const CONTENT_HASH = "6ec57457";
