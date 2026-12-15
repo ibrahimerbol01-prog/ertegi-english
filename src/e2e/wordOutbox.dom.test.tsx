@@ -89,6 +89,8 @@ describe("word saved without network", () => {
     // A reload while writes still fail: the word is still in the learner's list.
     cleanup();
     vi.resetModules();
+    // A reload now reopens the last screen (navState.test.ts); this test checks the word list on Home.
+    localStorage.removeItem("ertegi_nav_v1");
     await start();
     await waitFor(() => expect(screen.getByText(/^1 сөз сақталды/)).toBeTruthy());
     expect(queued()).toEqual(["aldar"]);
