@@ -29,3 +29,51 @@ jobs:
         run: npm test
       - name: Typecheck and build
         run: npm run build
+      # The research site (ertegi-study, branch study) is the same code built with
+      # VITE_RESEARCH_MODE=1. A change on main must not break it or let Shoqan,
+      # search indexing or a missing robots rule into it (docs/research-build.md).
+      - name: Research build
+        env:
+          VITE_RESEARCH_MODE: "1"
+          VITE_STUDY_ID: ertegi-stage0-2027
+        run: |
+          npx vite build --outDir dist-study
+          grep -q 'name="robots" content="noindex' dist-study/index.html || { echo "research build: noindex meta missing"; exit 1; }
+          grep -qx 'Disallow: /' dist-study/robots.txt || { echo "research build: robots.txt must disallow everything"; exit 1; }
+          if grep -l '/api/shoqan' dist-study/assets/*.js; then echo "research build: Shoqan must not be in the bundle"; exit 1; fi
+      - name: Study dataset pipeline self-test
+        run: python3 scripts/study-dataset.py --selftest
+
+  sql:
+    # Row-level security and the study tables on a plain Postgres 16 with the
+    # Supabase stand-ins from supabase/tests/stub.sql.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schema
+        run: |
+          psql -q -v ON_ERROR_STOP=1 -f supabase/tests/stub.sql
+          # handle_new_user lives in the dashboard on production, not in a migration.
+          psql -q -v ON_ERROR_STOP=1 -c 'create function public.handle_new_user() returns trigger language plpgsql as $$ begin return new; end $$;'
+          for f in supabase/migrations/*.sql; do psql -q -v ON_ERROR_STOP=1 -f "$f" > /dev/null; done
+      - name: SQL tests
+        run: |
+          for t in supabase/tests/*.sql; do
+            [ "$(basename "$t")" = stub.sql ] && continue
+            echo "== $t"
+            psql -q -At -v ON_ERROR_STOP=1 -f "$t" | tail -1 | grep -qx ok || { echo "FAILED: $t"; psql -At -v ON_ERROR_STOP=1 -f "$t" | tail -5; exit 1; }
+          done
