@@ -6,7 +6,7 @@ import { Sheet } from "./UIHelpers";
    The text follows the code: if a feature starts collecting something new or
    sends data to a new service, this file changes in the same PR. */
 
-export const POLICY_UPDATED = "06.11.2026";
+export const POLICY_UPDATED = "15.12.2026";
 type PolicyLang = "kk" | "ru" | "en";
 
 const KK = `
@@ -44,8 +44,7 @@ const KK = `
 - Supabase: дерекқор және кіру жүйесі.
 - Vercel: сайт осында орналасқан. Әдеттегі сайттар сияқты, сұраныс жасағанда IP мекенжайың серверде уақытша тіркелуі мүмкін.
 - Google (кіру): «Google арқылы кіру» таңдасаң, кіруді Google жүргізеді.
-- Google Gemini (Шоқан): Шоқанға жазған хабарламаларың мен «Ой ізі», дебат мәтіндеріне кері байланыс алу үшін мәтін Google-ға жіберіледі. Атың мен поштаң жіберілмейді. Тегін нұсқада Google бұл мәтіндерді өз қызметтерін жақсарту үшін пайдалануы мүмкін. Сондықтан Шоқанға аты-жөніңді, мекенжайыңды, телефоныңды немесе басқа жеке мәліметті жазба.
-- Anthropic Claude: Шоқанның қосалқы нұсқасы. Әкімші қосқан кезде ғана іске қосылады, сонда жоғарыдағы мәтіндер Anthropic-қа жіберіледі.
+- Anthropic Claude (Шоқан): Шоқанға жазған хабарламаларың мен «Ой ізі», дебат мәтіндеріне кері байланыс алу үшін мәтін Anthropic-қа жіберіледі. Атың мен поштаң жіберілмейді. Anthropic бұл мәтіндерді өз модельдерін оқыту үшін пайдаланбайды. Телефон, пошта немесе мекенжай жазылған хабарлама Шоқанға мүлде жіберілмейді. Сонда да Шоқанға аты-жөніңді, мекенжайыңды, телефоныңды немесе басқа жеке мәліметті жазба.
 - Microsoft Azure Speech: ертегіні дауыстап оқу (ертегі мәтіні жіберіледі) және «Дыбыс» бөлімінде айтылымды бағалау. Бағалау кезінде микрофондағы дауысың тікелей Microsoft-қа жіберіледі, бағаланады; біз дауысты сақтамаймыз.
 Жоғарыда жазылғаннан басқа, оқу деректеріңді Google-ға, Meta-ға немесе жарнамашыларға бермейміз.
 
@@ -95,8 +94,7 @@ const RU = `
 - Supabase: база данных и система входа.
 - Vercel: здесь размещён сайт. Как у любого сайта, при запросе твой IP-адрес может временно записываться на сервере.
 - Google (вход): если выбираешь «Войти через Google», вход проводит Google.
-- Google Gemini (Шоқан): твои сообщения Шоқану и тексты «Ой ізі» и дебата для отзыва отправляются в Google. Имя и почта не отправляются. В бесплатной версии Google может использовать эти тексты для улучшения своих сервисов. Поэтому не пиши Шоқану своё имя и фамилию, адрес, телефон и другие личные данные.
-- Anthropic Claude: запасной вариант Шоқана. Работает, только если его включил администратор; тогда эти тексты отправляются в Anthropic.
+- Anthropic Claude (Шоқан): твои сообщения Шоқану и тексты «Ой ізі» и дебата для отзыва отправляются в Anthropic. Имя и почта не отправляются. Anthropic не использует эти тексты для обучения своих моделей. Сообщение с телефоном, почтой или адресом вообще не отправляется Шоқану. И всё же не пиши Шоқану своё имя и фамилию, адрес, телефон и другие личные данные.
 - Microsoft Azure Speech: озвучка сказок (отправляется текст сказки) и оценка произношения в разделе «Дыбыс». Во время оценки звук с микрофона идёт напрямую в Microsoft и оценивается; мы запись не храним.
 Кроме того, что написано выше, твои учебные данные мы не передаём Google, Meta или рекламодателям.
 
@@ -146,8 +144,7 @@ A copy of your learning data is also kept on this device (in the browser), so th
 - Supabase: database and sign-in.
 - Vercel: hosts the site. Like any website, your IP address may be logged on the server for a short time.
 - Google (sign-in): if you choose "Continue with Google", Google handles the sign-in.
-- Google Gemini (Shoqan): messages you write to Shoqan, and Thinking trail and debate texts sent for feedback, go to Google. Your name and email are not sent. On the free tier Google may use these texts to improve its services, so do not tell Shoqan your full name, address, phone or other personal details.
-- Anthropic Claude: Shoqan's backup. Used only if the admin switches it on; then these texts go to Anthropic.
+- Anthropic Claude (Shoqan): messages you write to Shoqan, and Thinking trail and debate texts sent for feedback, go to Anthropic. Your name and email are not sent. Anthropic does not use these texts to train its models. A message with a phone number, email or address is not sent to Shoqan at all. Still, do not tell Shoqan your full name, address, phone or other personal details.
 - Microsoft Azure Speech: reading tales aloud (the tale text is sent) and scoring pronunciation in Speak. While scoring, the sound from your microphone goes straight to Microsoft to be scored; we do not keep the recording.
 Apart from what is listed above, we do not share your learning data with Google, Meta or any advertiser.
 

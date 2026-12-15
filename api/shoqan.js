@@ -1,12 +1,15 @@
 // Vercel serverless function — POST /api/shoqan
-// Proxies chat requests to Google Gemini (free tier) so the API key never
-// reaches the browser. If GEMINI_API_KEY is not set but ANTHROPIC_API_KEY is,
-// it falls back to Claude, so switching back needs no code change. Shoqan is scoped hard to English/Kazakh language help and
-// in-app navigation; the system prompt below is the only thing enforcing
-// that, so it's deliberately explicit and repeats the boundary at the end.
+// Shoqan, the in-app helper, in safe mode for learners aged 8-16 (api/_safety.js).
+// Runs on Claude (Anthropic API) only: Gemini API terms forbid services aimed at
+// people under 18, and on Gemini's free tier Google may use prompts to improve
+// its products. Anthropic allows products for minors with safeguards; the one
+// it requires is telling users they talk to an AI (the chat header says so).
+// Scope (English, Kazakh, the app) and child-safety rules are in the system
+// prompt; personal data, crisis messages, links and contacts are handled in code.
 import { requireAuth } from "./_auth.js";
 import { takeQuota, refundQuota } from "./_usage.js";
 import { cors } from "./_cors.js";
+import { checkInput, cleanOutput, CHILD_SAFETY_PROMPT, SAFETY_REPLIES } from "./_safety.js";
 
 // Requests per learner per UTC day. "chat" is the Shoqan chat window;
 // "tool" is feedback inside lessons (thinking trail, debate of the week),
@@ -20,8 +23,7 @@ const MAX_CHARS = 4000;
 export const HINT_STEPS = 3;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
-// Trying several Gemini models can take longer than Vercel's default limit,
-// which cuts the function off with a 504.
+// Two model names are tried in turn (see askClaude); keep well under Vercel's limit.
 export const config = { maxDuration: 60 };
 
 const SYSTEM_PROMPT = `You are Shoqan, the in-app assistant for Ertegi English — a mobile web app that teaches English to Kazakhstani students through Kazakh folklore (tales such as Aldar Köse and Zhirenshe Sheshen), each told across five CEFR levels (A1-C1).
@@ -62,7 +64,7 @@ STRICT BOUNDARIES:
 
 // What the quiz told us about this request, added after the fixed prompt.
 export function buildSystemPrompt({ hintStep, level } = {}) {
-  const parts = [SYSTEM_PROMPT];
+  const parts = [CHILD_SAFETY_PROMPT, SYSTEM_PROMPT];
   if (hintStep) {
     const what = {
       1: "Step 1: only point to the place in the tale where the answer is. Do not give, name or rule out any option.",
@@ -82,103 +84,50 @@ export function buildSystemPrompt({ hintStep, level } = {}) {
   return parts.join("\n\n");
 }
 
+// The Messages API wants the chat to open with the learner and the roles to
+// alternate: drop leading replies, join neighbours with the same role.
+export function alternate(messages) {
+  const out = [];
+  for (const m of messages) {
+    if (!out.length && m.role !== "user") continue;
+    const last = out[out.length - 1];
+    if (last && last.role === m.role) last.content = `${last.content}\n\n${m.content}`;
+    else out.push({ role: m.role, content: m.content });
+  }
+  return out;
+}
+
 const FALLBACK_REPLY = "Sorry, I couldn't come up with a reply just now.";
 
-// Gemini wants roles "user" / "model" and the chat must open with the user.
-// Google retires model names from time to time, so try the configured one,
-// then the "latest" alias, then older and lighter names. A 404 (retired name)
-// or a busy model (429/500/503, common on the free tier) moves on to the next.
-const GEMINI_MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.5-flash"]
+// The configured model first, then current and previous Haiku names: a name
+// Anthropic has retired answers 404, and the next one is tried.
+const CLAUDE_MODELS = [process.env.SHOQAN_MODEL, "claude-haiku-5-5", "claude-haiku-4-5-20251001"]
   .filter((m, i, all) => m && all.indexOf(m) === i);
 
-async function geminiOnce(apiKey, model, contents, withThinkingOff, system) {
-  const generationConfig = { maxOutputTokens: 800, temperature: 0.7 };
-  // Thinking off: a chat bubble needs a quick short answer, and thinking
-  // tokens would otherwise eat into the output limit.
-  if (withThinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  return fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
+async function askClaude(apiKey, messages, system) {
+  for (const model of CLAUDE_MODELS) {
+    const upstream = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey.trim() },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig }),
-      // Without a limit a stalled Google answer keeps the chat spinning forever.
-      signal: AbortSignal.timeout(12000),
-    },
-  );
-}
-
-async function askGemini(apiKey, messages, system) {
-  const contents = messages
-    .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }))
-    .filter((m, i, all) => all.findIndex((x) => x.role === "user") <= i);
-  if (contents.length === 0) return { status: 400, error: "The chat has no learner message yet." };
-  let last = { status: 502, error: "The AI service is busy. Try again in a minute." };
-  const started = Date.now();
-  for (const model of GEMINI_MODELS) {
-    // Leave time to answer before Vercel's 60 s limit.
-    if (Date.now() - started > 40000) break;
-    let upstream;
-    try {
-      upstream = await geminiOnce(apiKey, model, contents, true, system);
-    } catch (err) {
-      if (err?.name !== "TimeoutError") throw err;
-      console.error(`[shoqan] Gemini ${model} timed out`);
-      last = { status: 504, error: "The AI service took too long to answer." };
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({ model, max_tokens: 400, temperature: 0.3, system, messages }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (upstream.status === 404) {
+      console.error(`[shoqan] Claude model ${model} not found, trying the next one`);
       continue;
     }
-    // A model that doesn't take the thinking setting answers 400, not always
-    // naming it ("Request contains an invalid argument."): ask again without it.
-    if (upstream.status === 400) {
-      const body = await upstream.text();
-      console.error(`[shoqan] Gemini ${model} 400:`, body.slice(0, 500));
-      try {
-        upstream = await geminiOnce(apiKey, model, contents, false, system);
-      } catch (err) {
-        if (err?.name !== "TimeoutError") throw err;
-        last = { status: 504, error: "The AI service took too long to answer." };
-        continue;
-      }
+    if (!upstream.ok) {
+      console.error(`[shoqan] Claude ${model} ${upstream.status}:`, (await upstream.text()).slice(0, 500));
+      return { status: 502, error: "The AI service is busy. Try again in a minute." };
     }
-    if (upstream.ok) {
-      const data = await upstream.json();
-      const reply = (data?.candidates?.[0]?.content?.parts || [])
-        .map((p) => p.text || "")
-        .join("")
-        .trim();
-      return { reply };
-    }
-    const body = await upstream.text();
-    console.error(`[shoqan] Gemini ${model} ${upstream.status}:`, body.slice(0, 500));
-    // The raw upstream body stays in the logs, never in the learner's browser.
-    last = { status: upstream.status === 429 ? 503 : 502, error: "The AI service is busy. Try again in a minute." };
-    if (![400, 404, 429, 500, 503].includes(upstream.status)) break;
+    const data = await upstream.json();
+    return { reply: data?.content?.find((block) => block.type === "text")?.text };
   }
-  return last;
-}
-
-async function askClaude(apiKey, messages, system) {
-  const upstream = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: "claude-haiku-4-5-20251001",
-      max_tokens: 400,
-      system,
-      messages,
-    }),
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!upstream.ok) {
-    console.error(`[shoqan] Claude ${upstream.status}:`, (await upstream.text()).slice(0, 500));
-    return { status: 502, error: "The AI service is busy. Try again in a minute." };
-  }
-  const data = await upstream.json();
-  return { reply: data?.content?.find((block) => block.type === "text")?.text };
+  return { status: 502, error: "The AI service is busy. Try again in a minute." };
 }
 
 export default async function handler(req, res) {
@@ -191,15 +140,13 @@ export default async function handler(req, res) {
   console.log("[shoqan] request received");
   const auth = await requireAuth(req, res);
   if (!auth) return; // requireAuth already wrote the 401
-  console.log("[shoqan] signed in, asking", process.env.GEMINI_API_KEY ? "Gemini" : "Claude");
 
   const { user, admin } = auth;
 
   // Check the request before counting it, so a broken one costs nothing.
-  const geminiKey = (process.env.GEMINI_API_KEY || "").trim();
   const anthropicKey = (process.env.ANTHROPIC_API_KEY || "").trim();
-  if (!geminiKey && !anthropicKey) {
-    console.error("[shoqan] neither GEMINI_API_KEY nor ANTHROPIC_API_KEY is set");
+  if (!anthropicKey) {
+    console.error("[shoqan] ANTHROPIC_API_KEY is not set");
     res.status(500).json({ error: "The assistant is not set up on the server." });
     return;
   }
@@ -226,6 +173,17 @@ export default async function handler(req, res) {
     content: m.content.slice(0, MAX_CHARS),
   }));
 
+  // Safe mode: a last message with personal data or signs of crisis never
+  // reaches the model and costs nothing; such messages earlier in the history
+  // are dropped from what the model sees.
+  const flagged = checkInput(trimmedMessages[trimmedMessages.length - 1].content);
+  if (flagged) {
+    console.warn("[shoqan-safety]", flagged);
+    res.status(200).json({ reply: SAFETY_REPLIES[flagged], safety: flagged });
+    return;
+  }
+  const safeMessages = alternate(trimmedMessages.filter((m) => m.role !== "user" || !checkInput(m.content)));
+
   const system = buildSystemPrompt({ hintStep, level });
 
   const quota = await takeQuota(admin, user.id, kind, DAILY_LIMIT[kind]);
@@ -237,15 +195,13 @@ export default async function handler(req, res) {
   }
 
   try {
-    const result = geminiKey
-      ? await askGemini(geminiKey, trimmedMessages, system)
-      : await askClaude(anthropicKey, trimmedMessages, system);
+    const result = await askClaude(anthropicKey, safeMessages, system);
     if (result.error) {
       if (result.status >= 500) await refundQuota(admin, user.id, kind);
       res.status(result.status).json({ error: result.error });
       return;
     }
-    res.status(200).json({ reply: result.reply || FALLBACK_REPLY });
+    res.status(200).json({ reply: cleanOutput(result.reply) || FALLBACK_REPLY });
   } catch (err) {
     console.error("[shoqan] request failed:", err);
     await refundQuota(admin, user.id, kind);
