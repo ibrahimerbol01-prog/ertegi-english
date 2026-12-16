@@ -173,7 +173,7 @@ export function AccountDeletedScreen({ lang, onDone }: { lang: string; onDone: (
     <div className="relative min-h-dvh w-full flex items-center justify-center bg-sand px-4 py-10 overflow-hidden">
       <SteppeBackground />
       <main className="relative z-10 w-full max-w-[400px] card px-6 py-9 text-center">
-        <span className="mx-auto w-16 h-16 rounded-[20px] bg-jade flex items-center justify-center shadow-[0_5px_0_#0F6446]">
+        <span className="mx-auto w-16 h-16 rounded-[20px] bg-jade-ink flex items-center justify-center lift">
           <Check className="w-9 h-9 text-white" strokeWidth={3} aria-hidden="true" />
         </span>
         <h1 tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })} className="large-title mt-5 outline-none">

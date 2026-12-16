@@ -22,7 +22,7 @@ export function TapWords({ text, active, onTap, className = "" }: {
             type="button"
             onClick={() => onTap(tok.text, index)}
             aria-pressed={on}
-            className={`inline-block min-w-6 text-center rounded-md px-0.5 -mx-0.5 py-1 focus-visible:outline-2 focus-visible:outline-sky-ink ${on ? "bg-sun-hl" : "hover:bg-sun-soft"}`}
+            className={`inline-block rounded-md px-0.5 -mx-0.5 py-1 focus-visible:outline-2 focus-visible:outline-sky-ink ${on ? "bg-sun-hl" : "hover:bg-sun-soft"}`}
           >
             {tok.text}
           </button>

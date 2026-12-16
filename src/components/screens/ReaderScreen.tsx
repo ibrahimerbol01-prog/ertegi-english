@@ -135,9 +135,9 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
               onClick={() => setSelectedStory(story.id)}
               className="w-full flex items-center gap-4 p-4 text-left hover:bg-sand/60 transition-colors"
             >
-              <StoryCover id={story.id} className="w-[72px] h-[72px] rounded-2xl shrink-0 shadow-[0_3px_0_var(--color-line-2)]" />
+              <StoryCover id={story.id} className="w-[72px] h-[72px] rounded-2xl shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="eyebrow text-sky-ink">{lang === "kk" ? story.sceneLabelKk : displayTitle(story.sceneLabel)}</p>
+                <p className="eyebrow text-sky-ink !tracking-[0.06em] truncate">{lang === "kk" ? story.sceneLabelKk : displayTitle(story.sceneLabel)}</p>
                 <h2 className="font-display font-extrabold text-[17px] text-ink leading-snug mt-0.5">{displayTitle(story.title)}</h2>
                 <p className="text-sm text-ink-2 line-clamp-1 mt-0.5">{story.storyDesc[lang] || story.storyDesc.en}</p>
               </div>
@@ -177,7 +177,7 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
                 onClick={() => setSelectedLevel(lvl.id)}
                 className="tile w-full flex items-center gap-4 p-3.5 text-left hover:border-sky/50"
               >
-                <span className={`w-14 h-14 rounded-2xl ${c.bg} ${c.edge} flex items-center justify-center font-display font-black text-xl text-white shrink-0`}>
+                <span className={`w-14 h-14 rounded-2xl ${c.bg} ${c.fg} ${c.edge} flex items-center justify-center font-display font-black text-xl shrink-0`}>
                   {lvl.badge}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -392,7 +392,7 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
             <p className="eyebrow truncate">{lang === "kk" ? currentStory.sceneLabelKk : displayTitle(currentStory.sceneLabel)}</p>
             <h1 tabIndex={-1} className="font-display font-black text-ink text-[22px] leading-tight truncate outline-none">{displayTitle(currentStory.title)}</h1>
           </div>
-          <span className={`shrink-0 h-9 min-w-11 px-3 rounded-full ${levelColor.bg} flex items-center justify-center font-display font-black text-white text-[15px]`}>
+          <span className={`shrink-0 h-9 min-w-11 px-3 rounded-full ${levelColor.bg} ${levelColor.fg} flex items-center justify-center font-display font-black text-[15px]`}>
             {selectedLevel}
           </span>
         </div>
@@ -439,13 +439,13 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
           <button
             onClick={handleToggleReadAlong}
             aria-label={isReadAlongPlaying ? tr("Бірге оқуды тоқтату", "Pause read-along") : tr("Бірге оқуды бастау", "Start read-along")}
-            className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-transform active:translate-y-[3px] ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 lift transition-transform active:scale-95 ${
               isReadAlongPlaying
-                ? "bg-[#C4441E] text-white shadow-[0_3px_0_var(--color-felt-deep)] active:shadow-none"
-                : "bg-sun text-ink shadow-[0_3px_0_var(--color-sun-deep)] active:shadow-none"
+                ? "bg-night text-white"
+                : "bg-sky text-white"
             }`}
           >
-            {isReadAlongPlaying ? <Pause size={20} className="fill-white" /> : <Play size={20} className="fill-ink ml-0.5" />}
+            {isReadAlongPlaying ? <Pause size={20} className="fill-white" /> : <Play size={20} className="fill-white ml-0.5" />}
           </button>
           <div className="flex-1 min-w-0">
             <p className="font-display font-extrabold text-ink text-[15px]">{tr("Бірге оқу", "Read along")}</p>

@@ -96,7 +96,7 @@ export const LevelUpModal = ({ show, rank, onClose }: { show: boolean; rank: num
         <div className="relative card overflow-hidden p-7 text-center animate-rank-pop">
           <KilimStrip className="absolute top-0 inset-x-0 h-2 w-full" />
           <CloseButton onClick={onClose} className="absolute top-4 right-4" />
-          <span className="mx-auto mt-2 w-20 h-20 rounded-full bg-sun flex items-center justify-center shadow-[0_5px_0_var(--color-sun-deep)]">
+          <span className="mx-auto mt-2 w-20 h-20 rounded-full bg-ember flex items-center justify-center lift">
             <Shanyraq className="w-12 h-12 text-white" strokeWidth={4} />
           </span>
           <p className="eyebrow mt-5 text-sun-deep">{kk ? "Жаңа деңгей" : "Rank achieved"}</p>
@@ -125,7 +125,8 @@ export const AchievementBanner = ({ achievement, onDone }: { achievement: { icon
   if (!achievement) return null;
 
   return (
-    <div role="status" className="fixed top-[max(env(safe-area-inset-top),12px)] left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-32px)] max-w-[380px] pointer-events-none">
+    // Stage 3: above the tab bar (bottom), not over the screen title and the counters at the top.
+    <div role="status" className="fixed bottom-[calc(env(safe-area-inset-bottom)+96px)] md:bottom-8 left-1/2 md:left-[calc(50%+128px)] -translate-x-1/2 z-[70] w-[calc(100%-32px)] max-w-[380px] pointer-events-none">
       {/* Dark brand toast: night with a gold label, the same as the hero blocks. */}
       <div className="animate-achievement rounded-2xl bg-night text-white shadow-[0_12px_32px_-12px_rgb(30_28_25/0.6)] p-3 flex items-center gap-3 pointer-events-auto">
         {achievement.badge

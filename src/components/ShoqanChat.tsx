@@ -219,7 +219,7 @@ export const ShoqanChat = ({ hidden = false }: { hidden?: boolean }) => {
           ? { right: "calc(env(safe-area-inset-right) + 12px)", bottom: "calc(max(env(safe-area-inset-bottom), 8px) + 74px)" }
           : { left: pos.x, top: pos.y }}
         // Below the dialogs (z-60 and up), above the tab bar (z-30).
-        className={`fixed z-[55] rounded-full overflow-hidden border-[3px] border-card ring-2 ring-sun shadow-[0_4px_0_var(--color-sun-deep),0_10px_24px_-8px_rgba(28,35,51,0.35)] transition-transform duration-200 ${
+        className={`fixed z-[55] rounded-full overflow-hidden border-[3px] border-card ring-2 ring-sun shadow-[0_10px_24px_-8px_rgb(var(--shadow-rgb)/0.45)] transition-transform duration-200 ${
           phone ? "w-14 h-14" : "w-16 h-16 touch-none cursor-grab active:cursor-grabbing"
         } ${open || hidden || (phone && tucked) ? "scale-0 pointer-events-none" : "scale-100"}`}
         title={phone ? undefined : tr("Шоқаннан сұра: жылжыту үшін сүйре, ашу үшін бас", "Ask Shoqan — drag to move, tap to open")}

@@ -35,7 +35,7 @@ export function SetPasswordScreen({ lang, onDone }: { lang: Lang; onDone: () => 
       <div className="relative z-10 w-full max-w-[400px] card overflow-hidden px-6 pt-10 pb-7 space-y-5">
         <KilimStrip className="absolute top-0 inset-x-0 h-2 w-full" />
         <div className="text-center">
-          <span className="mx-auto w-16 h-16 rounded-[20px] bg-sky flex items-center justify-center shadow-[0_5px_0_var(--color-sky-deep)]">
+          <span className="mx-auto w-16 h-16 rounded-[20px] bg-ember flex items-center justify-center lift">
             <Shanyraq className="w-11 h-11 text-white" strokeWidth={4} />
           </span>
           <h1 className="large-title mt-5">{saved ? tr("Құпиясөз жаңартылды", "Password updated") : tr("Жаңа құпиясөз", "Choose a new password")}</h1>

@@ -84,7 +84,7 @@ export const DICT = {
     downloadBuklet: "Бөлісу",
     tapWordHint: "Сөзді бассаң, аудармасы мен айтылуы шығады.",
     // Landing and the guest reader (redesign stage 7). Kazakh copy is verbatim from the
-    // redesign brief; teachersText is English in both languages until the owner translates it.
+    // redesign brief. teachersText kk: stage 3 translation, for the owner to check.
     landingBadge: "Біз үшін — кішкентай қадам, Қазақстан үшін — үлкен мүмкіндік",
     landingTitle1: "Таныс ертегі.",
     landingTitle2: "Жаңа тіл.",
@@ -95,7 +95,7 @@ export const DICT = {
     landingSample: "Aldar Köse is a poor but very clever man. He has no coat. He has no horse.",
     threeSteps: "Үш қадам",
     forTeachers: "Мұғалімдерге",
-    teachersText: "Create a class, share its code, and see your class's progress and the words it finds hard.",
+    teachersText: "Сынып ашып, кодын оқушыларға бер: сыныптың үлгерімі мен оған қиын тиген сөздерді көресің.",
     honestTitle: "Шынайы айтамыз",
     honestText: "Нәтиже әлі өлшенген жоқ. 2027 жылы зерттеу жүргіземіз.",
     privacyPolicy: "Құпиялылық саясаты",
