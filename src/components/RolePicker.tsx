@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { BookOpen, Check, ChevronRight, Presentation } from "lucide-react";
 import { IconBoard, IconLearner } from "./Icons";
 import { Shanyraq, SteppeBackground, KilimStrip } from "./Ornaments";
 import type { Role } from "../utils/role";
@@ -119,11 +119,12 @@ export function RoleSwitchRow({ kk, to, onSwitch }: { kk: boolean; to: Role; onS
     // On success the app reopens on the other side, so only failure needs a word here.
     if (!ok) { inFlight.current = false; setBusy(false); setFailed(true); }
   };
-  const Icon = to === "teacher" ? IconBoard : IconLearner;
+  // Same row shape as the other settings rows: a small flat tile, text, chevron.
+  const Icon = to === "teacher" ? Presentation : BookOpen;
   return (
     <div>
-      <button onClick={run} disabled={busy} className="w-full flex items-center gap-3 px-4 min-h-[56px] text-left hover:bg-sand/60 disabled:opacity-60">
-        <Icon size={32} className="shrink-0" />
+      <button onClick={run} disabled={busy} className="w-full flex items-center gap-3 px-4 py-3 min-h-[56px] text-left hover:bg-sand/60 disabled:opacity-60">
+        <span className="w-8 h-8 rounded-lg bg-night flex items-center justify-center shrink-0"><Icon size={16} className="text-white" aria-hidden="true" /></span>
         <span className="flex-1 min-w-0">
           <span className="block text-[16px] text-ink">
             {to === "teacher" ? (kk ? "Мұғалім режиміне ауысу" : "Switch to teacher") : (kk ? "Оқушы режиміне ауысу" : "Switch to learner")}
@@ -134,7 +135,7 @@ export function RoleSwitchRow({ kk, to, onSwitch }: { kk: boolean; to: Role; onS
               : (kk ? "Ертегі оқу, сөз жаттау, сыныпқа қосылу" : "Read tales, learn words, join a class")}
           </span>
         </span>
-        {busy && <span className="text-[13px] text-ink-2">{kk ? "Күте тұр..." : "Wait..."}</span>}
+        {busy ? <span className="text-[13px] text-ink-2">{kk ? "Күте тұр..." : "Wait..."}</span> : <ChevronRight size={18} className="text-ink-3 shrink-0" aria-hidden="true" />}
       </button>
       {failed && (
         <p role="alert" className="px-4 pb-3 text-[14px] font-semibold text-rose-ink">

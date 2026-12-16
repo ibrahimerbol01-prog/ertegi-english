@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, LogOut, Share2 } from "lucide-react";
+import { ChevronRight, Languages, LogOut, Share2 } from "lucide-react";
 import { Sheet } from "../UIHelpers";
 import { Shanyraq, OrnamentBand } from "../Ornaments";
 import { AvatarBadge } from "../AvatarBadge";
@@ -136,7 +136,10 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
       <div className="card overflow-hidden divide-y divide-line">
         {roleSwitch}
         <div className="flex items-center justify-between gap-3 px-4 min-h-[56px]">
-          <span className="text-[16px] text-ink">{lang === "kk" ? "Тіл" : "Language"}</span>
+          <span className="flex items-center gap-3 text-[16px] text-ink">
+            <span className="w-8 h-8 rounded-lg bg-sky-deep flex items-center justify-center"><Languages size={16} className="text-white" aria-hidden="true" /></span>
+            {lang === "kk" ? "Тіл" : "Language"}
+          </span>
           {setLang && (
             <div className="segmented w-[120px]" role="group" aria-label={lang === "kk" ? "Тіл" : "Language"}>
               <button aria-pressed={lang === "kk"} onClick={() => setLang("kk")}>ҚАЗ</button>
