@@ -82,8 +82,8 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
             </div>
             <div className="mt-10 lg:mt-14 grid gap-12 lg:grid-cols-[1fr_380px] lg:items-center">
               <div>
-                <p className="text-[15px] font-bold leading-snug text-sun max-w-[460px]">{t.landingBadge}</p>
-                <h1 className="mt-3 font-display font-black text-[40px] md:text-[52px] lg:text-[64px] leading-[1.05] tracking-tight">
+                <p className="inline-flex items-start gap-2 rounded-[14px] border border-sun/35 bg-sun/10 px-3.5 py-1.5 text-[14px] font-bold leading-snug text-sun max-w-[460px] lg:max-w-none"><span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 shrink-0 rounded-full bg-sun" />{t.landingBadge}</p>
+                <h1 className="mt-4 font-display font-black text-[40px] md:text-[52px] lg:text-[64px] leading-[1.05] tracking-tight">
                   {t.landingTitle1}<br />
                   <span className="text-sun">{t.landingTitle2}</span>
                 </h1>
