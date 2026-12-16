@@ -38,7 +38,7 @@ function Motif({ id }: { id: string }) {
       return (
         <g>
           {[[22, 30, 13], [50, 22, 16], [78, 30, 13]].map(([x, y, s]) => (
-            <text key={x} x={x} y={y} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize={s} fill={SUN}>?</text>
+            <text key={x} x={x} y={y} textAnchor="middle" fontFamily="Golos Text, sans-serif" fontWeight="800" fontSize={s} fill={SUN}>?</text>
           ))}
           <circle cx="12" cy="12" r="1.2" fill={CREAM} /><circle cx="88" cy="14" r="1.2" fill={CREAM} /><circle cx="66" cy="10" r="1" fill={CREAM} />
           <path d="M26 60Q50 34 74 60Z" fill={CREAM} />

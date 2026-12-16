@@ -32,26 +32,26 @@ describe("self-hosted fonts", () => {
     expect(hits).toEqual([]);
   });
 
-  it("every face is Inter or Nunito, swaps, has a unicode-range and a file in public/fonts", () => {
+  it("every face is Golos Text or Cormorant Garamond, swaps, has a unicode-range and a file in public/fonts", () => {
     expect(faces.length).toBeGreaterThan(0);
     for (const f of faces) {
-      expect(["'Inter'", "'Nunito'"]).toContain(field(f, "font-family"));
+      expect(["'Golos Text'", "'Cormorant Garamond'"]).toContain(field(f, "font-family"));
       expect(field(f, "font-display")).toBe("swap");
       expect(field(f, "unicode-range")).not.toBe("");
       const url = f.match(/url\(([^)]+)\)/)![1];
-      expect(url).toMatch(/^\/fonts\/[a-z-]+\.woff2$/);
+      expect(url).toMatch(/^\/fonts\/[a-z0-9-]+\.woff2$/);
       expect(existsSync(join(root, "public", url)), url).toBe(true);
     }
   });
 
-  it("the weights the UI uses are there: Inter 400–700, Nunito 700–900", () => {
+  it("the weights the UI uses are there: Golos Text 400–800, Cormorant Garamond 600–700", () => {
     const weights = (fam: string) => new Set(faces.filter((f) => field(f, "font-family") === `'${fam}'`).map((f) => field(f, "font-weight")));
-    for (const w of ["400", "500", "600", "700"]) expect(weights("Inter")).toContain(w);
-    for (const w of ["700", "800", "900"]) expect(weights("Nunito")).toContain(w);
+    for (const w of ["400", "500", "600", "700", "800"]) expect(weights("Golos Text")).toContain(w);
+    for (const w of ["600", "700"]) expect(weights("Cormorant Garamond")).toContain(w);
   });
 
   it("every letter of the Kazakh alphabet is covered in both families", () => {
-    for (const fam of ["Inter", "Nunito"]) {
+    for (const fam of ["Golos Text", "Cormorant Garamond"]) {
       const ranges = faces.filter((f) => field(f, "font-family") === `'${fam}'`).map((f) => field(f, "unicode-range"));
       const missing = [...KAZAKH].filter((ch) => !ranges.some((r) => covers(r, ch.codePointAt(0)!)));
       expect(missing, fam).toEqual([]);
@@ -59,7 +59,7 @@ describe("self-hosted fonts", () => {
   });
 
   it("the licences ship with the fonts", () => {
-    for (const f of ["OFL-Inter.txt", "OFL-Nunito.txt"]) expect(read(`public/fonts/${f}`)).toMatch(/SIL OPEN FONT LICENSE/i);
+    for (const f of ["OFL-GolosText.txt", "OFL-CormorantGaramond.txt"]) expect(read(`public/fonts/${f}`)).toMatch(/SIL OPEN FONT LICENSE/i);
   });
 
   it("every build loads them the same way (no research-only branch), and the CSP allows only own fonts", () => {
