@@ -411,8 +411,9 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
         </div>
       </header>
 
-      {/* Only Aldar Köse has an animated scene so far; the other tales show their cover. */}
-      <div className="relative rounded-[24px] overflow-hidden h-48 sm:h-56">
+      {/* Only Aldar Köse has an animated scene so far; the other tales show their cover.
+          A short banner, so the tale's text starts on the first screen of a phone (review 15.12). */}
+      <div className="relative rounded-[20px] overflow-hidden h-32 sm:h-48">
         {currentStory.id === "aldar_kose" ? (
           <>
             <StoryVideo src={BG_VIDEO_ASSETS.read} poster={BG_VIDEO_ASSETS.readPoster} videoRef={videoRef} className="absolute inset-0" />
@@ -431,9 +432,6 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
           <StoryCover id={currentStory.id} wide className="absolute inset-0 w-full h-full" />
         )}
       </div>
-
-      {/* R4: the research build shows the text only: no history notes, plot choice, trail or week words, which a control text could not have. */}
-      {!RESEARCH_MODE && <StoryHistory storyId={currentStory.id} lang={lang} />}
 
       {/* Read-along player (Apple Music mini player) */}
       <div className="card p-3.5 space-y-3">
@@ -548,6 +546,10 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
         </button>}
       </div>
       {!RESEARCH_MODE && <TrailButton storyId={currentStory.id} level={selectedLevel} text={text} lang={lang} userId={userId} onReward={onReward} />}
+
+      {/* The history note comes after the tale: read first, then the background.
+          R4: the research build shows the text only: no history notes, plot choice, trail or week words, which a control text could not have. */}
+      {!RESEARCH_MODE && <StoryHistory storyId={currentStory.id} lang={lang} />}
 
       {/* Word sheet */}
       <Sheet open={!!activeWord} onClose={() => { setActiveWord(null); setActiveIndex(null); }} label={tr("Сөз", "Word")}>

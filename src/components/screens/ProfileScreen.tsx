@@ -64,8 +64,8 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
     <div className="space-y-6 animate-pop-in">
       {/* Identity */}
       <div className="card overflow-hidden">
-        <div className="relative h-20 bg-sky">
-          <OrnamentBand className="absolute bottom-1 inset-x-0 h-4 w-full text-white/25" />
+        <div className="relative h-20 bg-night">
+          <OrnamentBand className="absolute bottom-1 inset-x-0 h-4 w-full text-sun/35" />
         </div>
         <div className={`px-5 ${editor ? "pb-3" : "pb-5"} flex items-end gap-4`}>
           <div className="relative w-[88px] h-[88px] shrink-0 -mt-11">
