@@ -210,7 +210,7 @@ export function StoryHistory({ storyId, lang }: { storyId: string; lang: string 
         <IconScroll size={30} />
       </span>
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.08em] text-sun">{l === "kk" ? "Тарихи дерек" : "History"}</p>
+        <p className="text-xs font-bold text-sun">{l === "kk" ? "Тарихи дерек" : "History"}</p>
         <p className="text-sm leading-relaxed text-white/90 mt-1">{note[l]}</p>
       </div>
     </div>

@@ -45,7 +45,7 @@ function PathIsland({ label, caption, color, edge, x, onClick, locked, highlight
     <div className={`relative flex flex-col items-center ${bubble ? "mt-12" : ""}`} style={{ transform: `translateX(${x}px)` }}>
       {highlight && <span aria-hidden="true" className="absolute top-0 w-[92px] h-[86px] -mt-2 rounded-[50%] border-4 border-sun/40 animate-pulse" />}
       {bubble && (
-        <span className="absolute bottom-full mb-3 left-1/2 animate-bob whitespace-nowrap px-3 py-1.5 rounded-xl bg-card border-2 border-line font-display font-black text-xs uppercase tracking-[0.06em] text-ember-ink">
+        <span className="absolute bottom-full mb-3 left-1/2 animate-bob whitespace-nowrap px-3 py-1.5 rounded-xl bg-card border-2 border-line font-display font-black text-xs text-ember-ink">
           {bubble}
           <span aria-hidden="true" className="absolute top-full left-1/2 -translate-x-1/2 -mt-[5px] w-2.5 h-2.5 rotate-45 bg-card border-r-2 border-b-2 border-line" />
         </span>
@@ -121,7 +121,8 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       <div className="pt-2">
         <p className="eyebrow mb-1">{lang === "kk" ? "Бүгін" : "Today"}</p>
         <h1 className="large-title">{lang === "kk" ? "Сәлем" : "Hi"}{firstName ? `, ${firstName}` : ""}!</h1>
-        <p className="text-[15px] text-ink-2 mt-2 leading-relaxed">{t.homeSubtitle}</p>
+        {/* Stage 4: the v2 home drops the daily repeated tagline; the continue card says what to do. */}
+        {!v2 && <p className="text-[15px] text-ink-2 mt-2 leading-relaxed">{t.homeSubtitle}</p>}
       </div>
 
       {mascot}
@@ -182,7 +183,8 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
 
       {/* The teacher's assignments come first: they have a due date. */}
       {assignments}
-      {placement}
+      {/* Stage 4: the level check is offered up front only before any progress; later it lives in More. */}
+      {(!v2 || progress.size === 0) && placement}
 
       {/* Continue card: only once there is progress, otherwise the first island is the start */}
       {!v2 && progress.size > 0 && (
@@ -205,35 +207,42 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       </button>
       )}
 
-      {/* Shoqan by the path, like Duolingo's owl: tip of the day + a ready question */}
-      {!RESEARCH_MODE && <div className="flex items-end gap-3">
-        <div onClick={() => setTipIdx((i) => (i + 1) % SHOQAN_TIPS.length)} title={lang === "kk" ? "Келесі кеңес үшін Шоқанды бас" : "Tap Shoqan for another tip"} className="w-16 h-16 rounded-full overflow-hidden border-[3px] border-sun lift shrink-0 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"><ShoqanFace label="Shoqan" /></div>
-        <div key={tipIdx} className="relative flex-1 card p-4 rounded-bl-md animate-pop-in">
-          <p className="eyebrow text-sun-deep">{lang === "kk" ? "Шоқанның кеңесі" : "Shoqan's tip"}</p>
-          <p className="text-[15px] text-ink mt-1 leading-snug">{tip[lang === "kk" ? "kk" : "en"]}</p>
-          <button
-            onClick={() => window.dispatchEvent(new CustomEvent("shoqan:open", { detail: tip.ask }))}
-            className="mt-2 text-sm font-bold text-sky-deep"
-          >
-            {lang === "kk" ? "Шоқаннан сұра ›" : "Ask Shoqan ›"}
-          </button>
-        </div>
-      </div>}
-
       {/* R4: the research build keeps the core loop only. */}
       {!RESEARCH_MODE && (
         <details className="group card p-0 overflow-hidden">
-          <summary className="list-none cursor-pointer min-h-[56px] px-5 flex items-center justify-between font-display font-extrabold text-[17px] text-ink">
-            {lang === "kk" ? "Тағы" : "More"}
+          <summary className="list-none cursor-pointer min-h-[56px] px-5 py-3 flex items-center justify-between gap-3 font-display font-extrabold text-[17px] text-ink">
+            <span>
+              {lang === "kk" ? "Тағы" : "More"}
+              <span className="block font-body font-normal text-[14px] text-ink-2">{lang === "kk" ? "Шоқанның кеңесі, апта сөздері, мақалдар" : "Shoqan's tip, words of the week, proverbs"}</span>
+            </span>
             <span aria-hidden="true" className="text-ink-3 transition-transform group-open:rotate-90">›</span>
           </summary>
           <div className="space-y-6 p-4 pt-0">
+            {/* Shoqan's tip of the day (in More since stage 4) */}
+            {!RESEARCH_MODE && <div className="flex items-end gap-3">
+              <div onClick={() => setTipIdx((i) => (i + 1) % SHOQAN_TIPS.length)} title={lang === "kk" ? "Келесі кеңес үшін Шоқанды бас" : "Tap Shoqan for another tip"} className="w-16 h-16 rounded-full overflow-hidden border-[3px] border-sun lift shrink-0 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"><ShoqanFace label="Shoqan" /></div>
+              <div key={tipIdx} className="relative flex-1 card p-4 rounded-bl-md animate-pop-in">
+                <p className="eyebrow text-sun-deep">{lang === "kk" ? "Шоқанның кеңесі" : "Shoqan's tip"}</p>
+                <p className="text-[15px] text-ink mt-1 leading-snug">{tip[lang === "kk" ? "kk" : "en"]}</p>
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent("shoqan:open", { detail: tip.ask }))}
+                  className="mt-2 text-sm font-bold text-sky-deep"
+                >
+                  {lang === "kk" ? "Шоқаннан сұра ›" : "Ask Shoqan ›"}
+                </button>
+              </div>
+            </div>}
+            {v2 && progress.size > 0 && placement}
             {!RESEARCH_MODE && <WeekWordsCard lang={lang} userId={userId} progress={progress} onReward={onReward} />}
             {!RESEARCH_MODE && <MaqalCard lang={lang} userId={userId} onReward={onReward} />}
             {!RESEARCH_MODE && <LegendDeckEntry lang={lang} userId={userId} onOpen={onOpenCards} />}
             {!RESEARCH_MODE && <CouncilCard lang={lang} userId={userId} progress={progress} onReward={onReward} />}
           </div>
         </details>
+      )}
+
+      {v2 && (
+        <h2 className="font-display font-black text-[24px] text-ink pt-4">{lang === "kk" ? "Ертегілер жолы" : "Your path"}</h2>
       )}
 
       {/* Caravan path: one unit per story, islands are CEFR levels */}

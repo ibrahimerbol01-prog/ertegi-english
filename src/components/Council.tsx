@@ -248,7 +248,7 @@ function CouncilRound({ q, kk, userId, vote, onChange, onPush, onReward }: {
 
   const evidence = (
     <div className="mt-3 rounded-2xl bg-sun-soft p-4">
-      <p className="text-xs font-bold uppercase tracking-[0.06em] text-sun-deep">{tr("Ертегіде (A2)", "In the tale (A2)")}</p>
+      <p className="text-xs font-bold text-sun-deep">{tr("Ертегіде (A2)", "In the tale (A2)")}</p>
       <p className="text-[15px] text-ink mt-1 leading-relaxed italic">{q.evidence}</p>
       <button onClick={() => safePlayVoice(q.evidence)} className="mt-2 h-8 px-3 rounded-full bg-card text-ink text-sm font-bold inline-flex items-center gap-1.5">
         <Volume2 size={15} /> {tr("Тыңдау", "Listen")}
@@ -316,7 +316,7 @@ function CouncilRound({ q, kk, userId, vote, onChange, onPush, onReward }: {
             {" · "}{kk ? CONF[vote.confidence ?? 1].kk : CONF[vote.confidence ?? 1].en}
           </p>
           <div className="mt-4 rounded-2xl border-2 border-line p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-3 flex items-center gap-1.5"><Users size={13} aria-hidden /> {enough && stats!.scope === "class" ? tr("Сыныбың бойынша", "Your class") : tr("Сынып қалай дауыс берді", "How the class voted")}</p>
+            <p className="text-xs font-bold text-ink-3 flex items-center gap-1.5"><Users size={13} aria-hidden /> {enough && stats!.scope === "class" ? tr("Сыныбың бойынша", "Your class") : tr("Сынып қалай дауыс берді", "How the class voted")}</p>
             {enough ? (
               <div className="space-y-2 mt-3">
                 {q.options.map((opt, i) => (

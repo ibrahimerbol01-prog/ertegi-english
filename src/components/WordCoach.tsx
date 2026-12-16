@@ -140,7 +140,7 @@ export function WordCoach({ savedWords, progress, userId, lang, onLearn, onRewar
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-display font-black text-[19px] text-ink leading-none">{w.word}</p>
-                    <span className={`text-xs font-bold uppercase tracking-[0.06em] rounded-full px-2 py-0.5 ${stretch ? "bg-sun-soft text-sun-deep" : "bg-sand-2 text-ink-2"}`}>
+                    <span className={`text-xs font-bold rounded-full px-2 py-0.5 ${stretch ? "bg-sun-soft text-sun-deep" : "bg-sand-2 text-ink-2"}`}>
                       {w.level}{stretch ? (kk ? " · келесі деңгей" : " · next level") : ""}
                     </span>
                   </div>

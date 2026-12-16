@@ -102,7 +102,7 @@ function CardFace({ card, lang, big = false, index = 0 }: { card: LegendCard; la
         <Emblem card={card} size={big ? "l" : "s"} delay={index} onColor />
       </div>
       <div className={`flex-1 flex flex-col justify-center text-center ${big ? "px-4 py-3" : "px-2 py-2"}`}>
-        <p className={`font-bold uppercase tracking-[0.08em] ${big ? "text-[13px] mb-1" : "text-xs mb-0.5"}`} style={{ color: look.text }}>{r[lang]}</p>
+        <p className={`font-bold ${big ? "text-[13px] mb-1" : "text-xs mb-0.5"}`} style={{ color: look.text }}>{r[lang]}</p>
         <p className={`font-display font-black text-ink leading-tight ${big ? "text-2xl" : "text-[12px] line-clamp-2"}`}>{lang === "kk" ? card.kk : card.name}</p>
         {big && lang !== "kk" && <p className="text-ink-3 font-semibold mt-0.5 text-sm">{card.kk}</p>}
       </div>
@@ -123,7 +123,7 @@ function CardBack({ card, lang, index = 0 }: { card: LegendCard; lang: Lang; ind
       <div className="h-2" style={{ background: look.face }} />
       <div className="flex-1 flex flex-col items-center justify-center gap-3 pt-2">
         <Emblem card={card} size="m" delay={index} />
-        <span className="flex items-center gap-1 text-xs font-black uppercase tracking-[0.08em]" style={{ color: look.text }}>
+        <span className="flex items-center gap-1 text-xs font-black" style={{ color: look.text }}>
           <Lock size={12} strokeWidth={3} /> {r[lang]}
         </span>
       </div>

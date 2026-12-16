@@ -259,7 +259,7 @@ function TrailFlow({ kk, claimQ, level, text, past, draft, onDraft, onSave, onFe
         <div className="mt-4">
           {last && (
             <div className="rounded-2xl bg-sand-2 p-3.5 mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-3 flex items-center gap-1.5"><History size={13} /> I used to think…</p>
+              <p className="text-xs font-bold text-ink-3 flex items-center gap-1.5"><History size={13} /> I used to think…</p>
               <p className="text-[15px] text-ink mt-1"><b>{label(last.choice)}.</b> {last.claim}</p>
               <p className="text-[13px] text-ink-2 mt-1">{tr("Енді ойың қандай? Now I think…", "What do you think now? Now I think…")}</p>
             </div>
@@ -348,22 +348,22 @@ function TrailFlow({ kk, claimQ, level, text, past, draft, onDraft, onSave, onFe
         <div className="mt-4">
           {past.length > 1 && (
             <div className="rounded-2xl bg-sand-2 p-3.5 mb-3">
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-3">I used to think…</p>
+              <p className="text-xs font-bold text-ink-3">I used to think…</p>
               <p className="text-[15px] text-ink mt-1"><b>{label(past[past.length - 2].choice)}.</b> {past[past.length - 2].claim}</p>
             </div>
           )}
           <div className="rounded-2xl bg-jade-soft p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-jade-deep">{past.length > 1 ? "Now I think…" : tr("Сенің пікірің", "Your claim")}</p>
+            <p className="text-xs font-bold text-jade-deep">{past.length > 1 ? "Now I think…" : tr("Сенің пікірің", "Your claim")}</p>
             <p className="text-[15px] text-ink mt-1"><b>{label(last.choice)}.</b> {last.claim}</p>
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-jade-deep mt-3">{tr("Дәлел", "Support")} ({last.level})</p>
+            <p className="text-xs font-bold text-jade-deep mt-3">{tr("Дәлел", "Support")} ({last.level})</p>
             {(last.evidenceText ?? []).map((line, i) => <p key={i} className="text-[15px] text-ink mt-1 italic">«{line}»</p>)}
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-jade-deep mt-3">{tr("Сұрақ", "Question")}</p>
+            <p className="text-xs font-bold text-jade-deep mt-3">{tr("Сұрақ", "Question")}</p>
             <p className="text-[15px] text-ink mt-1">{last.wonder}</p>
           </div>
           <div className="flex gap-3 mt-4">
             <div className="w-10 h-10 rounded-full overflow-hidden shrink-0"><ShoqanFace /></div>
             <div className="rounded-2xl rounded-tl-md bg-sky-soft p-4 flex-1 min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-sky-deep flex items-center gap-1.5"><MessageCircle size={12} /> {tr("Шоқан", "Shoqan")}</p>
+              <p className="text-xs font-bold text-sky-deep flex items-center gap-1.5"><MessageCircle size={12} /> {tr("Шоқан", "Shoqan")}</p>
               {last.feedback ? (
                 <>
                   <p className="text-[15px] text-ink mt-1 leading-relaxed whitespace-pre-line">{last.feedback}</p>

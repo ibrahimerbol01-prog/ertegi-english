@@ -99,6 +99,8 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
   // Set when the quiz was opened from the reader: a short check for that level only.
   const [quizLevel, setQuizLevel] = useState<ProgressStep | null>(null);
   const [quizStarted, setQuizStarted] = useState(false);
+  // Stage 4: the quiz result screen is shown (focus mode ends there; badges show then).
+  const [quizFinished, setQuizFinished] = useState(false);
   const [bataStory, setBataStory] = useState<string | null>(null);
   const [selectedStory, setSelectedStory] = useState<string | null>(restored?.story ?? null);
   const [xp, setXp] = useState(0);
@@ -611,6 +613,11 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
     </div>
   );
 
+  // Stage 4 (16.12.2026): lesson focus mode. While a level is being read or a quiz is under way,
+  // only the lesson is on screen: no tab bar, sidebar, counters or right rail; badges wait until it ends.
+  // The lesson's own back / close button is the way out. The research build keeps its layout.
+  const lesson = !RESEARCH_MODE && !teacher && ((tab === "quiz" && quizStarted && !quizFinished) || (tab === "read" && !!selectedStory && !!selectedLevel));
+
   const app = (
     <LangContext.Provider value={lang}>
     <BankInNavContext.Provider value={fiveTabs}>
@@ -618,13 +625,13 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
       <LevelUpModal show={showLevelUp} rank={levelUpRank} onClose={() => setShowLevelUp(false)} />
       <BataModal storyId={bataStory} lang={lang} onClose={() => setBataStory(null)} />
       <AchievementBanner
-        achievement={achievementQueue[0] || null}
+        achievement={lesson ? null : achievementQueue[0] || null}
         onDone={() => setAchievementQueue((prev) => prev.slice(1))}
       />
       {/* The quiz is a focus mode: Shoqan steps aside so he never covers the answer buttons. */}
       {/* Shoqan's bubble sits only inside an opened tale (not over the tale list), for learners and teachers alike. */}
       {/* R4: no Shoqan in the research build. */}
-      {!RESEARCH_MODE && <ShoqanChat hidden={(tab === "quiz" && quizStarted) || ((teacher || fiveTabs) && (tab !== "read" || !selectedStory))} />}
+      {!RESEARCH_MODE && <ShoqanChat lowered={lesson} hidden={(tab === "quiz" && quizStarted) || ((teacher || fiveTabs) && (tab !== "read" || !selectedStory))} />}
       <SaveErrorToast show={showSaveError} message={t.saveError} onClose={() => setShowSaveError(false)} />
       <JoinClassSheet
         open={!!pendingCode && !teacher}
@@ -637,7 +644,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
       <StaticOrnamentBg />
 
       {/* Sidebar — desktop only (Duolingo-style rail) */}
-      <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:border-r md:border-line md:bg-card/60 relative z-10">
+      {!lesson && <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:border-r md:border-line md:bg-card/60 relative z-10">
         <div className="px-6 pt-7 pb-6">
           <BrandMark />
         </div>
@@ -661,16 +668,16 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
           })}
         </nav>
         {/* The language switch lives in Me (Profile): it is set once, not on every screen. */}
-      </aside>
+      </aside>}
 
       {/* Main column */}
       <div className="relative z-10 flex-1 h-dvh overflow-hidden flex flex-col min-w-0">
 
         {/* Top bar — Apple frosted, stats on the right */}
-        <header className="xl:hidden glass border-b border-line/70 flex items-center gap-3 px-4 md:px-8 pt-[max(env(safe-area-inset-top),12px)] pb-3">
+        {!lesson && <header className="xl:hidden glass border-b border-line/70 flex items-center gap-3 px-4 md:px-8 pt-[max(env(safe-area-inset-top),12px)] pb-3">
           <div className="md:hidden"><BrandMark compact /></div>
           {!teacher && <div className="ml-auto"><StatChips /></div>}
-        </header>
+        </header>}
         {/* A strip under the header, not an overlay: it never covers the achievement banner or the quiz. */}
         {!online && (
           <p role="status" className="shrink-0 bg-ink text-white text-[13px] leading-snug px-4 py-2 text-center">
@@ -680,7 +687,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
 
         {/* stable gutter: the scrollbar appearing on a longer screen no longer shifts the page sideways */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto [scrollbar-gutter:stable]">
-          <div className="mx-auto w-full max-w-[1040px] flex gap-8 px-4 md:px-8 pt-4 xl:pt-10 pb-44 md:pb-36">
+          <div className={`mx-auto w-full max-w-[1040px] flex gap-8 px-4 md:px-8 ${lesson ? "pt-[max(env(safe-area-inset-top),16px)] md:pt-10 pb-16" : "pt-4 xl:pt-10 pb-44 md:pb-36"}`}>
             <main className="flex-1 min-w-0 max-w-[620px] mx-auto">
               <Suspense fallback={<div className="min-h-[50dvh]" />}>
               {/* A class link opened while signed in as a teacher: it is meant for learners. */}
@@ -780,6 +787,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
                   t={t}
                   onQuizFinish={handleQuizFinish}
                   onExit={() => setQuizStarted(false)}
+                  onFinishedChange={setQuizFinished}
                   storyTitle={`${(STORIES.find((s) => s.id === selectedStory) || STORIES[0]).title}${quizLevel ? ` · ${quizLevel}` : ""}`}
                   questions={quizQuestions}
                   sourceTexts={quizTexts}
@@ -874,7 +882,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
             </main>
 
             {/* Right rail — wide desktop only, Duolingo-style widgets */}
-            {!teacher && <aside className="hidden xl:flex flex-col gap-4 w-[300px] shrink-0 pt-2 sticky top-0 self-start">
+            {!teacher && !lesson && <aside className="hidden xl:flex flex-col gap-4 w-[300px] shrink-0 pt-2 sticky top-0 self-start">
               <StatChips />
               <div className="card p-5 flex items-center gap-4">
                 <DailyGoalRing current={sessionXp} goal={DAILY_GOAL} size={64} />
@@ -904,7 +912,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
         </div>
 
         {/* Tab bar — mobile only, Apple frosted */}
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-line/70 pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5">
+        {!lesson && <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-line/70 pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5">
           <div className={`grid ${teacher ? "grid-cols-3" : RESEARCH_MODE ? "grid-cols-6" : "grid-cols-5"}`}>
             {tabs.map(({ id, label, Icon }) => {
               const active = isActive(id);
@@ -925,7 +933,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
               );
             })}
           </div>
-        </nav>
+        </nav>}
       </div>
     </div>
     </BankInNavContext.Provider>

@@ -119,10 +119,12 @@ function marked(line: string, question: string): { text: string; hit: boolean }[
 
 type QuizQuestion = { type?: string; q?: string; sentence?: string; options: string[]; correct: number };
 
-export function QuizScreen({ onReward, t, onQuizFinish, questions, storyTitle, onExit, sourceTexts = [], eventInfo }: {
+export function QuizScreen({ onReward, t, onQuizFinish, questions, storyTitle, onExit, sourceTexts = [], eventInfo, onFinishedChange }: {
   /** Tale and level ("quiz" for the whole tale) for the learning events. */
   eventInfo?: { story_id: string; level: string };
   onExit?: () => void;
+  /** Stage 4: tells the app when the result screen shows, so the lesson focus mode ends there. */
+  onFinishedChange?: (finished: boolean) => void;
   onReward: (xp: number) => void;
   t: Record<string, string>;
   onQuizFinish?: (correct: number, total: number, firstTry: number) => void;
@@ -141,6 +143,7 @@ export function QuizScreen({ onReward, t, onQuizFinish, questions, storyTitle, o
   const [status, setStatus] = useState<"answering" | "correct" | "revealed">("answering");
   const [results, setResults] = useState<QuizResult[]>([]);
   const [finished, setFinished] = useState(false);
+  useEffect(() => { onFinishedChange?.(finished); }, [finished, onFinishedChange]);
   // How many times Shoqan's help was asked on the current question (help ladder, §3.8).
   const [asks, setAsks] = useState(0);
   // How sure the learner was, by question index (asked on some questions, main round only).
@@ -326,7 +329,7 @@ export function QuizScreen({ onReward, t, onQuizFinish, questions, storyTitle, o
             { label: "XP", value: !afterQuiz ? "—" : `+${shown.firstTry * QUIZ_XP_FIRST_TRY + (shown.correct - shown.firstTry) * QUIZ_XP_SECOND_TRY}`, color: "border-sun-deep text-ink", head: "bg-sun-deep text-ink" },
           ].map((s) => (
             <div key={s.label} className={`rounded-2xl border-2 overflow-hidden ${s.color}`}>
-              <p className={`${s.head} text-xs font-bold uppercase tracking-[0.06em] py-1 text-center truncate px-1`}>{s.label}</p>
+              <p className={`${s.head} text-xs font-bold py-1 text-center truncate px-1`}>{s.label}</p>
               <p className="font-display font-black text-xl text-center py-3 bg-card">{s.value}</p>
             </div>
           ))}

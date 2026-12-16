@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, Users } from "lucide-react";
 import { BrandMark } from "./UIHelpers";
 import { Shanyraq, Tumar, SteppeBackground, KilimStrip, QoshqarMuyiz } from "./Ornaments";
 import { lazy, Suspense, useState } from "react";
@@ -67,8 +67,8 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
   return (
     <div className="min-h-dvh w-full bg-sand flex flex-col">
       <main className="flex-1">
-        <section className="bg-night text-white">
-          <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 pt-[max(env(safe-area-inset-top),20px)] pb-10 lg:pb-14">
+        <section className="bg-night text-white overflow-hidden">
+          <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 pt-[max(env(safe-area-inset-top),20px)] pb-14 lg:pb-20">
             <div className="flex justify-between items-center gap-3">
               <span className="flex items-center gap-2.5">
                 <span className="w-10 h-10 rounded-[12px] bg-ember flex items-center justify-center" aria-hidden="true">
@@ -80,10 +80,10 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
                 {t.signIn}
               </button>
             </div>
-            <div className="mt-10 lg:mt-14 grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div className="mt-10 lg:mt-14 grid gap-12 lg:grid-cols-[1fr_380px] lg:items-center">
               <div>
                 <p className="text-[15px] font-bold leading-snug text-sun max-w-[460px]">{t.landingBadge}</p>
-                <h1 className="mt-3 font-display font-black text-[40px] md:text-[52px] leading-[1.05] tracking-tight">
+                <h1 className="mt-3 font-display font-black text-[40px] md:text-[52px] lg:text-[64px] leading-[1.05] tracking-tight">
                   {t.landingTitle1}<br />
                   <span className="text-sun">{t.landingTitle2}</span>
                 </h1>
@@ -99,38 +99,51 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
                   </button>
                 </div>
               </div>
-              <Suspense fallback={<div className="min-h-[220px] rounded-[24px] bg-card/10" />}>
+              <Suspense fallback={<div className="mx-auto w-full max-w-[340px] min-h-[560px] rounded-[44px] bg-white/5" />}>
                 <TapSample t={t} />
               </Suspense>
             </div>
           </div>
         </section>
 
-        <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 py-10 grid gap-8 lg:grid-cols-2">
+        {/* Stage 4: who it is for (one line each), then the three steps in a row, then the honest note. */}
+        <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 py-12 lg:py-16 flex flex-col gap-12">
+          <div className="grid gap-4 md:grid-cols-2">
+            <section aria-labelledby="for-learners" className="bg-card rounded-[24px] p-6 shadow-[var(--elev-1)] flex gap-4">
+              <span aria-hidden="true" className="shrink-0 w-12 h-12 rounded-2xl bg-ember-soft text-ember-ink flex items-center justify-center"><BookOpen size={24} /></span>
+              <span>
+                <h2 id="for-learners" className="font-display font-black text-[22px] text-ink">{t.forStudents}</h2>
+                <p className="mt-1 text-[15px] text-ink-2 leading-relaxed">{t.studentsText}</p>
+              </span>
+            </section>
+            <section aria-labelledby="for-teachers" className="bg-card rounded-[24px] p-6 shadow-[var(--elev-1)] flex gap-4">
+              <span aria-hidden="true" className="shrink-0 w-12 h-12 rounded-2xl bg-sky-soft text-sky-ink flex items-center justify-center"><Users size={24} /></span>
+              <span>
+                <h2 id="for-teachers" className="font-display font-black text-[22px] text-ink">{t.forTeachers}</h2>
+                <p className="mt-1 text-[15px] text-ink-2 leading-relaxed">{t.teachersText}</p>
+              </span>
+            </section>
+          </div>
+
           <section aria-labelledby="three-steps">
-            <h2 id="three-steps" className="font-display font-black text-[26px] text-ink">{t.threeSteps}</h2>
-            <ol className="mt-4 flex flex-col gap-3">
+            <h2 id="three-steps" className="font-display font-black text-[28px] text-ink">{t.threeSteps}</h2>
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">
               {steps.map((s) => (
-                <li key={s.n} className="flex items-center gap-4 bg-card rounded-[22px] p-4 shadow-[var(--elev-1)]">
-                  <span className="shrink-0 w-11 h-11 rounded-full bg-ember-soft text-ember-ink flex items-center justify-center font-display font-black text-lg" aria-hidden="true">{s.n}</span>
+                <li key={s.n} className="flex md:flex-col md:items-start items-center gap-4 bg-card rounded-[22px] p-5 shadow-[var(--elev-1)]">
+                  <span className="shrink-0 w-11 h-11 rounded-full bg-night text-sun flex items-center justify-center font-display font-black text-lg" aria-hidden="true">{s.n}</span>
                   <span>
-                    <span className="block font-display font-black text-[17px] text-ink">{s.title}</span>
-                    <span className="block text-[15px] text-ink-2">{s.text}</span>
+                    <span className="block font-display font-black text-[18px] text-ink">{s.title}</span>
+                    <span className="block mt-0.5 text-[15px] text-ink-2">{s.text}</span>
                   </span>
                 </li>
               ))}
             </ol>
           </section>
-          <div className="flex flex-col gap-6">
-            <section aria-labelledby="for-teachers" className="bg-card rounded-[22px] p-5 shadow-[var(--elev-1)]">
-              <h2 id="for-teachers" className="font-display font-black text-[22px] text-ink">{t.forTeachers}</h2>
-              <p lang="en" className="mt-2 text-[15px] text-ink-2 leading-relaxed">{t.teachersText}</p>
-            </section>
-            <section aria-labelledby="honest" className="bg-night text-white rounded-[22px] p-5">
-              <h2 id="honest" className="font-display font-black text-[22px]">{t.honestTitle}</h2>
-              <p className="mt-2 text-[15px] text-white/85 leading-relaxed">{t.honestText}</p>
-            </section>
-          </div>
+
+          <section aria-labelledby="honest" className="bg-night text-white rounded-[24px] p-6 md:flex md:items-center md:gap-6">
+            <h2 id="honest" className="font-display font-black text-[22px] shrink-0">{t.honestTitle}</h2>
+            <p className="mt-2 md:mt-0 text-[15px] text-white/85 leading-relaxed">{t.honestText}</p>
+          </section>
         </div>
       </main>
 

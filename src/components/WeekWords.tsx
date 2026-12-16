@@ -366,13 +366,13 @@ function Debate({ kk, week, dilemma, entry, onChange, onSubmit, onReward, seen }
       {step === 3 && (
         <div className="mt-5">
           <div className="rounded-2xl bg-sand-2 p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-3">{tr("Сенің дәлелің", "Your argument")} · {sideLabel(entry.side)}</p>
+            <p className="text-xs font-bold text-ink-3">{tr("Сенің дәлелің", "Your argument")} · {sideLabel(entry.side)}</p>
             <p className="text-[15px] text-ink mt-1 leading-relaxed">{entry.text}</p>
           </div>
           <div className="flex gap-3 mt-4">
             <div className="w-10 h-10 rounded-full overflow-hidden shrink-0"><ShoqanFace /></div>
             <div className="rounded-2xl rounded-tl-md bg-sky-soft p-4 flex-1 min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-sky-deep flex items-center gap-1.5">
+              <p className="text-xs font-bold text-sky-deep flex items-center gap-1.5">
                 {tr("Шоқан қарсы", "Shoqan disagrees")}
                 {entry.offline && <span className="inline-flex items-center gap-1 normal-case tracking-normal font-semibold text-ink-3"><WifiOff size={12} /> {tr("дайын пікір", "prepared reply")}</span>}
               </p>
@@ -422,15 +422,15 @@ function Debate({ kk, week, dilemma, entry, onChange, onSubmit, onReward, seen }
           </div>
           <div className="rounded-2xl bg-sand-2 p-4 mt-4 space-y-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-3">{tr("Сенің дәлелің", "Your argument")} · {sideLabel(entry.side)}</p>
+              <p className="text-xs font-bold text-ink-3">{tr("Сенің дәлелің", "Your argument")} · {sideLabel(entry.side)}</p>
               <p className="text-[15px] text-ink mt-1 leading-relaxed">{entry.text}</p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-sky-deep flex items-center gap-1"><MessageCircle size={12} /> {tr("Шоқан", "Shoqan")}</p>
+              <p className="text-xs font-bold text-sky-deep flex items-center gap-1"><MessageCircle size={12} /> {tr("Шоқан", "Shoqan")}</p>
               <p className="text-[15px] text-ink mt-1 leading-relaxed">{entry.objection}</p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-3">{tr("Сенің жауабың", "Your reply")}</p>
+              <p className="text-xs font-bold text-ink-3">{tr("Сенің жауабың", "Your reply")}</p>
               <p className="text-[15px] text-ink mt-1 leading-relaxed">{entry.reply}</p>
             </div>
           </div>
