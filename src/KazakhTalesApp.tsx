@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useRef, useEffect } from "react";
+import { lazy, Suspense, useState, useRef, useEffect, startTransition } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { IconYurt, IconBook, IconTrophy, IconCards, IconShield, IconLearner, IconTarget, IconFlame, IconBolt, IconBoard } from "./components/Icons";
 import { ChevronRight, X } from "lucide-react";
@@ -65,6 +65,7 @@ import { clearPendingClass, flushQuizResults, peekPendingClass, saveQuizResult }
 import { setEventsUser, track } from "./utils/events";
 import { setSyncUser } from "./utils/learnerSync";
 import { useOnline } from "./utils/useOnline";
+import { clearNav, loadNav, saveNav } from "./utils/navState";
 import {
   loadProgress, saveProgress, progressKey, loadLocalReviews, saveReview,
   nextReview, lapse, localDay, daysBetween, isDue, MAX_MASTERY, type ProgressStep, type CardDirection
@@ -85,15 +86,20 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
   const [dataLoaded, setDataLoaded] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  const [tab, setTab] = useState(teacher ? "teacher" : "home");
+  // A reload brings the learner back to the screen they were on (src/utils/navState.ts).
+  const [restored] = useState(() => loadNav({ teacher, research: RESEARCH_MODE, storyIds: STORIES.map((s) => s.id), levels: ["A1", "A2", "B1", "B2", "C1"] }));
+  const [tab, setTabNow] = useState(restored?.tab ?? (teacher ? "teacher" : "home"));
+  // Screens are lazy chunks: switching inside a transition keeps the current
+  // screen on view until the next one is ready, so the page does not jump to an empty placeholder.
+  const setTab = (next: string) => startTransition(() => setTabNow(next));
   // A class link opened before sign-in: offer to join once the app is open.
   const [pendingCode, setPendingCode] = useState<string | null>(peekPendingClass);
-  const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+  const [selectedLevel, setSelectedLevel] = useState<string | null>(restored?.level ?? null);
   // Set when the quiz was opened from the reader: a short check for that level only.
   const [quizLevel, setQuizLevel] = useState<ProgressStep | null>(null);
   const [quizStarted, setQuizStarted] = useState(false);
   const [bataStory, setBataStory] = useState<string | null>(null);
-  const [selectedStory, setSelectedStory] = useState<string | null>(null);
+  const [selectedStory, setSelectedStory] = useState<string | null>(restored?.story ?? null);
   const [xp, setXp] = useState(0);
   const [lang, setLangState] = useState<Lang>(loadLang);
   const setLang = (next: string) => {
@@ -112,10 +118,11 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
   const [wordsLoadFailed, setWordsLoadFailed] = useState(false);
   const online = useOnline();
   const [progress, setProgress] = useState<Set<string>>(new Set());
-  const [wordsMode, setWordsMode] = useState("cards");
+  const [wordsMode, setWordsModeNow] = useState(restored?.words ?? "cards");
+  const setWordsMode = (m: string) => startTransition(() => setWordsModeNow(m));
   // The flashcard review was started from the overview (stage 6); back to the overview on leaving.
   const [reviewing, setReviewing] = useState(false);
-  const [lastPractice, setLastPractice] = useState<"words" | "speak" | "quiz">("words");
+  const [lastPractice, setLastPractice] = useState<"words" | "speak" | "quiz">(restored?.practice ?? "words");
 
   const [sessionXp, setSessionXp] = useState(0);
   const DAILY_GOAL = DAILY_GOAL_XP;
@@ -314,6 +321,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
 
   const handleSignOut = async () => {
     clearPendingRole();
+    clearNav();
     const { error } = await supabase.auth.signOut();
     if (error) onSaveError();
   };
@@ -491,10 +499,42 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
     return () => window.removeEventListener("online", online);
   }, [userId]);
 
-  // Each screen starts at the top, like a new page.
+  // Each screen starts at the top, like a new page; after a reload the first
+  // screen goes back to where it was scrolled instead.
+  const restoreScroll = useRef(restored?.scroll ?? 0);
   useEffect(() => {
+    if (restoreScroll.current) return;
     scrollRef.current?.scrollTo({ top: 0 });
   }, [tab, selectedStory, selectedLevel]);
+  useEffect(() => {
+    saveNav({ tab, story: selectedStory, level: selectedLevel, words: wordsMode, practice: lastPractice, scroll: scrollRef.current?.scrollTop ?? 0 });
+  }, [tab, selectedStory, selectedLevel, wordsMode, lastPractice]);
+  useEffect(() => {
+    if (!dataLoaded) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    // Restore once the screen has its height (lazy chunks may take a few frames).
+    const target = restoreScroll.current;
+    let tries = 0;
+    const step = () => {
+      if (!target) return;
+      if (el.scrollHeight - el.clientHeight >= target || tries++ > 30) { el.scrollTop = target; restoreScroll.current = 0; return; }
+      requestAnimationFrame(step);
+    };
+    if (target) requestAnimationFrame(step);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        timer = null;
+        saveNav({ tab: tabRef.current.tab, story: tabRef.current.story, level: tabRef.current.level, words: tabRef.current.words, practice: tabRef.current.practice, scroll: el.scrollTop });
+      }, 400);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => { el.removeEventListener("scroll", onScroll); if (timer) clearTimeout(timer); };
+  }, [dataLoaded]);
+  const tabRef = useRef({ tab, story: selectedStory, level: selectedLevel, words: wordsMode, practice: lastPractice });
+  tabRef.current = { tab, story: selectedStory, level: selectedLevel, words: wordsMode, practice: lastPractice };
 
   if (!dataLoaded) {
     return <div className="min-h-dvh w-full bg-sand" />;
@@ -646,7 +686,8 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
           </p>
         )}
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto">
+        {/* stable gutter: the scrollbar appearing on a longer screen no longer shifts the page sideways */}
+        <div ref={scrollRef} className="flex-1 overflow-y-auto [scrollbar-gutter:stable]">
           <div className="mx-auto w-full max-w-[1040px] flex gap-8 px-4 md:px-8 pt-4 xl:pt-10 pb-44 md:pb-36">
             <main className="flex-1 min-w-0 max-w-[620px] mx-auto">
               <Suspense fallback={<div className="min-h-[50dvh]" />}>
