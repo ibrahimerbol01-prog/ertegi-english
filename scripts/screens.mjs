@@ -71,8 +71,11 @@ const signIn = async (pg) => {
 };
 // Close a sheet that opens on its own (the week's words) so it doesn't cover the screen.
 // Also close the achievement toast, which would cover the header.
+// EXTRA_CSS=path.css injects a stylesheet before every shot (to compare palettes without a rebuild).
+const EXTRA = process.env.EXTRA_CSS ? (await import("node:fs")).readFileSync(process.env.EXTRA_CSS, "utf8") : "";
 const calm = async (pg) => {
   await pg.waitForTimeout(600);
+  if (EXTRA) await pg.addStyleTag({ content: EXTRA });
   const close = pg.getByRole("status").getByRole("button", { name: "Жабу" });
   if (await close.count()) { await close.first().click().catch(() => {}); }
   if (await pg.getByRole("dialog").count()) { await pg.keyboard.press("Escape"); await pg.waitForTimeout(300); }
