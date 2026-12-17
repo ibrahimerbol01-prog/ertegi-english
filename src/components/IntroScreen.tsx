@@ -140,9 +140,24 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
             </ol>
           </section>
 
-          <section aria-labelledby="honest" className="bg-night text-white rounded-[24px] p-6 md:flex md:items-center md:gap-6">
-            <h2 id="honest" className="font-display font-black text-[22px] shrink-0">{t.honestTitle}</h2>
-            <p className="mt-2 md:mt-0 text-[15px] text-white/85 leading-relaxed">{t.honestText}</p>
+          {/* Proof: a claim we can keep (we measure, we don't promise) and three checkable facts. */}
+          <section aria-labelledby="honest" className="relative overflow-hidden bg-night text-white rounded-[28px] px-6 py-8 md:px-10 md:py-10">
+            <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 text-sun/10"><Shanyraq className="w-full h-full" strokeWidth={2} /></span>
+            <p className="eyebrow !text-sun">{t.honestEyebrow}</p>
+            <h2 id="honest" className="mt-2 font-display font-bold text-[30px] md:text-[40px] leading-[1.08] max-w-[16ch] md:max-w-[24ch]">{t.honestTitle}</h2>
+            <p className="mt-4 text-[16px] text-white/80 leading-relaxed max-w-[56ch]">{t.honestText}</p>
+            <dl className="mt-8 grid gap-px bg-white/10 rounded-2xl overflow-hidden sm:grid-cols-3">
+              {[
+                [t.proofTalesValue, t.proofTalesLabel],
+                [t.proofAwardValue, t.proofAwardLabel],
+                [t.proofStudyValue, t.proofStudyLabel],
+              ].map(([v, l]) => (
+                <div key={v} className="bg-night px-5 py-4 flex flex-col-reverse">
+                  <dt className="mt-1 text-[14px] text-white/70 leading-snug">{l}</dt>
+                  <dd className="font-serif font-bold text-[30px] leading-none text-sun [font-variant-numeric:lining-nums]">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         </div>
       </main>
