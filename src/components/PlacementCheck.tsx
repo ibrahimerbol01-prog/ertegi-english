@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LevelSteps } from "./Ornaments";
 import { DICT } from "../dict";
 import placementFile from "../data/placement.json";
 import { estimate, readPlacement, suggestedTaleLevel, writePlacement, type PlacementItem, type PlacementLevel, type PlacementResult } from "../utils/placement";
@@ -70,9 +71,10 @@ export default function PlacementCheck({ userId, lang, place, onRead }: {
   // Skipped: nothing on the home screen; the profile still offers it.
   if (place === "home" && state && "skipped" in state) return null;
   return (
-    <section className="card p-5 space-y-2" aria-label={t.plTitle}>
-      <p className="eyebrow">{t.plTitle}</p>
-      <p className="text-[15px] text-ink-2">{t.plOffer}</p>
+    <section className="card p-5 space-y-2 relative overflow-hidden" aria-label={t.plTitle}>
+      <LevelSteps className="absolute right-4 top-4 w-16 h-[52px]" />
+      <p className="eyebrow pr-20">{t.plTitle}</p>
+      <p className="text-[15px] text-ink-2 pr-20">{t.plOffer}</p>
       <div className="flex flex-wrap gap-2 pt-1">
         <button type="button" onClick={start} className="btn btn-sm">{t.plStart}</button>
         {place === "home" && <button type="button" onClick={skip} className="btn btn-ghost btn-sm">{t.plSkip}</button>}

@@ -89,7 +89,7 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
 
       {/* Stats */}
       <div>
-        <h2 className="font-display font-black text-xl text-ink mb-3">{lang === "kk" ? "Статистика" : "Statistics"}</h2>
+        <h2 className="heading-orn font-display font-black text-xl text-ink mb-3">{lang === "kk" ? "Статистика" : "Statistics"}</h2>
         {/* A new learner has only zeros: say so once instead of four empty tiles. */}
         {stats.every((x) => x.value === 0) ? (
           <p className="tile p-4 text-[15px] text-ink-2">{t.noDataYet}</p>

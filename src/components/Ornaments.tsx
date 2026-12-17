@@ -159,3 +159,60 @@ export const SidebarSteppe = ({ className = "w-full" }: { className?: string }) 
     <KilimStrip className="block h-2 w-full" />
   </div>
 );
+
+/* Steppe props that stand beside the tale path, the way a picture-book map dresses its road:
+   red tulips (the steppe's spring), a yurt, a lone saxaul tree, a balbal stone and a tuft of
+   feather grass. Small, flat, in brand tints; never on a tap target. */
+export type PathPropKind = "tulips" | "yurt" | "tree" | "balbal" | "grass";
+export const PathProp = ({ kind, className = "w-14 h-14" }: { kind: PathPropKind; className?: string }) => (
+  <svg viewBox="0 0 56 56" className={className} aria-hidden="true">
+    <ellipse cx="28" cy="50" rx="20" ry="3.5" fill="var(--color-ink)" opacity=".07" />
+    {kind === "tulips" && (
+      <g>
+        <path d="M18 50V32M28 50V26M38 50V34" stroke="var(--color-jade)" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M28 40q-8-2-10-9 7 1 10 6M28 44q8-2 10-8-7 0-10 5" fill="var(--color-jade)" />
+        {[[18, 32], [28, 26], [38, 34]].map(([x, y]) => (
+          <path key={x} d={`M${x - 5} ${y - 9}l2.5 4 2.5-5 2.5 5 2.5-4v5a5 5 0 0 1-10 0Z`} transform={`translate(0 ${2})`} fill="var(--color-felt)" />
+        ))}
+      </g>
+    )}
+    {kind === "yurt" && (
+      <g>
+        <path d="M10 34Q28 14 46 34Z" fill="var(--color-card)" stroke="var(--color-line-2)" strokeWidth="1.2" />
+        <path d="M11 34h34v15H11z" fill="var(--color-card)" stroke="var(--color-line-2)" strokeWidth="1.2" />
+        <path d="M11 37h34" stroke="var(--color-felt)" strokeWidth="2.2" />
+        <path d="M14 40l4 8M18 40l-4 8M38 40l4 8M42 40l-4 8" stroke="var(--color-ink)" strokeOpacity=".15" strokeWidth="1" />
+        <path d="M24 39h8v10h-8z" fill="var(--color-sun)" />
+        <path d="M23 22.5h10" stroke="var(--color-ink)" strokeOpacity=".25" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    )}
+    {kind === "tree" && (
+      <g>
+        <path d="M28 50V32M28 40l-7-6M28 36l6-5" stroke="var(--color-sun-deep)" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+        <circle cx="20" cy="28" r="8" fill="var(--color-jade)" />
+        <circle cx="34" cy="25" r="9" fill="var(--color-jade)" />
+        <circle cx="27" cy="18" r="8" fill="color-mix(in srgb, var(--color-jade) 80%, white)" />
+      </g>
+    )}
+    {kind === "balbal" && (
+      <g>
+        <path d="M20 50V24q0-10 8-10t8 10v26Z" fill="color-mix(in srgb, var(--color-sand-3, #E2E1DA) 70%, var(--color-ink-3))" />
+        <path d="M24 24h3M30 24h3M25 30q3 2 6 0M23 38h10" stroke="var(--color-ink)" strokeOpacity=".35" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+      </g>
+    )}
+    {kind === "grass" && (
+      <path d="M28 50q-2-18-10-26M28 50q0-20 2-30M28 50q4-16 12-22M28 50q-6-10-16-12M28 50q6-8 16-8" stroke="var(--color-sun-deep)" strokeOpacity=".55" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+    )}
+  </svg>
+);
+
+/* Five steps from A1 to C1, the top one gold: the spot picture on the level check card. */
+export const LevelSteps = ({ className = "w-20 h-16" }: { className?: string }) => (
+  <svg viewBox="0 0 80 64" className={className} aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <rect key={i} x={4 + i * 15} y={52 - i * 10} width="12" height={10 + i * 10} rx="3"
+        fill={i === 4 ? "var(--color-sun)" : `color-mix(in srgb, var(--color-ember) ${30 + i * 15}%, var(--color-ember-soft))`} />
+    ))}
+    <path d="M66 6l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5Z" fill="var(--color-sun-deep)" />
+  </svg>
+);

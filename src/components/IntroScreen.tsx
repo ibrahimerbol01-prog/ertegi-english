@@ -139,7 +139,7 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
           </div>
 
           <section aria-labelledby="three-steps">
-            <h2 id="three-steps" className="font-display font-black text-[28px] text-ink">{t.threeSteps}</h2>
+            <h2 id="three-steps" className="heading-orn font-display font-black text-[28px] text-ink">{t.threeSteps}</h2>
             <ol className="mt-5 grid gap-3 md:grid-cols-3">
               {steps.map((s) => (
                 <li key={s.n} className="flex md:flex-col md:items-start items-center gap-4 bg-card rounded-[22px] p-5 shadow-[var(--elev-1)]">
@@ -155,7 +155,7 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
 
           {/* The shelf: all seven tales, so a visitor sees what they will read before signing up. */}
           <section aria-labelledby="seven-tales">
-            <h2 id="seven-tales" className="font-display font-black text-[28px] text-ink">{en ? "Seven tales" : "Жеті ертегі"}</h2>
+            <h2 id="seven-tales" className="heading-orn font-display font-black text-[28px] text-ink">{en ? "Seven tales" : "Жеті ертегі"}</h2>
             <p className="mt-1 text-[15px] text-ink-2">{t.proofTalesLabel}</p>
             <ul className="mt-5 -mx-5 px-5 md:mx-0 md:px-0 flex md:grid md:grid-cols-7 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 [scrollbar-width:none]">
               {TALES.map((tale) => (
