@@ -928,7 +928,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
                     <Icon size={24} muted={!active} />
                     {wordsBadge(id)}
                   </span>
-                  <span className={`${fiveTabs ? "text-xs" : "text-[10px]"} max-w-full truncate px-0.5 ${active ? "font-bold" : "font-medium"}`}>{label}</span>
+                  <span className={`${fiveTabs ? "text-xs" : "text-[13px]"} max-w-full truncate px-0.5 ${active ? "font-bold" : "font-medium"}`}>{label}</span>
                 </button>
               );
             })}

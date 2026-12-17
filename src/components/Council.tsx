@@ -291,7 +291,7 @@ function CouncilRound({ q, kk, userId, vote, onChange, onPush, onReward }: {
             placeholder="because …"
             className="mt-2 w-full h-12 rounded-2xl border-2 border-line bg-card px-3 text-[16px] text-ink focus:border-sky-deep"
           />
-          <p className="text-[12px] text-ink-3 mt-1">{tr(`Себеп жазсаң, +${COUNCIL_XP_REASON} XP. Сыныптастарың оны мұғалім тексергеннен кейін ғана көреді.`, `A reason earns +${COUNCIL_XP_REASON} XP. Classmates only see it after a teacher checks it.`)}</p>
+          <p className="text-[13px] text-ink-3 mt-1">{tr(`Себеп жазсаң, +${COUNCIL_XP_REASON} XP. Сыныптастарың оны мұғалім тексергеннен кейін ғана көреді.`, `A reason earns +${COUNCIL_XP_REASON} XP. Classmates only see it after a teacher checks it.`)}</p>
           <button onClick={submitFirst} disabled={pick === null || confidence === null || loading} className="btn w-full mt-5">
             {loading ? tr("Сақталып жатыр…", "Saving…") : tr("Дауыс беру", "Vote")}
           </button>
@@ -328,7 +328,7 @@ function CouncilRound({ q, kk, userId, vote, onChange, onPush, onReward }: {
                     <span className="w-10 text-right text-sm font-bold text-ink-2 tabular-nums shrink-0">{share(i)}%</span>
                   </div>
                 ))}
-                <p className="text-[12px] text-ink-3">{tr(`${stats!.total} дауыс`, `${stats!.total} votes`)}</p>
+                <p className="text-[13px] text-ink-3">{tr(`${stats!.total} дауыс`, `${stats!.total} votes`)}</p>
               </div>
             ) : (
               <p className="text-[14px] text-ink-2 mt-2">{tr("Әзірге дауыс аз. Сыныптастарың қосылғанда, мұнда олардың таңдауы шығады.", "Few votes yet. When classmates join, their choices will show here.")}</p>

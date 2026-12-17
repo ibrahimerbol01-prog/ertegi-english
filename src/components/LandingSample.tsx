@@ -19,7 +19,7 @@ export default function TapSample({ t }: { t: (typeof DICT)["kk"] }) {
       <div className="relative rounded-[44px] bg-[#12100D] p-2.5 ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
         <div className="relative rounded-[36px] bg-sand overflow-hidden text-ink">
           {/* status bar */}
-          <div aria-hidden="true" className="h-9 px-6 flex items-center justify-between text-[12px] font-semibold text-ink">
+          <div aria-hidden="true" className="h-9 px-6 flex items-center justify-between text-[13px] font-semibold text-ink">
             <span>9:41</span>
             <span className="w-20 h-5 rounded-full bg-[#12100D]" />
             <span className="w-6 h-2.5 rounded-sm border border-ink/60" />
@@ -28,7 +28,7 @@ export default function TapSample({ t }: { t: (typeof DICT)["kk"] }) {
           <div aria-hidden="true" className="px-4 pt-1 pb-3 flex items-center gap-2">
             <ChevronLeft size={20} strokeWidth={2.5} className="text-ink-2 shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold text-ember-ink">{t.landingChapter}</p>
+              <p className="text-[13px] font-bold text-ember-ink">{t.landingChapter}</p>
               <p className="font-display font-semibold text-[16px] leading-tight">Aldar Köse & the Rich Man's Coat</p>
             </div>
             <span className="shrink-0 w-9 h-9 rounded-full bg-jade-ink text-white text-[13px] font-bold flex items-center justify-center">A1</span>
@@ -41,7 +41,7 @@ export default function TapSample({ t }: { t: (typeof DICT)["kk"] }) {
           <div className="mx-4 mt-3 mb-3 rounded-2xl bg-card p-4 shadow-[var(--elev-1)]">
             <div className="flex items-center gap-2">
               <span aria-hidden="true" className="w-8 h-8 rounded-full bg-sky text-white flex items-center justify-center"><Play size={14} className="fill-white" /></span>
-              <h2 id="try-now" className="text-[12px] font-bold text-ember-ink">{t.tryNowLabel}</h2>
+              <h2 id="try-now" className="text-[13px] font-bold text-ember-ink">{t.tryNowLabel}</h2>
             </div>
             <TapWords
               text={t.landingSample}

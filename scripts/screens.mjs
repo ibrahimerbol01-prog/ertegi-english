@@ -116,6 +116,34 @@ const SHOTS = [
   ["09-me", tab("Мен")],
 ];
 
+// AXE=path/to/axe.min.js also writes <shot>.a11y.json: axe-core WCAG 2 A/AA results plus our own
+// rules: tap targets under 44 px (under 24 px fails WCAG 2.5.8) and visible text under 13 px.
+const AXE = process.env.AXE ? (await import("node:fs")).readFileSync(process.env.AXE, "utf8") : "";
+const audit = async (pg, file) => {
+  await pg.addScriptTag({ content: AXE });
+  const res = await pg.evaluate(async () => {
+    const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } });
+    const violations = r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 8).map((n) => ({ target: n.target.join(" "), html: n.html.slice(0, 160), summary: (n.failureSummary || "").slice(0, 200) })) }));
+    const vis = (el) => { const b = el.getBoundingClientRect(); const cs = getComputedStyle(el); return b.width > 0 && b.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && !el.closest("[aria-hidden=true],[inert]"); };
+    const label = (el) => (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 50);
+    const small = [];
+    for (const el of document.querySelectorAll("button, a[href], [role=button], [role=tab], [role=switch], input:not([type=hidden]), select, summary")) {
+      if (!vis(el)) continue;
+      const b = el.getBoundingClientRect();
+      if (b.width < 44 || b.height < 44) small.push({ w: Math.round(b.width), h: Math.round(b.height), label: label(el), cls: String(el.className).slice(0, 90) });
+    }
+    const tiny = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const t = walker.currentNode; const el = t.parentElement;
+      if (!el || !t.textContent.trim() || !vis(el)) continue;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs < 13) { const k = `${fs}px ${t.textContent.trim().slice(0, 40)}`; tiny.set(k, String(el.className).slice(0, 80)); }
+    }
+    return { violations, smallTargets: small, tinyText: [...tiny].map(([k, c]) => ({ text: k, cls: c })) };
+  });
+  (await import("node:fs")).writeFileSync(file, JSON.stringify(res, null, 1));
+};
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let ok = 0;
 const failed = [];
@@ -132,6 +160,7 @@ for (const [w, h] of WIDTHS) {
       if (step) { await signIn(pg); await step(pg); }
       await pg.waitForTimeout(400);
       await pg.screenshot({ path: join(dir, `${name}.png`), fullPage: true });
+      if (AXE) await audit(pg, join(dir, `${name}.a11y.json`));
       ok++;
     } catch (e) {
       failed.push(`${w}/${name}: ${String(e.message || e).split("\n")[0]}`);

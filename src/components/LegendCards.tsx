@@ -103,7 +103,7 @@ function CardFace({ card, lang, big = false, index = 0 }: { card: LegendCard; la
       </div>
       <div className={`flex-1 flex flex-col justify-center text-center ${big ? "px-4 py-3" : "px-2 py-2"}`}>
         <p className={`font-bold ${big ? "text-[13px] mb-1" : "text-xs mb-0.5"}`} style={{ color: look.text }}>{r[lang]}</p>
-        <p className={`font-display font-black text-ink leading-tight ${big ? "text-2xl" : "text-[12px] line-clamp-2"}`}>{lang === "kk" ? card.kk : card.name}</p>
+        <p className={`font-display font-black text-ink leading-tight ${big ? "text-2xl" : "text-[13px] line-clamp-2"}`}>{lang === "kk" ? card.kk : card.name}</p>
         {big && lang !== "kk" && <p className="text-ink-3 font-semibold mt-0.5 text-sm">{card.kk}</p>}
       </div>
       <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-card-shine" style={{ animationDelay: `${-(index * 0.9) % 5.5}s` }} />
@@ -215,7 +215,7 @@ function Challenge({ card, lang, onWin, onClose }: { card: LegendCard; lang: Lan
     <div className="p-5">
       <div className="flex items-center justify-between">
         <p className="eyebrow text-sky-deep">{lang === "kk" ? "Тыңда да жең" : "Listen and win"}</p>
-        <span className={`chip h-7 text-[12px] text-white border-0 ${CHIP_FILL[card.rarity]}`}>{r[lang]} · +{r.xp} XP</span>
+        <span className={`chip h-7 text-[13px] text-white border-0 ${CHIP_FILL[card.rarity]}`}>{r[lang]} · +{r.xp} XP</span>
       </div>
       <h3 className="font-display font-black text-xl text-ink mt-2">{lang === "kk" ? card.kk : card.name}</h3>
 
@@ -324,7 +324,7 @@ export function LegendScreen({ lang, userId, onReward }: { lang: string; userId?
       </p>
       <div className="flex flex-wrap gap-2 mt-3">
         {(Object.keys(RARITY) as (keyof typeof RARITY)[]).map((k) => (
-          <span key={k} className="chip h-7 text-[12px] text-ink-2">
+          <span key={k} className="chip h-7 text-[13px] text-ink-2">
             <span className={`w-2.5 h-2.5 rounded-full ${RARITY[k].tone}`} /> {RARITY[k][l]} · +{RARITY[k].xp}
           </span>
         ))}
