@@ -64,7 +64,7 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
     <div className="space-y-6 animate-pop-in">
       {/* Identity */}
       <div className="card overflow-hidden">
-        <div className="relative h-20 bg-night">
+        <div className="relative h-20 night-sky">
           <OrnamentBand className="absolute bottom-1 inset-x-0 h-4 w-full text-sun/35" />
         </div>
         <div className={`px-5 ${editor ? "pb-3" : "pb-5"} flex items-end gap-4`}>
@@ -164,7 +164,7 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
       {/* Heritage booklet */}
       <Sheet open={showBuklet} onClose={() => setShowBuklet(false)} label={t.bukletHeader}>
         <div className="p-5 pt-3">
-          <div className="relative rounded-[24px] bg-night text-white overflow-hidden p-6 text-center">
+          <div className="relative rounded-[24px] night-sky text-white overflow-hidden p-6 text-center">
             <OrnamentBand className="absolute top-2 inset-x-0 h-3 w-full text-sun/40" />
             <OrnamentBand className="absolute bottom-2 inset-x-0 h-3 w-full text-sun/40 rotate-180" />
             <Shanyraq className="w-14 h-14 mx-auto text-sun mt-3" strokeWidth={3.5} />

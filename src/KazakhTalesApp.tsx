@@ -7,6 +7,7 @@ import {
   LevelUpModal, AchievementBanner, XpToast,
   StaticOrnamentBg, SaveErrorToast, BrandMark, DailyGoalRing
 } from "./components/UIHelpers";
+import { SidebarSteppe } from "./components/Ornaments";
 import { ShoqanChat } from "./components/ShoqanChat";
 import { HomeScreen } from "./components/screens/HomeScreen";
 import { ReaderScreen } from "./components/screens/ReaderScreen";
@@ -668,6 +669,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
           })}
         </nav>
         {/* The language switch lives in Me (Profile): it is set once, not on every screen. */}
+        <SidebarSteppe className="mt-6 shrink-0" />
       </aside>}
 
       {/* Main column */}
@@ -912,7 +914,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
         </div>
 
         {/* Tab bar — mobile only, Apple frosted */}
-        {!lesson && <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-line/70 pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5">
+        {!lesson && <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sand border-t border-line/70 shadow-[0_-6px_16px_-12px_rgb(var(--shadow-rgb)/0.35)] pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5">
           <div className={`grid ${teacher ? "grid-cols-3" : RESEARCH_MODE ? "grid-cols-6" : "grid-cols-5"}`}>
             {tabs.map(({ id, label, Icon }) => {
               const active = isActive(id);

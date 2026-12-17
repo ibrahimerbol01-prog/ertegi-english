@@ -3,10 +3,22 @@ import { BrandMark } from "./UIHelpers";
 import { Shanyraq, Tumar, SteppeBackground, KilimStrip, QoshqarMuyiz } from "./Ornaments";
 import { lazy, Suspense, useState } from "react";
 import { DICT } from "../dict";
+import { StoryCover } from "./StoryCover";
 import { RESEARCH_MODE } from "../research/mode";
 
 const PrivacyPolicySheet = lazy(() => import("./PrivacyPolicy").then((m) => ({ default: m.PrivacyPolicySheet })));
 const DICT_EN = DICT.en;
+
+/* The seven tales on the landing, by their heroes' names, in reading order. */
+const TALES: { id: string; kk: string; en: string }[] = [
+  { id: "aldar_kose", kk: "Алдар Көсе", en: "Aldar Köse" },
+  { id: "zhirenshe", kk: "Жиренше шешен", en: "Zhirenshe" },
+  { id: "er_tostik", kk: "Ер Төстік", en: "Er Töstik" },
+  { id: "tazsha_bala", kk: "Тазша бала", en: "Tazsha" },
+  { id: "ayaz_bi", kk: "Аяз би", en: "Ayaz Bi" },
+  { id: "asan_kaigy", kk: "Асан қайғы", en: "Asan Kaigy" },
+  { id: "alpamys", kk: "Алпамыс батыр", en: "Alpamys" },
+];
 // The sample looks words up in the full glossary: its own chunk, so the landing stays light.
 const TapSample = __ERTEGI_RESEARCH__ ? () => null : lazy(() => import("./LandingSample"));
 
@@ -28,8 +40,8 @@ function ClassicIntro({ onFinish, t }: { onFinish: () => void; t: (typeof DICT)[
         <div className="my-auto py-10 text-center animate-pop-in">
           <div className="relative mx-auto w-[220px] h-[220px] mb-9">
             <div className="absolute inset-0 rounded-full bg-sun-soft" />
-            <div className="absolute inset-5 rounded-full bg-ember lift flex items-center justify-center animate-float">
-              <Shanyraq className="w-28 h-28 text-white" strokeWidth={3.2} />
+            <div className="absolute inset-5 rounded-full bg-ember bg-linear-to-b from-[#2459B0] to-ember-deep lift flex items-center justify-center animate-float">
+              <Shanyraq className="w-28 h-28 text-white" tickClassName="text-sun" strokeWidth={3.2} />
             </div>
             <QoshqarMuyiz className="absolute -left-3 top-6 w-14 h-8 text-felt -rotate-[18deg]" strokeWidth={4.5} />
             <QoshqarMuyiz className="absolute -right-3 bottom-8 w-14 h-8 text-jade rotate-[160deg]" strokeWidth={4.5} />
@@ -64,15 +76,16 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
     { n: 2, title: t.step2Title, text: t.step2Text },
     { n: 3, title: t.step3Title, text: t.step3Text },
   ];
+  const en = t === DICT_EN;
   return (
     <div className="min-h-dvh w-full bg-sand flex flex-col">
       <main className="flex-1">
-        <section className="bg-night text-white overflow-hidden">
+        <section className="night-sky text-white overflow-hidden">
           <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 pt-[max(env(safe-area-inset-top),20px)] pb-14 lg:pb-20">
             <div className="flex justify-between items-center gap-3">
               <span className="flex items-center gap-2.5">
-                <span className="w-10 h-10 rounded-[12px] bg-ember flex items-center justify-center" aria-hidden="true">
-                  <Shanyraq className="w-6 h-6 text-white" strokeWidth={4.5} />
+                <span className="w-10 h-10 rounded-[12px] bg-ember bg-linear-to-b from-[#2459B0] to-ember-deep flex items-center justify-center" aria-hidden="true">
+                  <Shanyraq className="w-6 h-6 text-white" tickClassName="text-sun" strokeWidth={4.5} />
                 </span>
                 <span className="font-display font-black text-[17px] tracking-[0.02em] leading-none">ERTEGI ENGLISH</span>
               </span>
@@ -140,8 +153,22 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
             </ol>
           </section>
 
+          {/* The shelf: all seven tales, so a visitor sees what they will read before signing up. */}
+          <section aria-labelledby="seven-tales">
+            <h2 id="seven-tales" className="font-display font-black text-[28px] text-ink">{en ? "Seven tales" : "Жеті ертегі"}</h2>
+            <p className="mt-1 text-[15px] text-ink-2">{t.proofTalesLabel}</p>
+            <ul className="mt-5 -mx-5 px-5 md:mx-0 md:px-0 flex md:grid md:grid-cols-7 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 [scrollbar-width:none]">
+              {TALES.map((tale) => (
+                <li key={tale.id} className="snap-start shrink-0 w-[132px] md:w-auto">
+                  <StoryCover id={tale.id} className="block w-full aspect-square rounded-[22px] lift" />
+                  <p className="mt-2 text-[14px] font-bold text-ink leading-tight text-center">{en ? tale.en : tale.kk}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* Proof: a claim we can keep (we measure, we don't promise) and three checkable facts. */}
-          <section aria-labelledby="honest" className="relative overflow-hidden bg-night text-white rounded-[28px] px-6 py-8 md:px-10 md:py-10">
+          <section aria-labelledby="honest" className="relative overflow-hidden night-sky text-white rounded-[28px] px-6 py-8 md:px-10 md:py-10">
             <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 text-sun/10"><Shanyraq className="w-full h-full" strokeWidth={2} /></span>
             <p className="eyebrow !text-sun">{t.honestEyebrow}</p>
             <h2 id="honest" className="mt-2 font-display font-bold text-[30px] md:text-[40px] leading-[1.08] max-w-[16ch] md:max-w-[24ch]">{t.honestTitle}</h2>
@@ -162,9 +189,10 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
         </div>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 py-4 pb-[max(env(safe-area-inset-bottom),16px)] flex flex-wrap gap-x-6 gap-y-1 items-center">
-          <span className="text-[13px] text-ink-2">Ertegi English</span>
+      <footer>
+        <KilimStrip className="block h-2 w-full" />
+        <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8 py-5 pb-[max(env(safe-area-inset-bottom),20px)] flex flex-wrap gap-x-6 gap-y-2 items-center">
+          <BrandMark />
           <button type="button" onClick={() => setShowPolicy(true)} className="text-[15px] font-semibold text-sky-ink underline underline-offset-4 min-h-[44px]">
             {t.privacyPolicy}
           </button>
@@ -172,7 +200,7 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
       </footer>
       {showPolicy && (
         <Suspense fallback={null}>
-          <PrivacyPolicySheet lang={t === DICT_EN ? "en" : "kk"} onClose={() => setShowPolicy(false)} />
+          <PrivacyPolicySheet lang={en ? "en" : "kk"} onClose={() => setShowPolicy(false)} />
         </Suspense>
       )}
     </div>

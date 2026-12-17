@@ -31,7 +31,7 @@ export function TeacherProfile({ lang, setLang, userName, email, onOpenClasses, 
   return (
     <div className="space-y-6 animate-pop-in">
       <div className="card overflow-hidden">
-        <div className="relative h-20 bg-night">
+        <div className="relative h-20 night-sky">
           <OrnamentBand className="absolute bottom-1 inset-x-0 h-4 w-full text-sun/30" />
         </div>
         <div className="px-5 pb-5 flex items-end gap-4">

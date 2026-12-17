@@ -121,7 +121,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
   return (
     <div className="space-y-6 animate-pop-in">
       <div className="pt-2">
-        <p className="eyebrow mb-1">{lang === "kk" ? "Бүгін" : "Today"}</p>
+        <p className="eyebrow eyebrow-mark mb-1">{lang === "kk" ? "Бүгін" : "Today"}</p>
         <h1 className="large-title">{lang === "kk" ? "Сәлем" : "Hi"}{firstName ? `, ${firstName}` : ""}!</h1>
         {/* Stage 4: the v2 home drops the daily repeated tagline; the continue card says what to do. */}
         {!v2 && <p className="text-[15px] text-ink-2 mt-2 leading-relaxed">{t.homeSubtitle}</p>}
@@ -131,7 +131,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
 
       {/* Shanyraq 2.0 home: continue, today (goal + due words), then the rest. */}
       {v2 && (
-        <section className="relative overflow-hidden rounded-[26px] bg-night text-white p-5 shadow-[0_18px_40px_-18px_rgb(var(--shadow-rgb)/0.6)]">
+        <section className="relative overflow-hidden rounded-[26px] night-sky text-white p-5 shadow-[0_18px_40px_-18px_rgb(var(--shadow-rgb)/0.6)]">
           <OrnamentBand className="absolute top-3 inset-x-0 h-3 w-full text-white/10" />
           <StoryCover id={featured.id} className="absolute top-5 right-5 w-20 h-20 rounded-[18px] rotate-3" />
           <p className="eyebrow !text-sun pr-24">{progress.size > 0 ? (lang === "kk" ? "Жалғастыру" : "Continue") : t.startReading}</p>
@@ -192,7 +192,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       {!v2 && progress.size > 0 && (
       <button
         onClick={() => (current?.step === "quiz" ? onStartQuiz(featured.id) : onStartRead(featured.id, featuredLevel?.id))}
-        className="group relative w-full text-left rounded-[28px] overflow-hidden bg-night lift active:scale-[0.99] transition-transform"
+        className="group relative w-full text-left rounded-[28px] overflow-hidden night-sky lift active:scale-[0.99] transition-transform"
       >
         <StoryCover id={featured.id} className="absolute top-4 right-4 w-24 h-24 rounded-[20px] rotate-3" />
         <OrnamentBand className="absolute top-3 inset-x-0 h-3 w-full text-white/15" />

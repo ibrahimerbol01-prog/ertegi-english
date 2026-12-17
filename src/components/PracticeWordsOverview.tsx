@@ -33,7 +33,7 @@ export function PracticeWordsOverview({ savedWords, dueCount, lang, onStart, mod
     <div className="animate-pop-in">
       <WordsHeader mode={mode} setMode={setMode} />
 
-      <section aria-labelledby="review-today" className="bg-night text-white rounded-[24px] p-5">
+      <section aria-labelledby="review-today" className="night-sky text-white rounded-[24px] p-5">
         <h2 id="review-today" className="eyebrow !text-sun">{t.reviewToday}</h2>
         <p className="font-display font-black text-[44px] leading-none mt-2 tabular-nums">{dueCount}</p>
         {dueCount > 0 && (

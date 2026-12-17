@@ -15,11 +15,11 @@ export const KazakhOrnament = ({ className = "w-6 h-6 text-sun-deep" }: { classN
 /* Kept under its old name so callers don't change. */
 export const StaticOrnamentBg = SteppeBackground;
 
-/* Logo: şañyraq in a pomegranate tile plus the ERTEGI ENGLISH wordmark (one brand with the landing). */
+/* Logo: şañyraq with gold sun rays in an azure tile (same as favicon and app icons) plus the ERTEGI ENGLISH wordmark (one brand with the landing). */
 export const BrandMark = ({ compact = false }: { compact?: boolean }) => (
   <div className="flex items-center gap-2.5">
-    <span className="w-9 h-9 rounded-[11px] bg-ember flex items-center justify-center">
-      <Shanyraq className="w-6 h-6 text-white" strokeWidth={4.5} />
+    <span className="w-9 h-9 rounded-[11px] bg-ember bg-linear-to-b from-[#2459B0] to-ember-deep flex items-center justify-center">
+      <Shanyraq className="w-6 h-6 text-white" tickClassName="text-sun" strokeWidth={4.5} />
     </span>
     {!compact && (
       <span className="font-display font-black text-[17px] tracking-[0.02em] text-ink leading-none whitespace-nowrap">
@@ -215,7 +215,7 @@ export const ScreenHeader = ({ eyebrow, title, trailing, onBack, backLabel }: {
     )}
     <div className="flex items-end justify-between gap-3">
       <div className="min-w-0">
-        {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
+        {eyebrow && <p className="eyebrow eyebrow-mark mb-1">{eyebrow}</p>}
         <h1 tabIndex={-1} className="large-title outline-none">{title}</h1>
       </div>
       {trailing}

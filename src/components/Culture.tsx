@@ -177,7 +177,7 @@ export function OyuKilim({ progress, lang, maqalCount }: { progress: Set<string>
           const oyu = oyuForStory(i);
           const has = progress.has(`${s.id}:quiz`);
           return (
-            <div key={s.id} className={`aspect-square rounded-2xl flex flex-col items-center justify-center gap-1.5 border-2 ${has ? "bg-sun-soft border-sun text-sun-deep" : "bg-sand-2 border-line text-ink-2"}`}>
+            <div key={s.id} className={`aspect-square rounded-2xl flex flex-col items-center justify-center gap-1.5 border-2 ${has ? "bg-sun-soft border-sun text-sun-deep" : "bg-sand-2 border-line border-dashed text-ink-2"}`}>
               {has ? ORNAMENTS[oyu.id]("w-10 h-10") : (
                 // A faint outline of the ornament still to be earned, with a lock on it.
                 <span className="relative">
