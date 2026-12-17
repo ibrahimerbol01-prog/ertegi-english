@@ -1,0 +1,42 @@
+# Records tale narration into public/narration and opens a PR with the files.
+# Needs repository secrets AZURE_SPEECH_KEY and AZURE_SPEECH_REGION (the same
+# values as on Vercel). Run by hand: Actions → Narration → Run workflow.
+name: Narration
+on:
+  workflow_dispatch:
+    inputs:
+      study_only:
+        description: "Only the five study tales"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Record
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: node scripts/narration-build.mjs ${{ inputs.study_only && '--study' || '' }}
+      - name: Open a PR with the files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/narration
+          if git diff --cached --quiet; then echo "Nothing new to record"; exit 0; fi
+          branch="audio/narration-${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "Narration files (run ${{ github.run_number }})"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Озвучка сказок: файлы (запуск ${{ github.run_number }})" \
+            --body "Файлы записаны скриптом scripts/narration-build.mjs тем же голосом, что и живая озвучка. Влияние на исследование: голос и тексты те же; меняется только источник звука (файл вместо синтеза)." \
+            || echo "Branch $branch pushed; open the PR by hand if Actions may not create PRs."

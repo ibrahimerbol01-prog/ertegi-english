@@ -1,6 +1,7 @@
 import { supabase } from "../lib/supabase";
 import { foldAccents } from "./text";
 import { apiUrl } from "../lib/api";
+import { narrationKey } from "./narrationKey";
 
 /* Story narration for read-along: a neural Azure voice reads the whole text in
    one go, so sentences join the way a person reads them. Word timings come
@@ -20,11 +21,31 @@ const cache = new Map<string, Promise<Narration>>();
 export function narrate(text: string): Promise<Narration> {
   let job = cache.get(text);
   if (!job) {
-    job = synthesize(text);
+    job = recorded(text).then((r) => r ?? synthesize(text));
     cache.set(text, job);
     job.catch(() => cache.delete(text));
   }
   return job;
+}
+
+/* Pre-recorded narration (public/narration, made by scripts/narration-build.mjs with
+   the same voice): a static file from the CDN, cached by the service worker after
+   the first play. Works on a weak school connection and costs nothing per listen.
+   Missing file or bad JSON → null, and the live voice takes over as before. */
+async function recorded(text: string): Promise<Narration | null> {
+  const base = `${import.meta.env.BASE_URL}narration/${narrationKey(text)}`;
+  try {
+    const res = await fetch(`${base}.json`);
+    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("json")) return null;
+    const body = (await res.json()) as { words?: unknown };
+    if (!Array.isArray(body.words)) return null;
+    const words = body.words.filter(
+      (w): w is Narration["words"][number] => !!w && typeof w.time === "number" && typeof w.text === "string"
+    );
+    return { url: `${base}.mp3`, words };
+  } catch {
+    return null;
+  }
 }
 
 // Azure tokens live ten minutes; reuse one for eight so each clip starts faster.
