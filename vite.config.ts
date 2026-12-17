@@ -88,6 +88,12 @@ return {
             options: { cacheName: 'speech-sdk', expiration: { maxEntries: 2 } },
           },
           {
+            // Pre-recorded narration: file names are a hash of the text, so a cached file never goes stale.
+            urlPattern: /\/narration\/[0-9a-f]{8}\.(mp3|json)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'narration', rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 365 } },
+          },
+          {
             urlPattern: /\.mp4$/,
             handler: 'CacheFirst',
             options: { cacheName: 'video', rangeRequests: true, expiration: { maxEntries: 4 } },
