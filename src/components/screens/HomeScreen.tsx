@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ShoqanFace from "../ShoqanFace";
-import { Play, Trophy, Check, BookOpen, Lock } from "lucide-react";
+import { Play, Trophy, Check, BookOpen, Lock, ChevronDown } from "lucide-react";
 import { DailyGoalRing } from "../UIHelpers";
 import { displayTitle } from "../../utils/text";
 import { OrnamentBand, Tumar } from "../Ornaments";
@@ -107,6 +107,8 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
   const comingSoon = RESEARCH_MODE ? 0 : totalPlanned - STORIES.length;
 
   const firstName = (userName || "").split(/[\s@]/)[0];
+  // Only the unit you are on is open; the rest are one-line headers (fewer than 50 islands on screen).
+  const [openUnit, setOpenUnit] = useState<string | null>(() => current?.story.id ?? STORIES[0]?.id ?? null);
   const [tipIdx, setTipIdx] = useState(() => Math.floor(Date.now() / 86400000) % SHOQAN_TIPS.length);
   const tip = SHOQAN_TIPS[tipIdx];
   // Shanyraq 2.0 (docs/design-audit-2026-11.md): one "continue" card first, the extras folded away.
@@ -219,14 +221,15 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
           </summary>
           <div className="space-y-6 p-4 pt-0">
             {/* Shoqan's tip of the day (in More since stage 4) */}
-            {!RESEARCH_MODE && <div className="flex items-end gap-3">
-              <div onClick={() => setTipIdx((i) => (i + 1) % SHOQAN_TIPS.length)} title={lang === "kk" ? "Келесі кеңес үшін Шоқанды бас" : "Tap Shoqan for another tip"} className="w-16 h-16 rounded-full overflow-hidden border-[3px] border-sun lift shrink-0 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"><ShoqanFace label="Shoqan" /></div>
-              <div key={tipIdx} className="relative flex-1 card p-4 rounded-bl-md animate-pop-in">
-                <p className="eyebrow text-sun-deep">{lang === "kk" ? "Шоқанның кеңесі" : "Shoqan's tip"}</p>
+            {!RESEARCH_MODE && <div key={tipIdx} className="card p-4 flex items-start gap-3.5 animate-pop-in">
+              <button type="button" onClick={() => setTipIdx((i) => (i + 1) % SHOQAN_TIPS.length)} aria-label={lang === "kk" ? "Шоқанның келесі кеңесі" : "Shoqan's next tip"}
+                className="w-14 h-14 rounded-full overflow-hidden ring-2 ring-sun ring-offset-2 ring-offset-card shrink-0 transition-transform duration-150 active:scale-95"><ShoqanFace label="" /></button>
+              <div className="min-w-0 flex-1">
+                <p className="eyebrow">{lang === "kk" ? "Шоқанның кеңесі" : "Shoqan's tip"}</p>
                 <p className="text-[15px] text-ink mt-1 leading-snug">{tip[lang === "kk" ? "kk" : "en"]}</p>
                 <button
                   onClick={() => window.dispatchEvent(new CustomEvent("shoqan:open", { detail: tip.ask }))}
-                  className="mt-2 text-sm font-bold text-sky-deep"
+                  className="mt-2 min-h-[44px] -mb-2 text-[15px] font-semibold text-sky-ink"
                 >
                   {lang === "kk" ? "Шоқаннан сұра ›" : "Ask Shoqan ›"}
                 </button>
@@ -251,20 +254,31 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
         const isDone = (step: string) => progress.has(`${story.id}:${step}`);
         const isCurrent = (step: string) => current?.story.id === story.id && current?.step === step;
         const doneCount = [...LEVEL_DETAILS.map((l) => l.id), "quiz"].filter(isDone).length;
+        const open = openUnit === story.id;
+        const panelId = `unit-${story.id}`;
         return (
-          <section key={story.id} className="space-y-6">
-            <div className={`relative rounded-[22px] ${unit.bg} ${unit.edge} text-white px-5 py-4 overflow-hidden`}>
-              <OrnamentBand className="absolute -bottom-0.5 inset-x-0 h-4 w-full text-white/20" />
-              <p className="eyebrow !text-sun">
-                {lang === "kk" ? `${si + 1}-бөлім` : `Unit ${si + 1}`}
-              </p>
-              <div className="flex items-end justify-between gap-3">
-                <h2 className="font-display font-black text-xl leading-tight">{displayTitle(story.title)}</h2>
-                <span className="text-sm font-bold bg-black/20 rounded-full px-3 h-7 flex items-center shrink-0">{doneCount}/{LEVEL_DETAILS.length + 1}</span>
-              </div>
-            </div>
+          <section key={story.id} className={open ? "space-y-6" : ""}>
+            <h2>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpenUnit(open ? null : story.id)}
+                className={`relative w-full text-left rounded-[20px] ${unit.bg} ${open ? unit.edge : ""} text-white overflow-hidden ${open ? "px-5 py-4" : "px-4 py-3"}`}
+              >
+                {open && <OrnamentBand className="absolute -bottom-0.5 inset-x-0 h-4 w-full text-white/20" />}
+                <span className="eyebrow block !text-sun">{lang === "kk" ? `${si + 1}-бөлім` : `Unit ${si + 1}`}</span>
+                <span className="flex items-center justify-between gap-3">
+                  <span className={`font-serif font-bold leading-tight [font-variant-numeric:lining-nums] ${open ? "text-[22px]" : "text-[19px]"}`}>{displayTitle(story.title)}</span>
+                  <span className="flex items-center gap-2 shrink-0">
+                    <span className="text-sm font-semibold tabular-nums bg-white/15 rounded-full px-3 h-7 flex items-center">{doneCount}/{LEVEL_DETAILS.length + 1}</span>
+                    <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+                  </span>
+                </span>
+              </button>
+            </h2>
 
-            <div className="flex flex-col items-center gap-6 pb-2">
+            {open && <div id={panelId} className="flex flex-col items-center gap-6 pb-2 animate-pop-in">
               {LEVEL_DETAILS.map((lvl, li) => {
                 const c = LEVEL_COLORS[lvl.id];
                 return (
@@ -284,19 +298,10 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
                 );
               })}
               <PathIsland
-                label="C2"
-                caption={lang === "kk" ? "Жақында" : "Coming soon"}
-                color="bg-sand-3"
-                edge=""
-                x={PATH_OFFSETS[5]}
-                locked
-                ariaLabel={`C2: ${lang === "kk" ? "жақында" : "coming soon"}`}
-              />
-              <PathIsland
                 caption={t.takeQuiz}
                 color="bg-sun"
                 edge="lift"
-                x={PATH_OFFSETS[6]}
+                x={PATH_OFFSETS[5]}
                 onClick={() => onStartQuiz(story.id)}
                 highlight={isCurrent("quiz")}
                 done={isDone("quiz")}
@@ -304,7 +309,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
               >
                 <Trophy size={30} strokeWidth={2.6} className="text-ink" />
               </PathIsland>
-            </div>
+            </div>}
           </section>
         );
       })}

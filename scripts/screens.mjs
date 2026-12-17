@@ -25,7 +25,10 @@ try { ({ chromium } = require("playwright")); } catch {
 const BASE = (process.argv[2] || "http://localhost:4173").replace(/\/$/, "");
 const OUT = process.argv[3] || "screens";
 const AUTH_KEY = process.env.SB_AUTH_KEY || "sb-tsialjlxlhwemrkyyvjv-auth-token";
-const WIDTHS = [[360, 740], [390, 844], [1440, 900]];
+// SCREEN_H=3000 makes every viewport that tall, to see a whole screen at once
+// (the app scrolls inside its own container, so fullPage alone stops at the fold).
+const TALL = Number(process.env.SCREEN_H) || 0;
+const WIDTHS = [[360, 740], [390, 844], [1440, 900]].map(([w, h]) => [w, TALL || h]);
 
 // --- the demo learner and the data the fake database answers with ---
 const USER = "00000000-0000-0000-0000-00000000de30";
@@ -67,8 +70,11 @@ const signIn = async (pg) => {
   await calm(pg);
 };
 // Close a sheet that opens on its own (the week's words) so it doesn't cover the screen.
+// Also close the achievement toast, which would cover the header.
 const calm = async (pg) => {
   await pg.waitForTimeout(600);
+  const close = pg.getByRole("status").getByRole("button", { name: "Жабу" });
+  if (await close.count()) { await close.first().click().catch(() => {}); }
   if (await pg.getByRole("dialog").count()) { await pg.keyboard.press("Escape"); await pg.waitForTimeout(300); }
 };
 const tab = (name) => async (pg) => {
