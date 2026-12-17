@@ -37,7 +37,7 @@ describe("landing", () => {
     expect(screen.getByText("Жаңа тіл.")).toBeTruthy();
     expect(screen.getByRole("button", { name: /Тіркелусіз оқып көру/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Сынып коды бар ма? Қосылу" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Шынайы айтамыз" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Нәтижені уәде етпейміз. Өлшейміз." })).toBeTruthy();
 
     // The meaning comes from the reader's glossary, not from text written for the landing.
     fireEvent.click(await screen.findByRole("button", { name: "clever" }));
