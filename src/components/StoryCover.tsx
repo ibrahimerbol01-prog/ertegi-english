@@ -1,7 +1,8 @@
 import { useId } from "react";
 
-/* Cover art for each tale: flat steppe scene in the brand's earth palette (15.12.2026) with the
-   tale's key motif. Drawn as SVG, so it is ours, sharp at any size and light. */
+/* Cover art for each tale: a steppe scene in the brand's earth palette with the tale's key motif,
+   made to look like cut paper on felt (17.12.2026). Drawn as SVG, so it is ours, sharp at any size
+   and light. */
 
 type Palette = { top: string; bottom: string; hill: string; front: string };
 
@@ -67,7 +68,8 @@ function Motif({ id }: { id: string }) {
     case "tazsha_bala": // the bald boy "squeezes water" from a stone in front of the giant
       return (
         <g>
-          <circle cx="70" cy="34" r="16" fill={P.sun.front} opacity=".55" />
+          <path d="M50 80c0-16 8-27 20-29 12 2 20 13 20 29Z" fill={P.sun.front} opacity=".55" />
+          <circle cx="70" cy="34" r="16" fill={P.sun.front} opacity=".7" />
           <circle cx="64" cy="31" r="2.6" fill={INK} /><circle cx="76" cy="31" r="2.6" fill={INK} />
           <path d="M60 25l7 3M80 25l-7 3" stroke={INK} strokeWidth="2" strokeLinecap="round" />
           <path d="M30 76c-4-12 4-22 16-22 10 0 16 8 14 22Z" fill="#E9DDC7" />
@@ -119,8 +121,8 @@ function Motif({ id }: { id: string }) {
           <path d="M50 64V34" stroke={SUN} strokeWidth="2.5" strokeLinecap="round" />
           <path d="M50 30l-4 6h8Z" fill={SUN} />
           <path d="M46 64l4-4 4 4" fill="none" stroke={SUN} strokeWidth="2" strokeLinecap="round" />
-          <ellipse cx="50" cy="83" rx="22" ry="6" fill="#070B18" />
-          <ellipse cx="50" cy="82" rx="16" ry="3.5" fill={SUN} opacity=".18" />
+          <ellipse cx="50" cy="78" rx="22" ry="6" fill="#070B18" />
+          <ellipse cx="50" cy="77" rx="16" ry="3.5" fill={SUN} opacity=".18" />
         </g>
       );
     default:
@@ -139,9 +141,12 @@ const PALETTE_FOR: Record<string, keyof typeof P> = {
 };
 
 // `wide` widens the scene sideways for banner slots, so the motif keeps its full height.
+// Look: cut paper on felt. Each layer (far hill, near hill, front, motif) casts a soft shadow on the
+// one behind it, a fine grain lies over everything, and square covers get a stitched felt edge.
 export function StoryCover({ id, className = "", wide = false }: { id: string; className?: string; wide?: boolean }) {
   const p = P[PALETTE_FOR[id] || "sky"];
   const gid = `cover-${id}-${useId().replace(/:/g, "")}`;
+  const paper = `url(#${gid}-paper)`;
   return (
     <svg viewBox={wide ? "-60 0 220 100" : "0 0 100 100"} className={className} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -149,11 +154,34 @@ export function StoryCover({ id, className = "", wide = false }: { id: string; c
           <stop offset="0" stopColor={p.top} />
           <stop offset="1" stopColor={p.bottom} />
         </linearGradient>
+        <filter id={`${gid}-paper`} x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="1.4" stdDeviation="1" floodColor="#000" floodOpacity=".32" />
+        </filter>
+        <filter id={`${gid}-grain`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1" />
+        </filter>
+        <radialGradient id={`${gid}-glow`} cx=".5" cy=".28" r=".6">
+          <stop offset="0" stopColor="#FFF6E2" stopOpacity=".38" />
+          <stop offset="1" stopColor="#FFF6E2" stopOpacity="0" />
+        </radialGradient>
       </defs>
       <rect x="-60" width="220" height="100" fill={`url(#${gid})`} />
-      <path d="M-60 72Q-32 62 0 76Q24 64 50 72T100 68Q130 62 160 72V100H-60Z" fill={p.hill} />
-      <path d="M-60 84Q-24 78 0 86Q30 78 60 85T100 82Q132 76 160 84V100H-60Z" fill={p.front} />
-      <Motif id={id} />
+      <rect x="-60" width="220" height="100" fill={`url(#${gid}-glow)`} />
+      <path d="M-60 64Q-30 52 4 62Q30 50 58 60T112 56Q138 50 160 58V100H-60Z" fill={p.hill} opacity=".45" filter={paper} />
+      <path d="M-60 72Q-32 62 0 76Q24 64 50 72T100 68Q130 62 160 72V100H-60Z" fill={p.hill} filter={paper} />
+      <path d="M-60 84Q-24 78 0 86Q30 78 60 85T100 82Q132 76 160 84V100H-60Z" fill={p.front} filter={paper} />
+      <g fill="none" stroke={SUN} strokeWidth="1.3" strokeLinecap="round" opacity=".7">
+        {/* қошқар мүйіз, the ram's-horn ornament, stitched into the front hill */}
+        <path d="M50 95v-5M50 90c-2-3-6-3-7 0s2 4 3.5 2.4M50 90c2-3 6-3 7 0s-2 4-3.5 2.4" />
+      </g>
+      <g filter={paper}>
+        <Motif id={id} />
+      </g>
+      <rect x="-60" width="220" height="100" filter={`url(#${gid}-grain)`} opacity=".16" style={{ mixBlendMode: "multiply" }} />
+      {!wide && (
+        <rect x="4.5" y="4.5" width="91" height="91" rx="9" fill="none" stroke={CREAM} strokeWidth="1" strokeDasharray="3 2.4" opacity=".42" />
+      )}
     </svg>
   );
 }
