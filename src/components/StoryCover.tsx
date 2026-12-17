@@ -8,7 +8,7 @@ type Palette = { top: string; bottom: string; hill: string; front: string };
 
 const P: Record<string, Palette> = {
   sky: { top: "#6FA3A3", bottom: "#2F6F73", hill: "#3F8285", front: "#255A5E" },
-  night: { top: "#4A4236", bottom: "#1E1B17", hill: "#3A342C", front: "#26231E" },
+  night: { top: "#3A4F7A", bottom: "#0F1A30", hill: "#223459", front: "#14223D" },
   jade: { top: "#93B89D", bottom: "#2F7A57", hill: "#4F8F6C", front: "#23704F" },
   sun: { top: "#E9C27A", bottom: "#B9862F", hill: "#CB9A45", front: "#A8761C" },
   felt: { top: "#D98A6A", bottom: "#9E3E26", hill: "#B5543A", front: "#8C341F" },
@@ -17,9 +17,9 @@ const P: Record<string, Palette> = {
 };
 
 const CREAM = "#FBF3E4";
-const SUN = "#D9A441";
-const SUN_DEEP = "#A8761C";
-const INK = "#1E1C19";
+const SUN = "#EDB035";
+const SUN_DEEP = "#946510";
+const INK = "#16181D";
 
 function Motif({ id }: { id: string }) {
   switch (id) {

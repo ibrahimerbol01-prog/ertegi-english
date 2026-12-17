@@ -9,7 +9,7 @@ import "./ShoqanFace.css";
 
 const SKIN = "#EBC29A";
 const SKIN_SHADE = "#D7A47B";
-const INK = "#1E1C19";
+const INK = "#16181D";
 
 export default function ShoqanFace({ label = "" }: { label?: string }) {
   const [pokes, setPokes] = useState(0);
@@ -24,15 +24,15 @@ export default function ShoqanFace({ label = "" }: { label?: string }) {
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
     >
-      <rect width="120" height="120" fill="#D9A441" />
-      <circle cx="60" cy="58" r="44" fill="#E7BD63" />
+      <rect width="120" height="120" fill="#EDB035" />
+      <circle cx="60" cy="58" r="44" fill="#F4C55B" />
       <g className="shq-face-rig">
         {/* coat, collar, buttons */}
-        <path d="M10 122 C12 102 27 93 46 90 Q60 96 74 90 C93 93 108 102 110 122Z" fill="#26231E" />
+        <path d="M10 122 C12 102 27 93 46 90 Q60 96 74 90 C93 93 108 102 110 122Z" fill="#14223D" />
         <rect x="53" y="72" width="14" height="14" fill={SKIN_SHADE} />
-        <path d="M47.5 83 Q60 88 72.5 83 L73.5 93 Q60 98 46.5 93Z" fill="#9E1B32" stroke="#D9A441" strokeWidth="1.6" strokeLinejoin="round" />
-        <circle cx="60" cy="104" r="1.8" fill="#D9A441" />
-        <circle cx="60" cy="114" r="1.8" fill="#D9A441" />
+        <path d="M47.5 83 Q60 88 72.5 83 L73.5 93 Q60 98 46.5 93Z" fill="#9E1B32" stroke="#EDB035" strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="60" cy="104" r="1.8" fill="#EDB035" />
+        <circle cx="60" cy="114" r="1.8" fill="#EDB035" />
         {/* head */}
         <ellipse cx="43" cy="56" rx="3.2" ry="5.2" fill={SKIN} />
         <ellipse cx="77" cy="56" rx="3.2" ry="5.2" fill={SKIN_SHADE} />

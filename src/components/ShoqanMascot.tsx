@@ -164,7 +164,7 @@ export default function ShoqanMascot({ daysAway, lang }: { daysAway: number | nu
           <path d="M-69 -92 Q0 -82 69 -92" stroke="#2A3527" strokeWidth="3" fill="none" opacity=".55"/>
           </g>
           <path d="M52 -258 L62 -170 Q66 -120 70 -90" stroke="#FFE7A6" strokeWidth="2.4" fill="none" opacity=".55" strokeLinecap="round"/>
-          <g fill="#D9A441" stroke="#7A5612" strokeWidth="1">
+          <g fill="#EDB035" stroke="#7A5612" strokeWidth="1">
           <circle cx="0" cy="-236" r="3.4"/><g fill="#FFFFFF" opacity=".7"><circle cx="-1" cy="-237" r=".9"/><circle cx="-1" cy="-215" r=".9"/><circle cx="-1" cy="-193" r=".9"/><circle cx="-1" cy="-171" r=".9"/><circle cx="-1" cy="-149" r=".9"/><circle cx="-1" cy="-127" r=".9"/><circle cx="-1" cy="-105" r=".9"/></g><circle cx="0" cy="-214" r="3.4"/><circle cx="0" cy="-192" r="3.4"/><circle cx="0" cy="-170" r="3.4"/><circle cx="0" cy="-148" r="3.4"/><circle cx="0" cy="-126" r="3.4"/><circle cx="0" cy="-104" r="3.4"/>
           </g>
           <path d="M-26 -266 Q0 -250 26 -266 L26 -278 Q0 -264 -26 -278 Z" fill="#B3262E"/>

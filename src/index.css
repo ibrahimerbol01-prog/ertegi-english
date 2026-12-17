@@ -8,49 +8,49 @@
    Token names are kept from earlier versions so the code needs no rename; use these
    instead of raw hex. docs/design-system.md has the rules. */
 @theme static {
-  --color-sand: #F7F3EC;         /* page background (kiiz felt) */
-  --color-sand-2: #EEE8DE;       /* grouped background, tracks, inputs */
-  --color-sand-3: #E2DACC;       /* pressed / disabled */
-  --color-card: #FFFDF9;         /* cards, sheets */
-  --color-line: #E5DDD0;         /* hairlines and tile borders */
-  --color-line-2: #D3C8B6;       /* 3D tile bottom edge */
+  --color-sand: #F5F5F1;         /* page background (kiiz felt) */
+  --color-sand-2: #EBEAE4;       /* grouped background, tracks, inputs */
+  --color-sand-3: #DDDBD3;       /* pressed / disabled */
+  --color-card: #FFFFFF;         /* cards, sheets */
+  --color-line: #E3E1DA;         /* hairlines and tile borders */
+  --color-line-2: #CFCCC2;       /* 3D tile bottom edge */
 
-  --color-ink: #1E1C19;          /* primary text */
-  --color-ink-2: #57524A;        /* secondary text */
-  --color-ink-3: #5B554C;        /* tertiary text; 4.5:1+ on sand and sand-2 (WCAG AA) */
+  --color-ink: #16181D;          /* primary text */
+  --color-ink-2: #4E525B;        /* secondary text */
+  --color-ink-3: #545862;        /* tertiary text; 4.5:1+ on sand and sand-2 (WCAG AA) */
 
-  --color-sky: #2F6F73;          /* primary action (Kazakh flag blue) */
-  --color-sky-deep: #255A5E;     /* 3D edge, pressed */
-  --color-sky-soft: #E4EFEE;     /* selected tint */
-  --color-sky-ink: #1D4C50;      /* sky text on sand and glass (6.7:1); sky-deep is 4.4:1 there */
+  --color-sky: #0B7A8C;          /* secondary accent: flag turquoise, deepened for contrast */
+  --color-sky-deep: #086676;     /* 3D edge, pressed */
+  --color-sky-soft: #DDF2F4;     /* selected tint */
+  --color-sky-ink: #075866;      /* sky text on sand and glass (6.7:1); sky-deep is 4.4:1 there */
 
-  --color-sun: #D9A441;          /* XP, rewards, highlight */
-  --color-sun-deep: #A8761C;
-  --color-sun-soft: #F6EBD3;
+  --color-sun: #EDB035;          /* XP, rewards, highlight */
+  --color-sun-deep: #946510;
+  --color-sun-soft: #FCF1D7;
 
-  --color-felt: #B5462B;         /* hearts, streak, errors */
-  --color-felt-deep: #8C341F;
-  --color-felt-soft: #F6E2DA;
+  --color-felt: #C2412D;         /* hearts, streak, errors */
+  --color-felt-deep: #8F2A1D;
+  --color-felt-soft: #FBE9E5;
 
   --color-jade: #2F8A63;         /* correct, success, continue */
   --color-jade-deep: #23704F;
   --color-jade-soft: #E2F1E8;
 
   /* Shanyraq 2.0 (docs/design-system.md): ember = brand and the one main action, rose = errors. */
-  --color-ember: #9E1B32;        /* main action fill; white label 5.18:1 */
-  --color-ember-deep: #741224;   /* 3D edge of the main action */
-  --color-ember-ink: #8E1A2E;    /* orange text on sand and white (5.7:1) */
-  --color-ember-soft: #F5E3E5;   /* active tab, icon wells */
+  --color-ember: #1C4FA1;        /* main action fill (flag azure, deep); white label 7.9:1 */
+  --color-ember-deep: #143B7A;   /* 3D edge of the main action */
+  --color-ember-ink: #1B4A96;    /* brand text on sand and white */
+  --color-ember-soft: #E4ECF8;   /* active tab, icon wells */
   --color-rose: #C2412D;         /* errors: border, fill with white (6.5:1) */
   --color-rose-ink: #8F2A1D;     /* error text on rose-soft */
   --color-rose-soft: #FBE9E5;    /* wrong-answer background */
   --color-jade-ink: #1E6A4A;     /* correct / "I know it" text and fill with white (5.32:1) */
-  --color-sun-hl: #F4DFA6;       /* selected word in the reader */
+  --color-sun-hl: #FAE3A3;       /* selected word in the reader */
   --color-word-learning: #7A5410; /* "learning" word chip text on sun-soft */
   --color-word-known: #1E6A4A;   /* "known" word chip text on jade-soft */
 
-  --color-night: #26231E;        /* hero story cards (steppe night) */
-  --color-night-2: #3A342C;
+  --color-night: #14223D;        /* hero cards, landing (night steppe sky) */
+  --color-night-2: #223459;
 
   /* UI and body: Golos Text. Display (large titles, tale titles): Cormorant Garamond, the storybook face of the brand. */
   --font-display: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -66,7 +66,7 @@
     color-scheme: light;
     /* Depth tokens. Shadows are warm umber (between ink and sun-deep), never grey or black,
        and plain rgb() so an old WebView without color-mix() still draws them. */
-    --shadow-rgb: 60 45 25;
+    --shadow-rgb: 20 34 61;
     --elev-1: 0 1px 1px rgb(var(--shadow-rgb) / 0.05), 0 6px 12px -10px rgb(var(--shadow-rgb) / 0.35);
     --elev-2: 0 1px 2px rgb(var(--shadow-rgb) / 0.05), 0 4px 10px -4px rgb(var(--shadow-rgb) / 0.07), 0 16px 32px -18px rgb(var(--shadow-rgb) / 0.24);
     --elev-press: 0 1px 2px rgb(var(--shadow-rgb) / 0.06);
@@ -76,7 +76,7 @@
     --press-scale: 0.97;
     --press-ms: 140ms;
     /* Frosted bars: 92 % sand, so ink-2 keeps 4.5:1 even over pure black (82 % gave 3.6:1). */
-    --glass-fill: rgb(251 246 238 / 0.92); /* sand at 92 %, plain rgb() so it never falls back to transparent */
+    --glass-fill: rgb(245 245 241 / 0.92); /* sand at 92 %, plain rgb() so it never falls back to transparent */
     --glass-blur: saturate(160%) blur(16px);
   }
   html, body { background: var(--color-sand); color: var(--color-ink); }
