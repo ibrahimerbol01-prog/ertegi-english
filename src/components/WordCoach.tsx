@@ -81,14 +81,14 @@ export function WordCoach({ savedWords, progress, userId, lang, onLearn, onRewar
       {/* Level and the road to the next one */}
       <div className="bg-night text-white p-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-sun">{kk ? "Жеке сөздік" : "Your word coach"}</p>
+          <p className="eyebrow !text-sun">{kk ? "Жеке сөздік" : "Your word coach"}</p>
           <span className="chip h-7 text-[12px] border-0 bg-white/15 text-white">
             <TrendingUp size={14} /> {profile.level}{profile.next ? ` → ${profile.next}` : ""}
           </span>
         </div>
-        <p className="font-display font-black text-2xl mt-2 leading-tight">
+        <h2 className="font-display font-black text-2xl mt-2 leading-tight">
           {kk ? "Күннің 5 сөзі" : "5 words for today"}
-        </p>
+        </h2>
         <p className="text-sm text-white/75 mt-1">
           {kk
             ? `Сен ${profile.totalKnown} сөз білесің. Сөздер сенің деңгейіңе сай таңдалды.`

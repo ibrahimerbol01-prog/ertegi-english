@@ -880,7 +880,11 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
                 <DailyGoalRing current={sessionXp} goal={DAILY_GOAL} size={64} />
                 <div>
                   <p className="font-display font-extrabold text-ink">{lang === "kk" ? "Күнделікті мақсат" : "Daily goal"}</p>
-                  <p className="text-sm text-ink-2">{Math.min(sessionXp, DAILY_GOAL)} / {DAILY_GOAL} XP</p>
+                  <p className="text-sm text-ink-2">
+                    {sessionXp >= DAILY_GOAL
+                      ? (lang === "kk" ? "Орындалды!" : "Done for today!")
+                      : `${DAILY_GOAL - sessionXp} XP ${lang === "kk" ? "қалды" : "to go"}`}
+                  </p>
                 </div>
               </div>
               <div className="card p-5">

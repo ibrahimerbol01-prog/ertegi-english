@@ -31,12 +31,8 @@ const SHOQAN_TIPS = [
 /* --- 2. HOME SCREEN: greeting, daily goal, and the caravan path --- */
 const PATH_OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
 // Fills are one step deeper than the brand tokens so white text keeps 4.5:1 (same values as .btn).
-const UNIT_COLORS = [
-  { bg: "bg-sky-deep", edge: "shadow-[0_4px_0_#075F75]" },
-  { bg: "bg-[#C4441E]", edge: "shadow-[0_4px_0_#973213]" },
-  { bg: "bg-[#15805A]", edge: "shadow-[0_4px_0_#0F6446]" },
-  { bg: "bg-night", edge: "shadow-[0_4px_0_#121a31]" },
-];
+// Stage 3: one brand colour for every unit header (night with a gold label), no 3D edge.
+const UNIT_COLORS = [{ bg: "bg-night", edge: "lift" }];
 
 /* One island on the path: a level badge (A1–C1), C2 as "coming soon",
    then the story quiz. Shape mirrors Duolingo's oval nodes. */
@@ -47,9 +43,9 @@ function PathIsland({ label, caption, color, edge, x, onClick, locked, highlight
   const Tag = onClick ? "button" : "div";
   return (
     <div className={`relative flex flex-col items-center ${bubble ? "mt-12" : ""}`} style={{ transform: `translateX(${x}px)` }}>
-      {highlight && <span aria-hidden="true" className="absolute top-0 w-[92px] h-[86px] -mt-2 rounded-[50%] border-4 border-sky/30 animate-pulse" />}
+      {highlight && <span aria-hidden="true" className="absolute top-0 w-[92px] h-[86px] -mt-2 rounded-[50%] border-4 border-sun/40 animate-pulse" />}
       {bubble && (
-        <span className="absolute bottom-full mb-3 left-1/2 animate-bob whitespace-nowrap px-3 py-1.5 rounded-xl bg-card border-2 border-line font-display font-black text-xs uppercase tracking-[0.06em] text-sky-deep">
+        <span className="absolute bottom-full mb-3 left-1/2 animate-bob whitespace-nowrap px-3 py-1.5 rounded-xl bg-card border-2 border-line font-display font-black text-xs uppercase tracking-[0.06em] text-ember-ink">
           {bubble}
           <span aria-hidden="true" className="absolute top-full left-1/2 -translate-x-1/2 -mt-[5px] w-2.5 h-2.5 rotate-45 bg-card border-r-2 border-b-2 border-line" />
         </span>
@@ -58,8 +54,8 @@ function PathIsland({ label, caption, color, edge, x, onClick, locked, highlight
         onClick={onClick}
         aria-label={ariaLabel}
         className={`relative w-[76px] h-[70px] rounded-[50%] flex items-center justify-center font-display font-black text-[22px] ${color} ${edge} ${
-          onClick ? "transition-transform active:translate-y-[5px] active:shadow-none" : ""
-        } ${locked ? "text-ink-3" : "text-white"}`}
+          onClick ? "transition-transform active:scale-95" : ""
+        } ${locked ? "text-ink-3" : /text-ink\b/.test(color) ? "" : "text-white"}`}
       >
         {children ?? label}
         {done && (
@@ -132,10 +128,10 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
 
       {/* Shanyraq 2.0 home: continue, today (goal + due words), then the rest. */}
       {v2 && (
-        <section className="relative overflow-hidden rounded-[26px] bg-night text-white p-5 shadow-[0_18px_40px_-18px_rgba(31,43,77,0.6)]">
+        <section className="relative overflow-hidden rounded-[26px] bg-night text-white p-5 shadow-[0_18px_40px_-18px_rgb(var(--shadow-rgb)/0.6)]">
           <OrnamentBand className="absolute top-3 inset-x-0 h-3 w-full text-white/10" />
           <StoryCover id={featured.id} className="absolute top-5 right-5 w-20 h-20 rounded-[18px] rotate-3" />
-          <p className="eyebrow !text-[#FF7A4D] pr-24">{progress.size > 0 ? (lang === "kk" ? "Жалғастыру" : "Continue") : t.startReading}</p>
+          <p className="eyebrow !text-sun pr-24">{progress.size > 0 ? (lang === "kk" ? "Жалғастыру" : "Continue") : t.startReading}</p>
           <h2 className="font-display font-black text-[24px] leading-tight mt-2 pr-24">{displayTitle(featured.title)}</h2>
           <p className="text-[15px] text-white/80 mt-1 pr-24">
             {featuredLevel ? `${featuredLevel.id} · ${lang === "kk" ? featuredLevel.kkTitle : featuredLevel.title}` : current?.step === "quiz" ? t.takeQuiz : ""}
@@ -157,7 +153,11 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
           <div className="card p-4 flex flex-col gap-2">
             <DailyGoalRing current={sessionXp} goal={dailyGoal} size={56} />
             <p className="font-display font-extrabold text-ink text-[16px] leading-tight">{lang === "kk" ? "Күнделікті мақсат" : "Daily goal"}</p>
-            <p className="text-sm text-ink-2">{Math.min(sessionXp, dailyGoal)} / {dailyGoal} XP</p>
+            <p className="text-sm text-ink-2">
+              {sessionXp >= dailyGoal
+                ? (lang === "kk" ? "Орындалды!" : "Done for today!")
+                : `${dailyGoal - sessionXp} XP ${lang === "kk" ? "қалды" : "to go"}`}
+            </p>
           </div>
           <button onClick={onOpenReview} className="card p-4 flex flex-col gap-2 text-left bg-sun-soft">
             <span className="font-display font-black text-[32px] leading-none text-ink">{dueWords}</span>
@@ -188,9 +188,9 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       {!v2 && progress.size > 0 && (
       <button
         onClick={() => (current?.step === "quiz" ? onStartQuiz(featured.id) : onStartRead(featured.id, featuredLevel?.id))}
-        className="group relative w-full text-left rounded-[28px] overflow-hidden bg-night shadow-[0_6px_0_#121a31] active:translate-y-[3px] active:shadow-[0_3px_0_#121a31] transition-transform"
+        className="group relative w-full text-left rounded-[28px] overflow-hidden bg-night lift active:scale-[0.99] transition-transform"
       >
-        <StoryCover id={featured.id} className="absolute top-4 right-4 w-24 h-24 rounded-[20px] shadow-[0_4px_0_rgba(0,0,0,0.25)] rotate-3" />
+        <StoryCover id={featured.id} className="absolute top-4 right-4 w-24 h-24 rounded-[20px] rotate-3" />
         <OrnamentBand className="absolute top-3 inset-x-0 h-3 w-full text-white/15" />
         <div className="relative p-5 pt-[124px]">
           <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-white/15 backdrop-blur text-white text-xs font-bold">
@@ -207,7 +207,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
 
       {/* Shoqan by the path, like Duolingo's owl: tip of the day + a ready question */}
       {!RESEARCH_MODE && <div className="flex items-end gap-3">
-        <div onClick={() => setTipIdx((i) => (i + 1) % SHOQAN_TIPS.length)} title={lang === "kk" ? "Келесі кеңес үшін Шоқанды бас" : "Tap Shoqan for another tip"} className="w-16 h-16 rounded-full overflow-hidden border-[3px] border-sun shadow-[0_4px_0_var(--color-sun-deep)] shrink-0 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_2px_0_var(--color-sun-deep)]"><ShoqanFace label="Shoqan" /></div>
+        <div onClick={() => setTipIdx((i) => (i + 1) % SHOQAN_TIPS.length)} title={lang === "kk" ? "Келесі кеңес үшін Шоқанды бас" : "Tap Shoqan for another tip"} className="w-16 h-16 rounded-full overflow-hidden border-[3px] border-sun lift shrink-0 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"><ShoqanFace label="Shoqan" /></div>
         <div key={tipIdx} className="relative flex-1 card p-4 rounded-bl-md animate-pop-in">
           <p className="eyebrow text-sun-deep">{lang === "kk" ? "Шоқанның кеңесі" : "Shoqan's tip"}</p>
           <p className="text-[15px] text-ink mt-1 leading-snug">{tip[lang === "kk" ? "kk" : "en"]}</p>
@@ -246,7 +246,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
           <section key={story.id} className="space-y-6">
             <div className={`relative rounded-[22px] ${unit.bg} ${unit.edge} text-white px-5 py-4 overflow-hidden`}>
               <OrnamentBand className="absolute -bottom-0.5 inset-x-0 h-4 w-full text-white/20" />
-              <p className="text-xs font-bold uppercase tracking-[0.08em] text-white">
+              <p className="eyebrow !text-sun">
                 {lang === "kk" ? `${si + 1}-бөлім` : `Unit ${si + 1}`}
               </p>
               <div className="flex items-end justify-between gap-3">
@@ -263,7 +263,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
                     key={lvl.id}
                     label={lvl.id}
                     caption={lang === "kk" ? lvl.kkTitle : lvl.title}
-                    color={c.bg}
+                    color={`${c.bg} ${c.fg}`}
                     edge={c.island}
                     x={PATH_OFFSETS[li % PATH_OFFSETS.length]}
                     highlight={isCurrent(lvl.id)}
@@ -278,7 +278,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
                 label="C2"
                 caption={lang === "kk" ? "Жақында" : "Coming soon"}
                 color="bg-sand-3"
-                edge="shadow-[0_7px_0_var(--color-line-2)]"
+                edge=""
                 x={PATH_OFFSETS[5]}
                 locked
                 ariaLabel={`C2: ${lang === "kk" ? "жақында" : "coming soon"}`}
@@ -286,7 +286,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
               <PathIsland
                 caption={t.takeQuiz}
                 color="bg-sun"
-                edge="shadow-[0_7px_0_var(--color-sun-deep)]"
+                edge="lift"
                 x={PATH_OFFSETS[6]}
                 onClick={() => onStartQuiz(story.id)}
                 highlight={isCurrent("quiz")}
@@ -302,7 +302,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
 
       {comingSoon > 0 && (
         <div className="flex flex-col items-center gap-3 pt-2 pb-4">
-          <div className="w-[88px] h-[76px] rounded-[22px] bg-sand-3 shadow-[0_7px_0_var(--color-line-2)] flex items-center justify-center text-ink-3">
+          <div className="w-[88px] h-[76px] rounded-[22px] bg-sand-3 flex items-center justify-center text-ink-3">
             <Tumar className="w-10 h-10" strokeWidth={3} />
           </div>
           <p className="text-sm text-ink-3 font-semibold pt-1">

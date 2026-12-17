@@ -28,7 +28,7 @@ function ClassicIntro({ onFinish, t }: { onFinish: () => void; t: (typeof DICT)[
         <div className="my-auto py-10 text-center animate-pop-in">
           <div className="relative mx-auto w-[220px] h-[220px] mb-9">
             <div className="absolute inset-0 rounded-full bg-sun-soft" />
-            <div className="absolute inset-5 rounded-full bg-sky shadow-[0_8px_0_var(--color-sky-deep)] flex items-center justify-center animate-float">
+            <div className="absolute inset-5 rounded-full bg-ember lift flex items-center justify-center animate-float">
               <Shanyraq className="w-28 h-28 text-white" strokeWidth={3.2} />
             </div>
             <QoshqarMuyiz className="absolute -left-3 top-6 w-14 h-8 text-felt -rotate-[18deg]" strokeWidth={4.5} />

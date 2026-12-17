@@ -203,7 +203,7 @@ export function SpeakScreen({ onReward, t }: {
 
   return (
     <div className="animate-pop-in">
-      <ScreenHeader eyebrow={tr("Айтылым", "Pronunciation")} title={t.speakTitle} />
+      <ScreenHeader eyebrow={tr("Жаттығу", "Practice")} title={t.speakTitle} />
 
       <div className="segmented mb-4" role="group" aria-label={tr("Деңгей", "Level")}>
         {SPEAK_LEVELS.map((lvl) => (
@@ -231,14 +231,14 @@ export function SpeakScreen({ onReward, t }: {
 
       <div className="flex flex-col items-center justify-center py-10">
         <div className="relative">
-          {recording && <span className="absolute inset-0 rounded-full bg-felt/30 animate-ping" />}
+          {recording && <span className="absolute inset-0 rounded-full bg-ember/30 animate-ping" />}
           <button
             onClick={toggleRecord}
             aria-label={recording ? tr("Жазуды тоқтату", "Stop recording") : tr("Жазуды бастау", "Start recording")}
-            className={`relative w-28 h-28 rounded-full flex items-center justify-center text-white transition-transform active:translate-y-[5px] ${
+            className={`relative w-28 h-28 rounded-full flex items-center justify-center text-white lift transition-transform active:scale-95 ${
               recording
-                ? "bg-felt shadow-[0_7px_0_var(--color-felt-deep)] active:shadow-[0_2px_0_var(--color-felt-deep)]"
-                : "bg-sky shadow-[0_7px_0_var(--color-sky-deep)] active:shadow-[0_2px_0_var(--color-sky-deep)]"
+                ? "bg-ember"
+                : "bg-sky"
             }`}
           >
             {recording ? <MicOff size={44} /> : <Mic size={44} />}

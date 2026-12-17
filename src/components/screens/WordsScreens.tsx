@@ -25,7 +25,7 @@ export function WordsHeader({ mode, setMode, trailing }: { mode?: string; setMod
     : tr("Карточкалар", "Flashcards");
   return (
     <>
-      <ScreenHeader eyebrow={tr("Сөздік", "Vocabulary")} title={title} trailing={trailing} />
+      <ScreenHeader eyebrow={tr("Жаттығу", "Practice")} title={title} trailing={trailing} />
       {/* The word bank opened from its own tab is a screen of its own: no practice switcher there. */}
       {setMode && !(bankInNav && mode === "bank") && (
         <div className="subtabs mb-5" role="group" aria-label={tr("Жаттығу түрі", "Practice mode")}>
@@ -99,10 +99,10 @@ export function FlashcardsScreen({ savedWords, onReview, lang = "kk", mode, setM
       <div className="animate-pop-in">
         <WordsHeader mode={mode} setMode={setMode} />
         <div className="card p-8 text-center">
-          <span className="mx-auto w-20 h-20 rounded-full bg-jade flex items-center justify-center shadow-[0_5px_0_var(--color-jade-deep)]">
+          <span className="mx-auto w-20 h-20 rounded-full bg-jade-ink flex items-center justify-center lift">
             <Check className="text-white" size={40} strokeWidth={3.5} />
           </span>
-          <p className="font-display font-black text-2xl text-ink mt-5">{kk ? "Бәрі қайталанды!" : "All caught up!"}</p>
+          <h2 className="font-display font-black text-2xl text-ink mt-5">{kk ? "Бәрі қайталанды!" : "All caught up!"}</h2>
           <p className="text-[15px] text-ink-2 mt-1">
             {reviewed > 0 && `${reviewed} ${kk ? "сөз қайталанды. " : "words reviewed. "}`}
             {days !== null && (kk ? `Келесі қайталау ${days} күннен кейін.` : `Next review in ${days} day${days > 1 ? "s" : ""}.`)}
@@ -181,7 +181,7 @@ export function FlashcardsScreen({ savedWords, onReview, lang = "kk", mode, setM
               ))}
             </span>
           </div>
-          <div aria-hidden={!flipped} className="flip-face flip-back rounded-[24px] bg-sky-deep shadow-[0_6px_0_#075F75] flex flex-col items-center justify-center p-6 text-white">
+          <div aria-hidden={!flipped} className="flip-face flip-back rounded-[24px] bg-night lift flex flex-col items-center justify-center p-6 text-white">
             <span className="text-xs font-bold uppercase tracking-[0.08em] text-white">{recall ? (kk ? "Ағылшынша" : "English") : (kk ? "Қазақша" : "Kazakh")}</span>
             <span lang={recall ? "en" : "kk"} className="font-display font-black text-[32px] mt-2 text-center break-words max-w-full">{recall ? currentWord.word : currentWord.translation}</span>
             {example && (
@@ -301,7 +301,7 @@ function MatchingRound({ savedWords, onReward, mode, setMode, onNextRound }: Mat
         <WordsHeader mode={mode} setMode={setMode} />
         <div className="card p-8 text-center">
           <IconTrophy size={88} className="mx-auto animate-pop-in" />
-          <p className="font-display font-black text-2xl text-ink mt-5">{tr("Бәрі сәйкес келді!", "All matched!")}</p>
+          <h2 className="font-display font-black text-2xl text-ink mt-5">{tr("Бәрі сәйкес келді!", "All matched!")}</h2>
           <p className="text-[15px] text-ink-2 mt-1">{tr("Сөздерді тез таныдың.", "Great recognition speed.")}</p>
           <button onClick={onNextRound} className="btn w-full mt-6">{tr("Келесі раунд", "Next round")}</button>
         </div>

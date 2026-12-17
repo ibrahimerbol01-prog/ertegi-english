@@ -15,10 +15,11 @@ export function useTr() {
     the Words switcher then leaves it out instead of showing it twice. */
 export const BankInNavContext = createContext(false);
 
-export const LEVEL_COLORS: Record<string, { bg: string; edge: string; island: string; soft: string }> = {
-  A1: { bg: "bg-jade-deep", edge: "shadow-[0_4px_0_var(--color-jade-ink)]", island: "shadow-[0_7px_0_var(--color-jade-ink)]", soft: "text-jade-deep" },
-  A2: { bg: "bg-sky-deep", edge: "shadow-[0_4px_0_var(--color-sky-ink)]", island: "shadow-[0_7px_0_var(--color-sky-ink)]", soft: "text-sky-deep" },
-  B1: { bg: "bg-sun", edge: "shadow-[0_4px_0_var(--color-sun-deep)]", island: "shadow-[0_7px_0_var(--color-sun-deep)]", soft: "text-sun-deep" },
-  B2: { bg: "bg-felt", edge: "shadow-[0_4px_0_var(--color-felt-deep)]", island: "shadow-[0_7px_0_var(--color-felt-deep)]", soft: "text-felt-deep" },
-  C1: { bg: "bg-night", edge: "shadow-[0_4px_0_#100e0b]", island: "shadow-[0_7px_0_#100e0b]", soft: "text-night" },
+// fg: label colour on the fill. White on gold (B1) is about 2:1, so B1 uses ink (stage 3, WCAG AA).
+export const LEVEL_COLORS: Record<string, { bg: string; edge: string; island: string; soft: string; fg: string }> = {
+  A1: { bg: "bg-jade-deep", edge: "lift", island: "lift", soft: "text-jade-deep", fg: "text-white" },
+  A2: { bg: "bg-sky-deep", edge: "lift", island: "lift", soft: "text-sky-deep", fg: "text-white" },
+  B1: { bg: "bg-sun", edge: "lift", island: "lift", soft: "text-sun-deep", fg: "text-ink" },
+  B2: { bg: "bg-felt", edge: "lift", island: "lift", soft: "text-felt-deep", fg: "text-white" },
+  C1: { bg: "bg-night", edge: "lift", island: "lift", soft: "text-night", fg: "text-white" },
 };

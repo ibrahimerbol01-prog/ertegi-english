@@ -303,7 +303,7 @@ export function QuizScreen({ onReward, t, onQuizFinish, questions, storyTitle, o
     return (
       <div className="animate-pop-in">
         <div className="text-center pt-6">
-          <span className={`mx-auto w-28 h-28 rounded-full flex items-center justify-center ${passed ? "bg-sun shadow-[0_6px_0_var(--color-sun-deep)]" : "bg-sand-3 shadow-[0_6px_0_var(--color-line-2)]"}`}>
+          <span className={`mx-auto w-28 h-28 rounded-full flex items-center justify-center ${passed ? "bg-sun lift" : "bg-sand-3"}`}>
             <Trophy className={passed ? "text-ink" : "text-ink-3"} size={52} />
           </span>
           <h2 className="large-title mt-6">
