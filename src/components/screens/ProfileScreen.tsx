@@ -165,7 +165,7 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
             <OrnamentBand className="absolute top-2 inset-x-0 h-3 w-full text-sun/40" />
             <OrnamentBand className="absolute bottom-2 inset-x-0 h-3 w-full text-sun/40 rotate-180" />
             <Shanyraq className="w-14 h-14 mx-auto text-sun mt-3" strokeWidth={3.5} />
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-sun mt-3">{t.bukletHeader}</p>
+            <p className="text-xs font-bold text-sun mt-3">{t.bukletHeader}</p>
             <h3 className="font-display font-black text-2xl mt-1">{userName}</h3>
             <div className="grid grid-cols-3 gap-2 mt-5 mb-3">
               {[
@@ -175,7 +175,7 @@ export function ProfileScreen({ xp, t, lang = "kk", setLang, savedWordsCount = 0
               ].map((r) => (
                 <div key={r.l} className="rounded-2xl bg-white/10 py-3">
                   <p className="font-display font-black text-xl">{r.v}</p>
-                  <p className="text-xs text-white/80 uppercase tracking-[0.06em]">{r.l}</p>
+                  <p className="text-xs text-white/80">{r.l}</p>
                 </div>
               ))}
             </div>

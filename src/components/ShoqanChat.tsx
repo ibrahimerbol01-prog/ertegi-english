@@ -13,7 +13,7 @@ import { track } from "../utils/events";
 /** What another screen may pass when it opens the chat. */
 export type ShoqanOpenDetail = string | { draft: string; hintStep?: number; level?: string };
 
-export const ShoqanChat = ({ hidden = false }: { hidden?: boolean }) => {
+export const ShoqanChat = ({ hidden = false, lowered = false }: { hidden?: boolean; lowered?: boolean }) => {
   const kk = useLang() === "kk";
   const tr = (kkText: string, enText: string) => (kk ? kkText : enText);
   const [open, setOpen] = useState(false);
@@ -216,7 +216,7 @@ export const ShoqanChat = ({ hidden = false }: { hidden?: boolean }) => {
         aria-hidden={hidden || undefined}
         tabIndex={hidden ? -1 : undefined}
         style={phone
-          ? { right: "calc(env(safe-area-inset-right) + 12px)", bottom: "calc(max(env(safe-area-inset-bottom), 8px) + 74px)" }
+          ? { right: "calc(env(safe-area-inset-right) + 12px)", bottom: `calc(max(env(safe-area-inset-bottom), 8px) + ${lowered ? 12 : 74}px)` }
           : { left: pos.x, top: pos.y }}
         // Below the dialogs (z-60 and up), above the tab bar (z-30).
         className={`fixed z-[55] rounded-full overflow-hidden border-[3px] border-card ring-2 ring-sun shadow-[0_10px_24px_-8px_rgb(var(--shadow-rgb)/0.45)] transition-transform duration-200 ${

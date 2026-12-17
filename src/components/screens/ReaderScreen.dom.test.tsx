@@ -47,7 +47,7 @@ describe("ReaderScreen (DOM)", () => {
     </LangContext.Provider>,
   );
 
-  it("header (redesign Q1): 44 px back, one-line title, level chip, read-along bar at 0", () => {
+  it("header (redesign Q1): 44 px back, title up to two lines, level chip, read-along bar at 0", () => {
     const setLevel = vi.fn();
     render(
       <LangContext.Provider value="en">
@@ -60,7 +60,8 @@ describe("ReaderScreen (DOM)", () => {
     expect(back.className).toMatch(/\bh-11\b/);
     fireEvent.click(back);
     expect(setLevel).toHaveBeenCalledWith(null);
-    expect(screen.getByRole("heading", { level: 1 }).className).toMatch(/\btruncate\b/);
+    // Stage 4 (16.12.2026): a long tale title wraps to two lines instead of being cut to one.
+    expect(screen.getByRole("heading", { level: 1 }).className).toMatch(/\bline-clamp-2\b/);
     expect(screen.getByText("A1", { selector: "header span" })).toBeTruthy();
     const bar = screen.getByRole("progressbar", { name: "Read along" });
     expect(bar.getAttribute("aria-valuenow")).toBe("0");

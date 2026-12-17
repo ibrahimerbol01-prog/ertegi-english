@@ -182,7 +182,7 @@ export function FlashcardsScreen({ savedWords, onReview, lang = "kk", mode, setM
             </span>
           </div>
           <div aria-hidden={!flipped} className="flip-face flip-back rounded-[24px] bg-night lift flex flex-col items-center justify-center p-6 text-white">
-            <span className="text-xs font-bold uppercase tracking-[0.08em] text-white">{recall ? (kk ? "Ағылшынша" : "English") : (kk ? "Қазақша" : "Kazakh")}</span>
+            <span className="text-xs font-bold text-white">{recall ? (kk ? "Ағылшынша" : "English") : (kk ? "Қазақша" : "Kazakh")}</span>
             <span lang={recall ? "en" : "kk"} className="font-display font-black text-[32px] mt-2 text-center break-words max-w-full">{recall ? currentWord.word : currentWord.translation}</span>
             {example && (
               <span lang="en" className="mt-4 text-[14px] leading-snug text-center italic text-white/90 line-clamp-3">

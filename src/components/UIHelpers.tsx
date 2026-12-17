@@ -126,18 +126,20 @@ export const AchievementBanner = ({ achievement, onDone }: { achievement: { icon
 
   return (
     // Stage 3: above the tab bar (bottom), not over the screen title and the counters at the top.
-    <div role="status" className="fixed bottom-[calc(env(safe-area-inset-bottom)+96px)] md:bottom-8 left-1/2 md:left-[calc(50%+128px)] -translate-x-1/2 z-[70] w-[calc(100%-32px)] max-w-[380px] pointer-events-none">
-      {/* Dark brand toast: night with a gold label, the same as the hero blocks. */}
-      <div className="animate-achievement rounded-2xl bg-night text-white shadow-[0_12px_32px_-12px_rgb(30_28_25/0.6)] p-3 flex items-center gap-3 pointer-events-auto">
+    // Stage 4: a compact pill (badge, label, title) so it covers as little of the screen as possible;
+    // it never shows during a lesson (KazakhTalesApp holds the queue until the lesson ends).
+    <div role="status" className="fixed bottom-[calc(env(safe-area-inset-bottom)+84px)] md:bottom-8 left-1/2 md:left-[calc(50%+128px)] -translate-x-1/2 z-[70] max-w-[calc(100%-32px)] pointer-events-none">
+      <div title={kk && achievement.kk ? achievement.kk.desc : achievement.desc} className="animate-achievement rounded-full bg-night text-white shadow-[0_12px_32px_-12px_rgb(var(--shadow-rgb)/0.6)] pl-1.5 pr-1 py-1 flex items-center gap-2.5 pointer-events-auto">
         {achievement.badge
-          ? <Badge glyph={achievement.badge.glyph} color={achievement.badge.color} size={48} className="shrink-0" />
-          : <span className="w-11 h-11 rounded-full bg-sun-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">{achievement.icon}</span>}
-        <div className="min-w-0">
-          <p className="eyebrow !text-sun">{kk ? "Белгі ашылды" : "Badge unlocked"}</p>
-          <p className="font-display text-[15px] font-semibold text-white truncate">{kk && achievement.kk ? achievement.kk.title : achievement.title}</p>
-          <p className="text-[13px] text-white/75 truncate">{kk && achievement.kk ? achievement.kk.desc : achievement.desc}</p>
-        </div>
-        <CloseButton onClick={() => onDoneRef.current()} className="ml-auto !bg-white/10 !text-white hover:!bg-white/20" />
+          ? <Badge glyph={achievement.badge.glyph} color={achievement.badge.color} size={36} className="shrink-0" />
+          : <span className="w-9 h-9 rounded-full bg-sun-soft flex items-center justify-center text-lg shrink-0" aria-hidden="true">{achievement.icon}</span>}
+        <p className="min-w-0 truncate text-[14px] leading-tight">
+          <span className="font-bold text-sun">{kk ? "Белгі ашылды" : "Badge unlocked"}</span>
+          <span className="text-white/50" aria-hidden="true"> · </span>
+          <span className="font-semibold">{kk && achievement.kk ? achievement.kk.title : achievement.title}</span>
+          <span className="sr-only">. {kk && achievement.kk ? achievement.kk.desc : achievement.desc}</span>
+        </p>
+        <CloseButton onClick={() => onDoneRef.current()} className="!w-9 !h-9 !min-w-0 !min-h-0 !bg-white/10 !text-white hover:!bg-white/20" />
       </div>
     </div>
   );

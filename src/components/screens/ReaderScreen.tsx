@@ -137,7 +137,7 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
             >
               <StoryCover id={story.id} className="w-[72px] h-[72px] rounded-2xl shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="eyebrow text-sky-ink !tracking-[0.06em] truncate">{lang === "kk" ? story.sceneLabelKk : displayTitle(story.sceneLabel)}</p>
+                <p className="eyebrow text-sky-ink truncate">{lang === "kk" ? story.sceneLabelKk : displayTitle(story.sceneLabel)}</p>
                 <h2 className="font-display font-extrabold text-[17px] text-ink leading-snug mt-0.5">{displayTitle(story.title)}</h2>
                 <p className="text-sm text-ink-2 line-clamp-1 mt-0.5">{story.storyDesc[lang] || story.storyDesc.en}</p>
               </div>
@@ -390,7 +390,7 @@ export function ReaderScreen({ selectedStory, setSelectedStory, selectedLevel, s
           </button>
           <div className="min-w-0 flex-1">
             <p className="eyebrow truncate">{lang === "kk" ? currentStory.sceneLabelKk : displayTitle(currentStory.sceneLabel)}</p>
-            <h1 tabIndex={-1} className="font-display font-black text-ink text-[22px] leading-tight truncate outline-none">{displayTitle(currentStory.title)}</h1>
+            <h1 tabIndex={-1} className="font-display font-black text-ink text-[22px] leading-tight line-clamp-2 outline-none">{displayTitle(currentStory.title)}</h1>
           </div>
           <span className={`shrink-0 h-9 min-w-11 px-3 rounded-full ${levelColor.bg} ${levelColor.fg} flex items-center justify-center font-display font-black text-[15px]`}>
             {selectedLevel}
