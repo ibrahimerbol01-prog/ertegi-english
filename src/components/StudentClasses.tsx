@@ -167,7 +167,7 @@ export function AssignmentsCard({ lang, userId, progress, onStartRead, onStartQu
                         ? <span className="whitespace-nowrap">· {kk ? "орындалды" : "done"}</span>
                         : <span className="inline-flex items-center gap-1 whitespace-nowrap">· <Clock size={13} aria-hidden /> {dueText(a.due_at, kk)}</span>}
                     </span>
-                    {multi && <span className="block text-[12px] text-ink-2 truncate">{cls}</span>}
+                    {multi && <span className="block text-[13px] text-ink-2 truncate">{cls}</span>}
                     {a.note && !done && <span className="block text-[13px] text-ink-2 mt-0.5 line-clamp-2">«{a.note}»</span>}
                   </span>
                   {!done && <ChevronRight size={20} className="text-ink-3 shrink-0" />}

@@ -82,7 +82,7 @@ export function WordCoach({ savedWords, progress, userId, lang, onLearn, onRewar
       <div className="bg-night text-white p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="eyebrow !text-sun">{kk ? "Жеке сөздік" : "Your word coach"}</p>
-          <span className="chip h-7 text-[12px] border-0 bg-white/15 text-white">
+          <span className="chip h-7 text-[13px] border-0 bg-white/15 text-white">
             <TrendingUp size={14} /> {profile.level}{profile.next ? ` → ${profile.next}` : ""}
           </span>
         </div>

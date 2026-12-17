@@ -187,7 +187,7 @@ function Player({ text, lang, onPlay, id: sceneId }: Props) {
             aria-label={kk ? "Қай жерден тыңдау" : "Position"}
             aria-valuetext={`${clock(time)} / ${clock(duration)}`}
           />
-          <div className="flex justify-between text-[12px] font-semibold text-ink-2 tabular-nums -mt-0.5">
+          <div className="flex justify-between text-[13px] font-semibold text-ink-2 tabular-nums -mt-0.5">
             <span>{browser ? "" : clock(time)}</span>
             <span>
               {status === "loading" ? (kk ? "Дайындалып жатыр…" : "Loading…")

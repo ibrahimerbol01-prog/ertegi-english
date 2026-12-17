@@ -361,7 +361,7 @@ function ClassView({ cls, kk, onBack, onChange }: { cls: ClassRow; kk: boolean; 
       )}
 
       {loadedAt && (
-        <p className="text-[12px] text-ink-2 text-center">
+        <p className="text-[13px] text-ink-2 text-center">
           {kk ? "Жаңартылды" : "Updated"} {loadedAt.toLocaleTimeString(kk ? "kk-KZ" : "en-GB", { hour: "2-digit", minute: "2-digit" })}.{" "}
           {kk ? "Оқушы интернетсіз жұмыс істесе, нәтижесі желіге қосылғанда келеді." : "Work done offline arrives once the learner is back online."}
         </p>
@@ -489,7 +489,7 @@ function ProgressTab({ kk, cls, members, goneCount, assignments, onOpen, onGoTas
                 <th scope="col" className="sticky left-0 z-[1] bg-card px-4 py-3 text-[13px] font-bold text-ink-2">{kk ? "Оқушы" : "Learner"}</th>
                 <th scope="col" className="px-2 py-3 text-[13px] font-bold text-ink-2 whitespace-nowrap">{kk ? "Соңғы рет" : "Last seen"}</th>
                 {shown.map((a) => (
-                  <th key={a.id} scope="col" className="px-2 py-3 text-[12px] font-bold text-ink-2 min-w-[72px]" title={`${storyTitle(a.story_id)} · ${stepLabel(a.step, kk)}`}>
+                  <th key={a.id} scope="col" className="px-2 py-3 text-[13px] font-bold text-ink-2 min-w-[72px]" title={`${storyTitle(a.story_id)} · ${stepLabel(a.step, kk)}`}>
                     <span className="block truncate max-w-[88px]">{storyTitle(a.story_id)}</span>
                     <span className="block text-ink-3 font-semibold">{a.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : a.step}</span>
                   </th>
@@ -515,10 +515,10 @@ function ProgressTab({ kk, cls, members, goneCount, assignments, onOpen, onGoTas
           </table>
         </div>
         {assignments.length > shown.length && (
-          <p className="px-4 py-2 text-[12px] text-ink-2 border-t border-line">{kk ? `Соңғы ${shown.length} тапсырма көрсетілді.` : `Showing the latest ${shown.length} assignments.`}</p>
+          <p className="px-4 py-2 text-[13px] text-ink-2 border-t border-line">{kk ? `Соңғы ${shown.length} тапсырма көрсетілді.` : `Showing the latest ${shown.length} assignments.`}</p>
         )}
       </div>
-      <p className="text-[12px] text-ink-2 flex flex-wrap gap-x-4 gap-y-1">
+      <p className="text-[13px] text-ink-2 flex flex-wrap gap-x-4 gap-y-1">
         <span><b className="text-[#0F6E4B]">80%</b> {kk ? "орындады, ұпайы" : "done, score"}</span>
         <span><b className="text-[#8A5A00]">⏱</b> {kk ? "кеш орындады" : "done late"}</span>
         <span><b className="text-rose-ink">!</b> {kk ? "мерзімі өтті" : "overdue"}</span>
@@ -633,7 +633,7 @@ function TasksTab({ kk, classId, archived, members, assignments, onChanged }: {
                     {a.step === "quiz" ? <Trophy size={18} /> : <BookOpen size={18} />}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="flex items-center gap-1.5 min-w-0"><span className="shrink-0 px-1.5 rounded-md bg-sand-2 text-[12px] font-bold text-ink-2">{a.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : a.step}</span><span className="font-bold text-ink text-[15px] truncate">{storyTitle(a.story_id)}</span></span>
+                    <span className="flex items-center gap-1.5 min-w-0"><span className="shrink-0 px-1.5 rounded-md bg-sand-2 text-[13px] font-bold text-ink-2">{a.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : a.step}</span><span className="font-bold text-ink text-[15px] truncate">{storyTitle(a.story_id)}</span></span>
                     <span className="block text-[13px] text-ink-2">{dueText(a.due_at, kk)} · {kk ? `${doneCount}/${members.length} орындады` : `${doneCount}/${members.length} done`}</span>
                     {a.note && <span className="block text-[13px] text-ink-2 truncate">«{a.note}»</span>}
                   </span>
@@ -857,7 +857,7 @@ function ActivityTab({ kk, cls, report, members, refresh, onOpen }: {
         <button onClick={download} disabled={loading || members.length === 0} className="btn btn-ghost btn-sm">
           <Download size={16} aria-hidden /> {kk ? "CSV жүктеу" : "Download CSV"}
         </button>
-        <p className="basis-full text-[12px] text-ink-2">
+        <p className="basis-full text-[13px] text-ink-2">
           {kk ? "Файлда оқушылардың лақап аты, белсенділігі, прогресі мен ұпайлары бар. Оны тек мектеп ішінде қолдан." : "The file has learners' nicknames, activity, progress and scores. Keep it within your school."}
         </p>
         {saved === "fail" && <p role="alert" className="basis-full text-[14px] font-semibold text-rose-ink">{kk ? "Файл жүктелмеді. Басқа браузерде көр." : "The file didn't download. Try another browser."}</p>}
@@ -903,7 +903,7 @@ function ActivityTab({ kk, cls, report, members, refresh, onOpen }: {
                       </span>
                       <span className="text-right shrink-0">
                         <span className="block font-display font-black text-ink text-[17px] leading-none tabular-nums">{e.active_days}</span>
-                        <span className="block text-[12px] text-ink-2">{kk ? "белсенді күн" : e.active_days === 1 ? "active day" : "active days"}</span>
+                        <span className="block text-[13px] text-ink-2">{kk ? "белсенді күн" : e.active_days === 1 ? "active day" : "active days"}</span>
                       </span>
                       <ChevronRight size={18} className="text-ink-3 shrink-0" aria-hidden />
                     </button>
@@ -967,7 +967,7 @@ function ActivityTab({ kk, cls, report, members, refresh, onOpen }: {
                 </ul>
               )}
             {data.hard_questions.length > 0 && (
-              <p className="text-[12px] text-ink-2 mt-2">{kk ? "Сұрақ мәтіні ертегінің қазіргі нұсқасынан алынды." : "Question text is from the tale as it is now."}</p>
+              <p className="text-[13px] text-ink-2 mt-2">{kk ? "Сұрақ мәтіні ертегінің қазіргі нұсқасынан алынды." : "Question text is from the tale as it is now."}</p>
             )}
           </section>
         </>
@@ -1047,7 +1047,7 @@ function StudentSheet({ kk, classId, member, assignments, onClose, onRemoved }: 
               <div key={l} className="tile p-3 text-center">
                 <Icon size={18} className="mx-auto text-ink-2" aria-hidden />
                 <p className="font-display font-black text-xl text-ink leading-none mt-1">{v}</p>
-                <p className="text-[12px] text-ink-2 mt-1 leading-tight">{l}</p>
+                <p className="text-[13px] text-ink-2 mt-1 leading-tight">{l}</p>
               </div>
             ))}
           </div>
@@ -1058,7 +1058,7 @@ function StudentSheet({ kk, classId, member, assignments, onClose, onRemoved }: 
               <ul className="mt-2 space-y-1.5">
                 {assignments.slice(0, 8).map((a) => (
                   <li key={a.id} className="flex items-center gap-3 text-[14px]">
-                    <span className="flex-1 min-w-0 flex items-center gap-1.5"><span className="shrink-0 px-1.5 rounded-md bg-sand-2 text-[12px] font-bold text-ink-2">{a.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : a.step}</span><span className="truncate text-ink">{storyTitle(a.story_id)}</span></span>
+                    <span className="flex-1 min-w-0 flex items-center gap-1.5"><span className="shrink-0 px-1.5 rounded-md bg-sand-2 text-[13px] font-bold text-ink-2">{a.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : a.step}</span><span className="truncate text-ink">{storyTitle(a.story_id)}</span></span>
                     <CellBadge cell={cellFor(m, a)} kk={kk} />
                   </li>
                 ))}
@@ -1095,7 +1095,7 @@ function StudentSheet({ kk, classId, member, assignments, onClose, onRemoved }: 
                       ))}
                     </ul>
                   )}
-                <p className="text-[12px] text-ink-2 mt-1.5">{kk ? `Қайталауға дайын: ${m.words_due}` : `Due for review: ${m.words_due}`}</p>
+                <p className="text-[13px] text-ink-2 mt-1.5">{kk ? `Қайталауға дайын: ${m.words_due}` : `Due for review: ${m.words_due}`}</p>
               </div>
               <div>
                 <h3 className="font-display font-extrabold text-ink">{kk ? "Соңғы сынақтар" : "Recent quizzes"}</h3>
@@ -1107,8 +1107,8 @@ function StudentSheet({ kk, classId, member, assignments, onClose, onRemoved }: 
                         const pct = Math.round((q.score / q.total) * 100);
                         return (
                           <li key={i} className="flex items-center gap-3 text-[14px]">
-                            <span className="flex-1 min-w-0 flex items-center gap-1.5"><span className="shrink-0 px-1.5 rounded-md bg-sand-2 text-[12px] font-bold text-ink-2">{q.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : q.step}</span><span className="truncate text-ink">{storyTitle(q.story_id)}</span></span>
-                            <span className="text-ink-2 text-[12px]">{shortDate(q.created_at)}</span>
+                            <span className="flex-1 min-w-0 flex items-center gap-1.5"><span className="shrink-0 px-1.5 rounded-md bg-sand-2 text-[13px] font-bold text-ink-2">{q.step === "quiz" ? (kk ? "Сынақ" : "Quiz") : q.step}</span><span className="truncate text-ink">{storyTitle(q.story_id)}</span></span>
+                            <span className="text-ink-2 text-[13px]">{shortDate(q.created_at)}</span>
                             <span className={`font-bold ${pct >= QUIZ_PASS_PERCENT ? "text-[#0F6E4B]" : "text-rose-ink"}`}>{q.score}/{q.total}</span>
                           </li>
                         );
@@ -1220,7 +1220,7 @@ function ThinkingWork({ kk, classId, userId }: { kk: boolean; classId: string; u
   const head = (
     <div>
       <h3 className="font-display font-extrabold text-ink">{kk ? "Ойлау жұмысы" : "Thinking work"}</h3>
-      <p className="text-[12px] text-ink-2">{kk ? "Сыныпқа қосылғаннан кейін жазғандары ғана." : "Only what they wrote after joining the class."}</p>
+      <p className="text-[13px] text-ink-2">{kk ? "Сыныпқа қосылғаннан кейін жазғандары ғана." : "Only what they wrote after joining the class."}</p>
     </div>
   );
 
@@ -1268,14 +1268,14 @@ function ThinkingWork({ kk, classId, userId }: { kk: boolean; classId: string; u
               const dilemma = dilemmaOf(d.week_start);
               return (
                 <li key={d.week_start} className="rounded-2xl bg-sand-2 p-3.5">
-                  <p className="text-[12px] font-bold text-ink-2">{shortDate(`${d.week_start}T12:00:00`)} · {kk ? "Таңдауы" : "Side"}: {sideText(d.side, kk)}</p>
+                  <p className="text-[13px] font-bold text-ink-2">{shortDate(`${d.week_start}T12:00:00`)} · {kk ? "Таңдауы" : "Side"}: {sideText(d.side, kk)}</p>
                   {dilemma && <p className="text-[13px] text-ink-2 mt-0.5 [overflow-wrap:anywhere]">{kk ? dilemma.kk : dilemma.en}</p>}
                   <p className="text-[14px] text-ink mt-1.5 whitespace-pre-line [overflow-wrap:anywhere]">{d.text || "—"}</p>
                   {d.reply_text && (
                     <p className="text-[14px] text-ink mt-1.5 [overflow-wrap:anywhere]"><span className="font-bold text-ink-2">{kk ? "Шоқанға жауабы" : "Reply to Shoqan"}:</span> {d.reply_text}</p>
                   )}
                   {d.words_used.length > 0 && (
-                    <p className="text-[12px] text-ink-2 mt-1.5">{kk ? "Апта сөздері" : "Week words"}: <span lang="en">{d.words_used.join(", ")}</span></p>
+                    <p className="text-[13px] text-ink-2 mt-1.5">{kk ? "Апта сөздері" : "Week words"}: <span lang="en">{d.words_used.join(", ")}</span></p>
                   )}
                 </li>
               );
@@ -1302,7 +1302,7 @@ function ThinkingWork({ kk, classId, userId }: { kk: boolean; classId: string; u
                       const evidence = t.evidence_ids.map((n) => sentences[n]).filter(Boolean);
                       return (
                         <li key={t.revision}>
-                          <p className="text-[12px] font-bold text-ink-2">
+                          <p className="text-[13px] font-bold text-ink-2">
                             {label} · {t.cefr_level} · {shortDate(t.created_at)}
                           </p>
                           <p className="text-[14px] text-ink mt-0.5 [overflow-wrap:anywhere]">
@@ -1363,7 +1363,7 @@ function ThinkingWork({ kk, classId, userId }: { kk: boolean; classId: string; u
                       >
                         <span className="flex-1 min-w-0">
                           <span className="block text-[14px] font-bold text-ink">{kk ? "Басқаларға көрсету" : "Show to others"}</span>
-                          <span className="block text-[12px] text-ink-2">{kk ? "Басқа оқушылар атысыз көреді." : "Other learners see it without the name."}</span>
+                          <span className="block text-[13px] text-ink-2">{kk ? "Басқа оқушылар атысыз көреді." : "Other learners see it without the name."}</span>
                         </span>
                         <span aria-hidden className={`flex w-12 h-7 rounded-full border-2 shrink-0 transition-colors ${r1.approved ? "justify-end bg-jade border-jade" : "bg-sand-3 border-transparent"}`}>
                           <span className="w-6 h-6 rounded-full bg-card shadow" />

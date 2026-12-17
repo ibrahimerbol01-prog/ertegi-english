@@ -178,7 +178,7 @@ function DailyCard({ lang, userId, progress = new Set<string>(), onReward = () =
             </span>
           ))}
         </div>
-        <p className="text-[12px] font-semibold text-ink-3 mt-1.5">{kk ? "Күн сайын жаңа сұрақ" : "A new question every day"}</p>
+        <p className="text-[13px] font-semibold text-ink-3 mt-1.5">{kk ? "Күн сайын жаңа сұрақ" : "A new question every day"}</p>
       </button>
 
       <Sheet open={showDebate} onClose={close} label={kk ? "Апта сөздері" : "Words of the week"}>
@@ -456,7 +456,7 @@ function WordList({ kk, week, seen }: { kk: boolean; week: Week; seen: Map<strin
             <p className="font-bold text-ink text-[15px]">{ww.word} <span className="font-semibold text-ink-2">· {ww.kk}</span></p>
             <p className="text-[13px] text-ink-3">{ww.family}</p>
           </div>
-          <span className="text-[12px] font-semibold text-ink-3 shrink-0">{kk ? `${seen.get(ww.word) ?? 0} ертегіде кездесті` : `met in ${seen.get(ww.word) ?? 0}`}</span>
+          <span className="text-[13px] font-semibold text-ink-3 shrink-0">{kk ? `${seen.get(ww.word) ?? 0} ертегіде кездесті` : `met in ${seen.get(ww.word) ?? 0}`}</span>
         </li>
       ))}
     </ul>

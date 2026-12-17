@@ -8,6 +8,9 @@
    Token names are kept from earlier versions so the code needs no rename; use these
    instead of raw hex. docs/design-system.md has the rules. */
 @theme static {
+  /* Smallest text in the app is 13 px (a11y pass 18.12.2026): text-xs is raised from 12 px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
   --color-sand: #F5F5F1;         /* page background (kiiz felt) */
   --color-sand-2: #EBEAE4;       /* grouped background, tracks, inputs */
   --color-sand-3: #DDDBD3;       /* pressed / disabled */

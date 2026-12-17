@@ -248,7 +248,7 @@ function TrailFlow({ kk, claimQ, level, text, past, draft, onDraft, onSave, onFe
       {step >= 1 && step <= 3 && (
         <ol className="flex gap-1.5 mt-4" aria-label={tr("Қадамдар", "Steps")}>
           {steps.map((s, i) => (
-            <li key={s} className={`flex-1 rounded-full h-7 text-[12px] font-bold flex items-center justify-center ${i + 1 === step ? "bg-[#15805A] text-white" : i + 1 < step ? "bg-jade-soft text-[#0F6E4B]" : "bg-sand-2 text-ink-2"}`} aria-current={i + 1 === step ? "step" : undefined}>
+            <li key={s} className={`flex-1 rounded-full h-7 text-[13px] font-bold flex items-center justify-center ${i + 1 === step ? "bg-[#15805A] text-white" : i + 1 < step ? "bg-jade-soft text-[#0F6E4B]" : "bg-sand-2 text-ink-2"}`} aria-current={i + 1 === step ? "step" : undefined}>
               {i + 1}. {s}
             </li>
           ))}
