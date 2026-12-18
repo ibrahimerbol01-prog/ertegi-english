@@ -1,8 +1,11 @@
 /* Pre-records the tale narration with the same Azure voice the app uses live.
    Writes public/narration/<key>.mp3 and <key>.json ({ words: [{ time, text }] }),
    key = narrationKey(text). Existing files are kept, so a re-run only records
-   texts that are new or changed. Run by .github/workflows/narration.yml:
-     AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=… node scripts/narration-build.mjs [--study]
+   texts that are new or changed. Two ways to record:
+     --via-vercel   (used by .github/workflows/narration.yml) each text goes to
+                    /api/narration-record, which holds the Azure key; the workflow
+                    proves who it is with a GitHub OIDC token, no secrets needed.
+     local          AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=… node scripts/narration-build.mjs
    --study: only the five study tales (all levels). --list: show the texts and stop. */
 import { mkdirSync, existsSync, writeFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -33,11 +36,37 @@ if (process.argv.includes("--list")) {
   for (const [key, text] of texts) console.log(key, existsSync(`${OUT}/${key}.mp3`) ? "ok     " : "missing", text.slice(0, 50));
   process.exit(0);
 }
+const viaVercel = process.argv.includes("--via-vercel");
+const ENDPOINT = process.env.NARRATION_ENDPOINT || "https://ertegi-english.vercel.app/api/narration-record";
 const KEY = (process.env.AZURE_SPEECH_KEY || "").trim();
 const REGION = (process.env.AZURE_SPEECH_REGION || "").trim();
-if (!KEY || !REGION) { console.error("AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are required"); process.exit(1); }
+if (!viaVercel && (!KEY || !REGION)) { console.error("AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are required (or use --via-vercel in GitHub Actions)"); process.exit(1); }
+
+// A fresh GitHub OIDC token per text: they live only a few minutes.
+async function githubToken() {
+  const url = process.env.ACTIONS_ID_TOKEN_REQUEST_URL, bearer = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  if (!url || !bearer) throw new Error("--via-vercel runs only in GitHub Actions with permissions: id-token: write");
+  const res = await fetch(`${url}&audience=ertegi-narration`, { headers: { Authorization: `bearer ${bearer}` } });
+  if (!res.ok) throw new Error(`OIDC token: ${res.status}`);
+  return (await res.json()).value;
+}
+
+async function recordViaVercel(text) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${await githubToken()}` },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (res.ok) { const b = await res.json(); return { audio: Buffer.from(b.mp3, "base64"), words: b.words }; }
+    if (attempt >= 3 || res.status === 401 || res.status === 400) throw new Error(`${ENDPOINT}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    await new Promise((r) => setTimeout(r, 3000 * attempt));
+  }
+}
 
 function record(text) {
+  if (viaVercel) return recordViaVercel(text);
   const config = SDK.SpeechConfig.fromSubscription(KEY, REGION);
   config.speechSynthesisVoiceName = VOICE;
   config.speechSynthesisOutputFormat = SDK.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;

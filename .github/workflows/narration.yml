@@ -1,6 +1,7 @@
 # Records tale narration into public/narration and opens a PR with the files.
-# Needs repository secrets AZURE_SPEECH_KEY and AZURE_SPEECH_REGION (the same
-# values as on Vercel). Run by hand: Actions → Narration → Run workflow.
+# No secrets: each text goes to /api/narration-record on Vercel, which holds the
+# Azure key and checks this workflow's GitHub OIDC token (api/_ghoidc.js).
+# Run by hand: Actions → Narration → Run workflow.
 name: Narration
 on:
   workflow_dispatch:
@@ -12,6 +13,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -21,10 +23,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Record
-        env:
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-        run: node scripts/narration-build.mjs ${{ inputs.study_only && '--study' || '' }}
+        run: node scripts/narration-build.mjs --via-vercel ${{ inputs.study_only && '--study' || '' }}
       - name: Open a PR with the files
         env:
           GH_TOKEN: ${{ github.token }}
