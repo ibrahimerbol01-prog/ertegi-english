@@ -7,13 +7,13 @@ import { useId } from "react";
 type Palette = { top: string; bottom: string; hill: string; front: string };
 
 const P: Record<string, Palette> = {
-  sky: { top: "#6FA3A3", bottom: "#2F6F73", hill: "#3F8285", front: "#255A5E" },
+  sky: { top: "#64AAB4", bottom: "#0D6372", hill: "#2C8592", front: "#0A5664" },
   night: { top: "#3A4F7A", bottom: "#0F1A30", hill: "#223459", front: "#14223D" },
   jade: { top: "#93B89D", bottom: "#2F7A57", hill: "#4F8F6C", front: "#23704F" },
   sun: { top: "#E9C27A", bottom: "#B9862F", hill: "#CB9A45", front: "#A8761C" },
   felt: { top: "#D98A6A", bottom: "#9E3E26", hill: "#B5543A", front: "#8C341F" },
   dusk: { top: "#E2A07E", bottom: "#9E1B32", hill: "#B8453F", front: "#741224" },
-  deep: { top: "#46506A", bottom: "#1A1F2C", hill: "#2E3648", front: "#1E2330" },
+  deep: { top: "#5B4A78", bottom: "#1C1530", hill: "#3A2D55", front: "#251C3B" },
 };
 
 const CREAM = "#FBF3E4";
@@ -161,15 +161,15 @@ function Motif({ id }: { id: string }) {
         <g>
           <path d="M70 8l2.6 7.4L80 18l-7.4 2.6L70 28l-2.6-7.4L60 18l7.4-2.6Z" fill={SUN} />
           <circle cx="70" cy="18" r="13" fill={SUN} opacity=".15" />
-          <path d="M-100 54H200V100H-100Z" fill="#2A2733" />
-          <path d="M-100 54H200V58.5H-100Z" fill="#3E4760" />
-          <path d="M-100 68Q40 66 200 69M-100 80Q40 78 200 81" stroke="#343140" strokeWidth="2" fill="none" />
-          <g fill="#38343F">
+          <path d="M-100 54H200V100H-100Z" fill="#2A2238" />
+          <path d="M-100 54H200V58.5H-100Z" fill="#4A3D66" />
+          <path d="M-100 68Q40 66 200 69M-100 80Q40 78 200 81" stroke="#352B45" strokeWidth="2" fill="none" />
+          <g fill="#3A3048">
             <ellipse cx="62" cy="64" rx="3" ry="1.8" /><ellipse cx="84" cy="74" rx="2.4" ry="1.5" /><ellipse cx="8" cy="72" rx="2.2" ry="1.4" /><ellipse cx="70" cy="86" rx="3" ry="1.8" />
           </g>
-          <path d="M16 54C17.5 64 15 76 18 88Q28 93 38 88C41 76 38.5 64 40 54Z" fill="#06070D" />
+          <path d="M16 54C17.5 64 15 76 18 88Q28 93 38 88C41 76 38.5 64 40 54Z" fill="#0A0710" />
           <path d="M23 54H40L34 89Q27 91 21 89Z" fill={CREAM} opacity=".09" />
-          <path d="M40 54C38.5 64 41 76 38 88L36 88.5C38.5 76 36.5 64 37.6 54Z" fill="#4A4558" />
+          <path d="M40 54C38.5 64 41 76 38 88L36 88.5C38.5 76 36.5 64 37.6 54Z" fill="#4D4060" />
           <circle cx="27" cy="76" r="3.2" fill={CREAM} />
           <path d="M23 90c0-7 2-10.5 4-10.5s4 3.5 4 10.5Z" fill={CREAM} />
           <path d="M24.5 81.5l-2.5-6M29.5 81.5l2.5-6" stroke={CREAM} strokeWidth="2" strokeLinecap="round" />
@@ -221,6 +221,10 @@ function Yurt({ x, y, fill, lit = false }: { x: number; y: number; fill: string;
     <g transform={`translate(${x} ${y})`}>
       <path d="M-6 0Q0-7 6 0Z" fill={fill} />
       <path d="M-5.5 0h11v5h-11z" fill={fill} />
+      {/* kerege lattice under a felt band, and the crown ring on the dome */}
+      <path d="M-5 1.4l1.6 3.3M-3.4 1.4L-5 4.7M2.4 1.4l1.6 3.3M4 1.4l-1.6 3.3" stroke="#000" strokeOpacity=".16" strokeWidth=".35" />
+      <path d="M-5.5 .9h11" stroke="#B5462B" strokeOpacity=".7" strokeWidth=".7" />
+      <path d="M-1.4-4.6h2.8" stroke="#000" strokeOpacity=".2" strokeWidth=".5" strokeLinecap="round" />
       {lit ? <path d="M-1.2 1.5h2.4V5h-2.4z" fill={SUN} /> : <path d="M-1.2 1.5h2.4V5h-2.4z" fill="#000" opacity=".25" />}
     </g>
   );

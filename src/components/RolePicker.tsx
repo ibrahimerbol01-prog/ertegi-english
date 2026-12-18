@@ -84,8 +84,8 @@ export function RoleScreen({ initial, onPick, onSignOut }: {
           <button aria-pressed={!kk} onClick={() => setLang("en")}>ENG</button>
         </div>
         <div className="text-center">
-          <span className="mx-auto w-16 h-16 rounded-[20px] bg-ember flex items-center justify-center lift">
-            <Shanyraq className="w-11 h-11 text-white" strokeWidth={4} />
+          <span className="mx-auto w-16 h-16 rounded-[20px] bg-ember bg-linear-to-b from-[#2459B0] to-ember-deep flex items-center justify-center lift">
+            <Shanyraq className="w-11 h-11 text-white" tickClassName="text-sun" strokeWidth={4} />
           </span>
           <h1 className="large-title mt-5">{kk ? "Сен кімсің?" : "Who are you?"}</h1>
           <p id="role-hint" className="text-[15px] text-ink-2 mt-1.5">

@@ -45,13 +45,13 @@ export function seoPlugin(opts: { research: boolean; siteUrl?: string; google?: 
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${site}/" />`,
-    `<meta property="og:image" content="${site}/story-poster.jpg" />`,
-    '<meta property="og:image:width" content="640" />',
-    '<meta property="og:image:height" content="360" />',
+    `<meta property="og:image" content="${site}/og.jpg" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
     meta('twitter:card', 'summary_large_image'),
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
-    `<meta name="twitter:image" content="${site}/story-poster.jpg" />`,
+    `<meta name="twitter:image" content="${site}/og.jpg" />`,
     `<script type="application/ld+json">${jsonLd}</script>`,
   ]
   // A crawler that does not run scripts still finds what the site is.

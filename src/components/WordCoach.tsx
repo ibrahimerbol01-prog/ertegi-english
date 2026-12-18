@@ -79,7 +79,7 @@ export function WordCoach({ savedWords, progress, userId, lang, onLearn, onRewar
   return (
     <section className="card overflow-hidden">
       {/* Level and the road to the next one */}
-      <div className="bg-night text-white p-5">
+      <div className="night-sky text-white p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="eyebrow !text-sun">{kk ? "Жеке сөздік" : "Your word coach"}</p>
           <span className="chip h-7 text-[13px] border-0 bg-white/15 text-white">

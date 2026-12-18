@@ -9,7 +9,7 @@ export function ClassTopWords({ words, kk }: { words: HardWord[]; kk: boolean })
   const top = topTappedWords(words);
   const max = Math.max(MIN_LEARNERS, ...top.map((w) => w.learners));
   return (
-    <section aria-labelledby="class-top-words" className="bg-night text-white rounded-[22px] p-5">
+    <section aria-labelledby="class-top-words" className="night-sky text-white rounded-[22px] p-5">
       <h2 id="class-top-words" className="font-display font-black text-[20px]">{t.classTopWordsTitle}</h2>
       {top.length === 0 ? (
         <p className="mt-3 text-[15px] text-white/85">{t.noDataYet}</p>

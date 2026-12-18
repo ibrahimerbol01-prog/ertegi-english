@@ -33,7 +33,7 @@ describe("PracticeWordsOverview (redesign stage 6)", () => {
   it("night card with the due count and «Қайталауды бастау», which starts the review", () => {
     const onStart = show(2);
     const card = screen.getByRole("region", { name: "Бүгін қайталау" });
-    expect(card.className).toMatch(/bg-night/);
+    expect(card.className).toMatch(/night-sky/);
     expect(within(card).getByText("2")).toBeTruthy();
     fireEvent.click(within(card).getByRole("button", { name: "Қайталауды бастау" }));
     expect(onStart).toHaveBeenCalledOnce();

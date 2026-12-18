@@ -79,10 +79,13 @@
     --press-scale: 0.97;
     --press-ms: 140ms;
     /* Frosted bars: 92 % sand, so ink-2 keeps 4.5:1 even over pure black (82 % gave 3.6:1). */
-    --glass-fill: rgb(245 245 241 / 0.92); /* sand at 92 %, plain rgb() so it never falls back to transparent */
+    --glass-fill: rgb(245 245 241 / 0.97); /* sand at 92 %, plain rgb() so it never falls back to transparent */
     --glass-blur: saturate(160%) blur(16px);
   }
   html, body { background: var(--color-sand); color: var(--color-ink); }
+  /* Stage 6: the page is felt paper, not flat grey. A fine warm grain you feel more than see;
+     cards stay clean white, so reading surfaces carry no texture. */
+  body, .paper-grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   * { -webkit-tap-highlight-color: transparent; }
   ::selection { background: color-mix(in srgb, var(--color-sun) 45%, transparent); }
@@ -201,6 +204,47 @@
 
   /* Apple frosted bar */
   /* Apple frosted bar: only the tab bar, the top bar and small labels on pictures. */
+  /* Stage 6: the night-steppe hero. Navy with a faint sky of stars and the flat-topped mesas of
+     Mangystau along the bottom edge, so the big navy blocks read as a place, not a slab. Text
+     sits on plain navy; stars and mesas stay under 30 % contrast. */
+  .night-sky {
+    background-color: var(--color-night);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='40' viewBox='0 0 320 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V26l14-9h22l8 6 16-10h24l10 8 14-6h18l9 7 18-11h26l10 9 14-5h20l10 7 16-9h22l9 6 16-7h16l14 8v18Z' fill='%23223459' fill-opacity='.75'/%3E%3C/svg%3E"),
+      radial-gradient(1.2px 1.2px at 8% 18%, rgb(255 255 255 / .5), transparent),
+      radial-gradient(1px 1px at 22% 62%, rgb(255 255 255 / .35), transparent),
+      radial-gradient(1.4px 1.4px at 37% 12%, rgb(255 236 190 / .55), transparent),
+      radial-gradient(1px 1px at 55% 40%, rgb(255 255 255 / .3), transparent),
+      radial-gradient(1.2px 1.2px at 71% 16%, rgb(255 255 255 / .45), transparent),
+      radial-gradient(1px 1px at 86% 48%, rgb(255 255 255 / .35), transparent),
+      radial-gradient(1.6px 1.6px at 93% 10%, rgb(255 236 190 / .6), transparent),
+      linear-gradient(165deg, var(--color-night-2) 0%, var(--color-night) 55%);
+    background-repeat: repeat-x, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: bottom left, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    background-size: 320px 40px, auto, auto, auto, auto, auto, auto, auto, auto;
+  }
+  /* A gold felt rhombus before a page or section label: one stitch of kilim, not a pattern. */
+  /* Section titles end on a small gold ram's-horn (qoshqar muyiz), the steppe's own flourish. */
+  .heading-orn::after {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 15px;
+    margin-left: 10px;
+    vertical-align: 0.05em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 36' fill='none' stroke='%23C58A12' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 34 V24 C32 14 39 6 47 6 C55 6 60 11 59 17 C58 23 51 24 49 20 C47.5 17 50 14.5 52.5 16 M32 24 C32 14 25 6 17 6 C9 6 4 11 5 17 C6 23 13 24 15 20 C16.5 17 14 14.5 11.5 16'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .eyebrow-mark::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    vertical-align: 1.5px;
+    border-radius: 1px;
+    background: var(--color-sun);
+    transform: rotate(45deg);
+  }
   .glass {
     background: var(--glass-fill);
     backdrop-filter: var(--glass-blur);

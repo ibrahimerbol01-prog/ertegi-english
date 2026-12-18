@@ -3,7 +3,7 @@ import ShoqanFace from "../ShoqanFace";
 import { Play, Trophy, Check, BookOpen, Lock, ChevronDown } from "lucide-react";
 import { DailyGoalRing } from "../UIHelpers";
 import { displayTitle } from "../../utils/text";
-import { OrnamentBand, Tumar } from "../Ornaments";
+import { OrnamentBand, PathProp, Tumar, type PathPropKind } from "../Ornaments";
 import { LEVEL_DETAILS } from "../../constants";
 import { RESEARCH_MODE } from "../../research/mode";
 import { APP_STORIES as STORIES } from "../../research/stories";
@@ -30,20 +30,24 @@ const SHOQAN_TIPS = [
 
 /* --- 2. HOME SCREEN: greeting, daily goal, and the caravan path --- */
 const PATH_OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
+// Props beside the road; undefined leaves a gap so the path breathes (Duolingo-style map dressing).
+const PATH_PROPS: (PathPropKind | undefined)[] = ["tulips", undefined, "yurt", "grass", "tree", undefined, "balbal"];
 // Fills are one step deeper than the brand tokens so white text keeps 4.5:1 (same values as .btn).
 // Stage 3: one brand colour for every unit header (night with a gold label), no 3D edge.
 const UNIT_COLORS = [{ bg: "bg-night", edge: "lift" }];
 
 /* One island on the path: a level badge (A1–C1), C2 as "coming soon",
    then the story quiz. Shape mirrors Duolingo's oval nodes. */
-function PathIsland({ label, caption, color, edge, x, onClick, locked, highlight, done, ariaLabel, bubble, children }: {
-  label?: string; caption?: string; bubble?: string; color: string; edge: string; x: number;
+function PathIsland({ label, caption, color, edge, x, onClick, locked, highlight, done, ariaLabel, bubble, prop, children }: {
+  label?: string; caption?: string; bubble?: string; color: string; edge: string; x: number; prop?: PathPropKind;
   onClick?: () => void; locked?: boolean; highlight?: boolean; done?: boolean; ariaLabel: string; children?: React.ReactNode;
 }) {
   const Tag = onClick ? "button" : "div";
   return (
     <div className={`relative flex flex-col items-center ${bubble ? "mt-12" : ""}`} style={{ transform: `translateX(${x}px)` }}>
       {highlight && <span aria-hidden="true" className="absolute top-0 w-[92px] h-[86px] -mt-2 rounded-[50%] border-4 border-sun/40 animate-pulse" />}
+      {/* A steppe prop on the open side of the road (decoration, never a tap target). */}
+      {prop && <PathProp kind={prop} className={`pointer-events-none absolute top-1 w-14 h-14 md:w-[72px] md:h-[72px] md:-top-1 ${x > 0 ? "right-[calc(100%+36px)]" : "left-[calc(100%+36px)]"}`} />}
       {bubble && (
         <span className="absolute bottom-full mb-3 left-1/2 animate-bob whitespace-nowrap px-3 py-1.5 rounded-xl bg-card border-2 border-line font-display font-black text-xs text-ember-ink">
           {bubble}
@@ -121,7 +125,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
   return (
     <div className="space-y-6 animate-pop-in">
       <div className="pt-2">
-        <p className="eyebrow mb-1">{lang === "kk" ? "Бүгін" : "Today"}</p>
+        <p className="eyebrow eyebrow-mark mb-1">{lang === "kk" ? "Бүгін" : "Today"}</p>
         <h1 className="large-title">{lang === "kk" ? "Сәлем" : "Hi"}{firstName ? `, ${firstName}` : ""}!</h1>
         {/* Stage 4: the v2 home drops the daily repeated tagline; the continue card says what to do. */}
         {!v2 && <p className="text-[15px] text-ink-2 mt-2 leading-relaxed">{t.homeSubtitle}</p>}
@@ -131,7 +135,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
 
       {/* Shanyraq 2.0 home: continue, today (goal + due words), then the rest. */}
       {v2 && (
-        <section className="relative overflow-hidden rounded-[26px] bg-night text-white p-5 shadow-[0_18px_40px_-18px_rgb(var(--shadow-rgb)/0.6)]">
+        <section className="relative overflow-hidden rounded-[26px] night-sky text-white p-5 shadow-[0_18px_40px_-18px_rgb(var(--shadow-rgb)/0.6)]">
           <OrnamentBand className="absolute top-3 inset-x-0 h-3 w-full text-white/10" />
           <StoryCover id={featured.id} className="absolute top-5 right-5 w-20 h-20 rounded-[18px] rotate-3" />
           <p className="eyebrow !text-sun pr-24">{progress.size > 0 ? (lang === "kk" ? "Жалғастыру" : "Continue") : t.startReading}</p>
@@ -192,7 +196,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       {!v2 && progress.size > 0 && (
       <button
         onClick={() => (current?.step === "quiz" ? onStartQuiz(featured.id) : onStartRead(featured.id, featuredLevel?.id))}
-        className="group relative w-full text-left rounded-[28px] overflow-hidden bg-night lift active:scale-[0.99] transition-transform"
+        className="group relative w-full text-left rounded-[28px] overflow-hidden night-sky lift active:scale-[0.99] transition-transform"
       >
         <StoryCover id={featured.id} className="absolute top-4 right-4 w-24 h-24 rounded-[20px] rotate-3" />
         <OrnamentBand className="absolute top-3 inset-x-0 h-3 w-full text-white/15" />
@@ -212,8 +216,9 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       {/* R4: the research build keeps the core loop only. */}
       {!RESEARCH_MODE && (
         <details className="group card p-0 overflow-hidden">
-          <summary className="list-none cursor-pointer min-h-[56px] px-5 py-3 flex items-center justify-between gap-3 font-display font-extrabold text-[17px] text-ink">
-            <span>
+          <summary className="list-none cursor-pointer min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 font-display font-extrabold text-[17px] text-ink">
+            <span aria-hidden="true" className="w-11 h-11 rounded-full overflow-hidden ring-2 ring-sun ring-offset-2 ring-offset-card shrink-0"><ShoqanFace label="" /></span>
+            <span className="flex-1 min-w-0">
               {lang === "kk" ? "Тағы" : "More"}
               <span className="block font-body font-normal text-[14px] text-ink-2">{lang === "kk" ? "Шоқанның кеңесі, апта сөздері, мақалдар" : "Shoqan's tip, words of the week, proverbs"}</span>
             </span>
@@ -245,7 +250,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
       )}
 
       {v2 && (
-        <h2 className="font-display font-black text-[24px] text-ink pt-4">{lang === "kk" ? "Ертегілер жолы" : "Your path"}</h2>
+        <h2 className="heading-orn font-display font-black text-[24px] text-ink pt-4">{lang === "kk" ? "Ертегілер жолы" : "Your path"}</h2>
       )}
 
       {/* Caravan path: one unit per story, islands are CEFR levels */}
@@ -264,11 +269,20 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpenUnit(open ? null : story.id)}
-                className={`relative w-full text-left rounded-[20px] ${unit.bg} ${open ? unit.edge : ""} text-white overflow-hidden ${open ? "px-5 py-4" : "px-4 py-3"}`}
+                className={`relative w-full text-left rounded-[20px] ${unit.bg} ${open ? unit.edge : ""} text-white overflow-hidden ${open ? "px-5 pt-[96px] pb-4" : "pl-[68px] pr-4 py-3"}`}
               >
+                {/* The tale's own scene: a banner over the open unit, a small cover beside a closed one. */}
+                {open ? (
+                  <span aria-hidden="true" className="absolute inset-0">
+                    <StoryCover id={story.id} wide className="absolute inset-x-0 top-0 w-full h-[150px]" />
+                    <span className="absolute inset-0 bg-linear-to-b from-transparent via-night/55 to-night" />
+                  </span>
+                ) : (
+                  <StoryCover id={story.id} className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-[12px]" />
+                )}
                 {open && <OrnamentBand className="absolute -bottom-0.5 inset-x-0 h-4 w-full text-white/20" />}
-                <span className="eyebrow block !text-sun">{lang === "kk" ? `${si + 1}-бөлім` : `Unit ${si + 1}`}</span>
-                <span className="flex items-center justify-between gap-3">
+                <span className="relative eyebrow block !text-sun">{lang === "kk" ? `${si + 1}-бөлім` : `Unit ${si + 1}`}</span>
+                <span className="relative flex items-center justify-between gap-3">
                   <span className={`font-serif font-bold leading-tight [font-variant-numeric:lining-nums] ${open ? "text-[22px]" : "text-[19px]"}`}>{displayTitle(story.title)}</span>
                   <span className="flex items-center gap-2 shrink-0">
                     <span className="text-sm font-semibold tabular-nums bg-white/15 rounded-full px-3 h-7 flex items-center">{doneCount}/{LEVEL_DETAILS.length + 1}</span>
@@ -289,6 +303,7 @@ export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", s
                     color={`${c.bg} ${c.fg}`}
                     edge={c.island}
                     x={PATH_OFFSETS[li % PATH_OFFSETS.length]}
+                    prop={PATH_PROPS[(si + li) % PATH_PROPS.length]}
                     highlight={isCurrent(lvl.id)}
                     bubble={progress.size === 0 && isCurrent(lvl.id) ? t.startReading : undefined}
                     done={isDone(lvl.id)}
