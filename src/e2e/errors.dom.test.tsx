@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { enterApp } from "./enter";
 
 /* Error states a learner meets without network (docs/error-states.md, findings 1, 3, 4).
    Same setup as flow.dom.test.tsx: a saved session and a fake fetch. Here the fake can
@@ -41,8 +42,8 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear(); setOnl
 const start = async () => {
   const App = (await import("../App")).default;
   render(<App />);
-  // The landing's sign-in button (redesign stage 7); the classic intro said «Бастау».
-  fireEvent.click(await screen.findByRole("button", { name: /^(Бастау|Кіру)$/ }));
+  // With a session the app opens straight away (entry-flow stage), on the welcome screen.
+  await enterApp();
   expect(await screen.findByText(/Сәлем, err!/)).toBeTruthy();
 };
 

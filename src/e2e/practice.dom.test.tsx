@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { enterApp } from "./enter";
 
 /* Redesign stage 6: Practice → Words opens on the overview; «Қайталауды бастау» starts the
    existing flashcard review; ✕ goes back. Same fake Supabase as the other e2e tests, with two
@@ -38,7 +39,7 @@ describe("Practice → Words (redesign stage 6)", () => {
   it("overview first, then the review, and back", async () => {
     const App = (await import("../App")).default;
     render(<App />);
-    fireEvent.click(await screen.findByRole("button", { name: "Кіру" }));
+    await enterApp();
     expect(await screen.findByText(/Сәлем, practice!/)).toBeTruthy();
 
     fireEvent.click(screen.getAllByRole("button", { name: /Жаттығу$/ })[0]); // the due-count badge comes first in the name

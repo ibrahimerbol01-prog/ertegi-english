@@ -68,6 +68,10 @@ import { setSyncUser } from "./utils/learnerSync";
 import { useOnline } from "./utils/useOnline";
 import { BankInNavContext } from "./components/screens/shared";
 import { clearNav, loadNav, saveNav } from "./utils/navState";
+import { clearJoinIntent, markWelcomed, peekJoinIntent, shouldWelcome } from "./utils/entry";
+import { nextPathStep } from "./utils/nextStep";
+import { WelcomeScreen } from "./components/WelcomeScreen";
+import { displayTitle } from "./utils/text";
 import {
   loadProgress, saveProgress, progressKey, loadLocalReviews, saveReview,
   nextReview, lapse, localDay, daysBetween, isDue, MAX_MASTERY, type ProgressStep, type CardDirection
@@ -96,6 +100,13 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
   const setTab = (next: string) => startTransition(() => setTabNow(next));
   // A class link opened before sign-in: offer to join once the app is open.
   const [pendingCode, setPendingCode] = useState<string | null>(peekPendingClass);
+  // «Сыныпқа қосылу» pressed on the landing: the class-code sheet opens as soon as the app does.
+  const [joinIntent, setJoinIntentState] = useState(() => !teacher && peekJoinIntent());
+  // The welcome screen (entry-flow stage): a learner who opens the app on the home screen sees
+  // «Сәлем!» and one big button to the next lesson, at most once every three hours on a device.
+  // Never over a class-code sheet, never after a reload that brings back another screen.
+  const [welcome, setWelcome] = useState(() =>
+    !RESEARCH_MODE && !teacher && (restored?.tab ?? "home") === "home" && !peekPendingClass() && !peekJoinIntent() && shouldWelcome(userId));
   const [selectedLevel, setSelectedLevel] = useState<string | null>(restored?.level ?? null);
   // Set when the quiz was opened from the reader: a short check for that level only.
   const [quizLevel, setQuizLevel] = useState<ProgressStep | null>(null);
@@ -537,6 +548,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => { el.removeEventListener("scroll", onScroll); if (timer) clearTimeout(timer); };
   }, [dataLoaded]);
+  useEffect(() => { if (welcome && dataLoaded) markWelcomed(userId); }, [welcome, dataLoaded, userId]);
   const tabRef = useRef({ tab, story: selectedStory, level: selectedLevel, words: wordsMode, practice: lastPractice });
   tabRef.current = { tab, story: selectedStory, level: selectedLevel, words: wordsMode, practice: lastPractice };
 
@@ -626,7 +638,7 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
       <LevelUpModal show={showLevelUp} rank={levelUpRank} onClose={() => setShowLevelUp(false)} />
       <BataModal storyId={bataStory} lang={lang} onClose={() => setBataStory(null)} />
       <AchievementBanner
-        achievement={lesson ? null : achievementQueue[0] || null}
+        achievement={lesson || welcome ? null : achievementQueue[0] || null}
         onDone={() => setAchievementQueue((prev) => prev.slice(1))}
       />
       {/* The quiz is a focus mode: Shoqan steps aside so he never covers the answer buttons. */}
@@ -635,12 +647,35 @@ export default function KazakhTalesApp({ session, role, onRoleChange }: { sessio
       {!RESEARCH_MODE && <ShoqanChat lowered={lesson} hidden={(tab === "quiz" && quizStarted) || ((teacher || fiveTabs) && (tab !== "read" || !selectedStory))} />}
       <SaveErrorToast show={showSaveError} message={t.saveError} onClose={() => setShowSaveError(false)} />
       <JoinClassSheet
-        open={!!pendingCode && !teacher}
-        onClose={() => { clearPendingClass(); setPendingCode(null); }}
+        open={(!!pendingCode || joinIntent) && !teacher}
+        onClose={() => { clearPendingClass(); setPendingCode(null); clearJoinIntent(); setJoinIntentState(false); }}
         lang={lang}
         defaultName={classNick}
         initialCode={pendingCode ?? ""}
       />
+      {welcome && (() => {
+        const nx = nextPathStep(progress);
+        const step = nx.isQuiz ? t.takeQuiz : nx.level ? `${nx.level.id} · ${lang === "kk" ? nx.level.kkTitle : nx.level.title}` : "";
+        return (
+          <WelcomeScreen
+            name={displayName}
+            lang={lang}
+            isNew={progress.size === 0 && xp === 0}
+            streak={streakDays}
+            storyId={nx.story.id}
+            storyTitle={displayTitle(nx.story.title)}
+            stepLabel={step}
+            t={t}
+            onClose={() => setWelcome(false)}
+            onStart={() => {
+              setWelcome(false);
+              setSelectedStory(nx.story.id);
+              if (nx.isQuiz) { setQuizLevel(null); setQuizStarted(false); setTab("quiz"); }
+              else { setSelectedLevel(nx.level?.id ?? null); setTab("read"); }
+            }}
+          />
+        );
+      })()}
 
       <StaticOrnamentBg />
 

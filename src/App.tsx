@@ -10,6 +10,7 @@ import { RESEARCH_MODE } from "./research/mode";
 import { capturePendingClass, peekPendingClass } from "./utils/classes";
 import { RoleScreen } from "./components/RolePicker";
 import { ACCOUNT_DELETED_EVENT } from "./utils/account";
+import { hasStoredSession, setJoinIntent, type AuthMode } from "./utils/entry";
 import { clearPendingRole, guessRole, peekPendingRole, roleOf, saveRole, switchRole, takePendingRole, type Role } from "./utils/role";
 
 // The app itself (tales, dictionary, all screens) is a separate file: the
@@ -34,6 +35,12 @@ export default function App() {
   // the marketing/hero landing ("BASTAU"), not part of the authenticated
   // product itself, so it doesn't need to know about sessions at all.
   const [introSeen, setIntroSeen] = useState(false);
+  // Entry-flow stage (18.12.2026, "5 why" in docs/entry-flow-2026-12.md): the landing is for
+  // visitors. A learner already signed in on this device goes straight in; the saved sign-in is
+  // read before Supabase answers, so the landing never flashes by. The research build keeps its intro.
+  const [hadSession] = useState(() => !RESEARCH_MODE && hasStoredSession());
+  // Which landing button brought the visitor to the form: "Кіру" opens sign-in, "Бастау" sign-up.
+  const [authMode, setAuthMode] = useState<AuthMode>("signup");
   // Reading the sample tale as a guest: no session, nothing saved (never in the research build).
   const [guest, setGuest] = useState(false);
   // Bumped after a role is saved on this device only, so the app re-reads it.
@@ -144,7 +151,9 @@ export default function App() {
     return <SetPasswordScreen lang={loadLang()} onDone={() => { setRecovering(false); setIntroSeen(true); }} />;
   }
 
-  if (!introSeen && guest && !RESEARCH_MODE) {
+  const skipIntro = !RESEARCH_MODE && (!!session || (loading && hadSession));
+
+  if (!introSeen && !skipIntro && guest && !RESEARCH_MODE) {
     const lang = loadLang();
     return (
       <Suspense fallback={blank}>
@@ -152,16 +161,20 @@ export default function App() {
           t={DICT[lang]}
           lang={lang}
           onBack={() => setGuest(false)}
-          onCreateAccount={() => { setGuest(false); setIntroSeen(true); }}
+          onCreateAccount={() => { setGuest(false); setAuthMode("signup"); setIntroSeen(true); }}
         />
       </Suspense>
     );
   }
 
-  if (!introSeen) {
+  if (!introSeen && !skipIntro) {
     return (
       <IntroScreen
-        onFinish={() => setIntroSeen(true)}
+        onFinish={(mode?: AuthMode) => {
+          setAuthMode(mode ?? "signup");
+          if (mode === "join") setJoinIntent();
+          setIntroSeen(true);
+        }}
         onTry={RESEARCH_MODE || session ? undefined : () => setGuest(true)}
         t={DICT[loadLang()]}
       />
@@ -180,7 +193,10 @@ export default function App() {
 
   if (!session) {
     return (
-      <AuthScreen />
+      <AuthScreen
+        initialMode={RESEARCH_MODE ? undefined : authMode}
+        onBack={RESEARCH_MODE ? undefined : () => setIntroSeen(false)}
+      />
     );
   }
 
