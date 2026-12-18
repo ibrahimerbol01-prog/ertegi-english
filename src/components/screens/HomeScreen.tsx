@@ -16,6 +16,7 @@ import type { ReactNode } from "react";
 import type { Lang } from "../../lang";
 import { LEVEL_COLORS, type UiText } from "./shared";
 import { DAILY_GOAL_XP } from "../../research/params";
+import { nextPathStep } from "../../utils/nextStep";
 
 /* Shoqan's tip of the day on the home path: one per day, same for everyone. */
 const SHOQAN_TIPS = [
@@ -103,10 +104,8 @@ export interface HomeScreenProps {
 
 export function HomeScreen({ onStartRead, onStartQuiz, t, lang, userName = "", sessionXp = 0, dailyGoal = DAILY_GOAL_XP, progress = new Set<string>(), userId, onReward = () => {}, onOpenCards = () => {}, assignments = null, placement = null, mascot = null, dueWords = 0, onOpenReview = () => {} }: HomeScreenProps) {
   // Next step on the path: first level or quiz not yet finished, in order.
-  const steps = STORIES.flatMap((s) => [...LEVEL_DETAILS.map((l) => ({ story: s, step: l.id })), { story: s, step: "quiz" }]);
-  const current = steps.find((x) => !progress.has(`${x.story.id}:${x.step}`)) || null;
-  const featured = current?.story || STORIES[0];
-  const featuredLevel = current && current.step !== "quiz" ? LEVEL_DETAILS.find((l) => l.id === current.step) : null;
+  // The same next step the welcome screen opens (src/utils/nextStep.ts).
+  const { current, story: featured, level: featuredLevel } = nextPathStep(progress);
   const totalPlanned = 10;
   const comingSoon = RESEARCH_MODE ? 0 : totalPlanned - STORIES.length;
 

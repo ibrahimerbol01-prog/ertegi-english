@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { enterApp } from "./enter";
 
 /* Q9: a teacher's lesson, end to end, on a faked Supabase with memory.
    Teacher creates a class and gives «Aldar Köse, A1» → a learner joins with the code →
@@ -111,7 +112,7 @@ async function signIn(as: Who) {
   vi.resetModules();
   const App = (await import("../App")).default;
   render(<App />);
-  fireEvent.click(await screen.findByRole("button", { name: "Кіру" }));
+  await enterApp();
 }
 const button = (re: RegExp) => {
   const b = screen.queryAllByRole("button").find((x) => re.test(x.textContent?.trim() ?? ""));

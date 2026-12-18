@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { enterApp } from "./enter";
 
 /* docs/error-states.md, finding 2: a word saved without network used to live in memory only
    and was gone after a reload. Now it waits on the device and goes up when it can.
@@ -48,8 +49,8 @@ const button = (re: RegExp) => {
 const start = async () => {
   const App = (await import("../App")).default;
   render(<App />);
-  // The landing's way in: «Бастау» before redesign stage 7, «Кіру» after.
-  fireEvent.click(await waitFor(() => button(/^(Бастау|Кіру)$/)));
+  // With a session the app opens straight away (entry-flow stage), on the welcome screen.
+  await enterApp();
   expect(await screen.findByText(/Сәлем, outbox!/)).toBeTruthy();
 };
 // The library: «Оқу» in the 7-tab navigation, «Ертегілер» in the 5-tab one.

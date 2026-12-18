@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QUIZ_LEVEL_UNLOCK_SHARE } from "../research/params";
+import { enterApp } from "./enter";
 
 /* End-to-end path of a learner: sign-in → tale → quiz → wordbank (Q2.3).
    No live account (owner's decision): the session is put where the Supabase
@@ -53,8 +54,9 @@ describe("learner path with a faked Supabase", () => {
     render(<App />);
 
     // Sign-in: the saved session is picked up; the home screen greets the user.
-    // The landing (redesign stage 7): "Кіру" goes on; with a session that is the app itself.
-    fireEvent.click(await screen.findByRole("button", { name: "Кіру" }));
+    // With a session the app opens straight away (entry-flow stage), on the welcome screen.
+    await enterApp();
+    expect(screen.queryByText("Таныс ертегі.")).toBeNull(); // no visitors' landing for a signed-in learner
     expect(await screen.findByText(/Сәлем, e2e!/)).toBeTruthy();
     await waitFor(() => expect(rest("GET", "profiles").length).toBeGreaterThan(0));
     for (const c of calls.filter((c) => c.path.startsWith("/rest/v1/"))) expect(c.auth, c.path).toBe("Bearer e2e-jwt");

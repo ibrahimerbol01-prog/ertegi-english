@@ -1,4 +1,6 @@
 import { lazy, Suspense, useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import type { AuthMode } from "./utils/entry";
 import { supabase } from "./lib/supabase";
 import { Shanyraq, SteppeBackground, KilimStrip } from "./components/Ornaments";
 import { loadLang, saveLang, type Lang } from "./lang";
@@ -10,8 +12,11 @@ import { orChunkError } from "./utils/lazyChunk";
 // The policy text is its own chunk: it loads when someone opens it.
 const PrivacyPolicySheet = lazy(() => orChunkError(import("./components/PrivacyPolicy").then((m) => m.PrivacyPolicySheet)));
 
-export default function AuthScreen() {
-  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signup");
+/* initialMode: which landing button brought the visitor here (entry-flow stage, 18.12.2026).
+   "Кіру" opens sign-in: before, it opened «Аккаунт аш» and a returning learner had to find the
+   switch under the fold. "join" is sign-up as a learner; the class-code sheet opens after. */
+export default function AuthScreen({ initialMode, onBack }: { initialMode?: AuthMode; onBack?: () => void } = {}) {
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">(initialMode === "signin" ? "signin" : "signup");
   const [resetSent, setResetSent] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +26,7 @@ export default function AuthScreen() {
   const [confirmSent, setConfirmSent] = useState(false);
   const [agreed, setAgreed] = useState(false);
   // A class link means a learner; otherwise the person picks.
-  const [role, setRole] = useState<Role | null>(() => (peekPendingClass() ? "student" : null));
+  const [role, setRole] = useState<Role | null>(() => (peekPendingClass() || initialMode === "join" ? "student" : null));
   const [showPolicy, setShowPolicy] = useState(false);
   const [lang, setLangState] = useState<Lang>(loadLang);
   const kk = lang === "kk";
@@ -124,6 +129,11 @@ export default function AuthScreen() {
       {showPolicy && <Suspense fallback={null}><PrivacyPolicySheet lang={lang} onClose={() => setShowPolicy(false)} /></Suspense>}
       <div className="relative z-10 w-full max-w-[400px] card overflow-hidden px-6 pt-10 pb-7 space-y-5">
         <KilimStrip className="absolute top-0 inset-x-0 h-2 w-full" />
+        {onBack && (
+          <button type="button" onClick={onBack} aria-label={tr("Артқа", "Back")} className="absolute top-4 left-3 w-11 h-11 rounded-full flex items-center justify-center text-ink-2 hover:text-ink hover:bg-sand-2">
+            <ArrowLeft size={22} strokeWidth={2.5} aria-hidden="true" />
+          </button>
+        )}
         <div className="absolute top-4 right-4 segmented w-[104px]" role="group" aria-label={tr("Тіл", "Language")}>
           <button aria-pressed={kk} onClick={() => setLang("kk")}>ҚАЗ</button>
           <button aria-pressed={!kk} onClick={() => setLang("en")}>ENG</button>
@@ -135,6 +145,22 @@ export default function AuthScreen() {
           <h1 className="large-title mt-5">{forgot ? tr("Құпиясөзді қалпына келтіру", "Reset your password") : mode === "signin" ? tr("Қайта қош келдің", "Welcome back") : tr("Аккаунт аш", "Create your account")}</h1>
           <p className="text-[15px] text-ink-2 mt-1.5">{tr("Ertegi English · қазақ ертегілері арқылы ағылшын тілі", "Ertegi English · Kazakh tales, English fluency")}</p>
         </div>
+
+        {/* Sign-in and sign-up side by side at the top, so nobody has to scroll to find the other one. */}
+        {initialMode && !confirmSent && !forgot && (
+          <div className="segmented w-full [&>button]:text-[15px]" role="group" aria-label={tr("Кіру немесе тіркелу", "Sign in or sign up")}>
+            <button type="button" aria-pressed={mode === "signin"} onClick={() => { setError(null); setMode("signin"); }}>{tr("Кіру", "Sign in")}</button>
+            <button type="button" aria-pressed={mode === "signup"} onClick={() => { setError(null); setMode("signup"); }}>{tr("Тіркелу", "Sign up")}</button>
+          </div>
+        )}
+
+        {initialMode === "join" && !confirmSent && !forgot && (
+          <p className="text-[15px] text-ink-2 leading-relaxed bg-sky-soft rounded-xl px-3.5 py-2.5">
+            {mode === "signup"
+              ? tr("Алдымен аккаунт аш. Кіргеннен кейін мұғалім берген сынып кодын енгізесің.", "First create your account. Right after, you enter the class code from your teacher.")
+              : tr("Кіргеннен кейін мұғалім берген сынып кодын енгізесің.", "Right after you sign in, you enter the class code from your teacher.")}
+          </p>
+        )}
 
         {!confirmSent && !forgot && mode === "signup" && (
           <RolePicker value={role} onChange={(r) => { setRole(r); if (error === roleMissing) setError(null); }} kk={kk} />
@@ -292,7 +318,7 @@ export default function AuthScreen() {
           </form>
         )}
 
-        {!confirmSent && !forgot && (
+        {!initialMode && !confirmSent && !forgot && (
           <p className="text-center text-[15px] text-ink-2">
             {mode === "signin" ? tr("Аккаунтың жоқ па?", "No account yet?") : tr("Аккаунтың бар ма?", "Already have an account?")}{" "}
             <button

@@ -36,7 +36,9 @@ describe("landing", () => {
     expect(screen.getByText("Біз үшін — кішкентай қадам, Қазақстан үшін — үлкен мүмкіндік")).toBeTruthy();
     expect(screen.getByText("Жаңа тіл.")).toBeTruthy();
     expect(screen.getByRole("button", { name: /Тіркелусіз оқып көру/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Сынып коды бар ма? Қосылу" })).toBeTruthy();
+    // Entry-flow stage: one big «Бастау» (twice: hero and the end of the page), sign-in and class lines.
+    expect(screen.getAllByRole("button", { name: "Бастау" }).length).toBe(2);
+    expect(screen.getByRole("button", { name: "Сыныпқа қосылу" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Нәтижені уәде етпейміз. Өлшейміз." })).toBeTruthy();
 
     // The meaning comes from the reader's glossary, not from text written for the landing.
@@ -44,6 +46,28 @@ describe("landing", () => {
     const live = document.querySelector("[aria-live=polite]")!;
     expect(live.textContent).toContain(WORD_TRANSLATIONS.clever);
     expect(screen.getByRole("button", { name: "clever" }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("each way in opens the right form: Кіру → sign-in, Бастау → sign-up, a class code → learner sign-up", async () => {
+    await start();
+    fireEvent.click(screen.getAllByRole("button", { name: "Кіру" })[0]);
+    expect(await screen.findByRole("heading", { name: "Қайта қош келдің" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Кіру", pressed: true })).toBeTruthy();
+    // The other form is one tap away at the top, and «Артқа» goes back to the landing.
+    fireEvent.click(screen.getByRole("button", { name: "Тіркелу" }));
+    expect(await screen.findByRole("heading", { name: "Аккаунт аш" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Артқа" }));
+
+    await screen.findByRole("heading", { level: 1, name: /Таныс ертегі\./ });
+    fireEvent.click(screen.getAllByRole("button", { name: "Бастау" })[0]);
+    expect(await screen.findByRole("heading", { name: "Аккаунт аш" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Артқа" }));
+
+    await screen.findByRole("heading", { level: 1, name: /Таныс ертегі\./ });
+    fireEvent.click(screen.getByRole("button", { name: "Сыныпқа қосылу" }));
+    expect(await screen.findByText(/сынып кодын енгізесің/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Оқушымын/, pressed: true })).toBeTruthy();
+    expect(localStorage.getItem("ertegi_join_intent")).toBe("1");
   });
 
   it("guest reading: the A1 tale, a sign-up offer on save, and no database calls", async () => {

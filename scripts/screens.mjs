@@ -65,8 +65,10 @@ const answer = (route) => {
 const signIn = async (pg) => {
   await pg.evaluate(([k, v]) => localStorage.setItem(k, v), [AUTH_KEY, JSON.stringify(session())]);
   await pg.reload();
-  await pg.getByRole("button", { name: "Кіру" }).first().click();
+  // A stored session skips the landing. The welcome screen may open once: close it.
   await pg.getByText(/Сәлем/).first().waitFor({ timeout: 20000 });
+  const home = pg.getByRole("button", { name: "Басты бетке" });
+  if (await home.count()) await home.first().click();
   await calm(pg);
 };
 // Close a sheet that opens on its own (the week's words) so it doesn't cover the screen.

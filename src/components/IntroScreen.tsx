@@ -5,6 +5,7 @@ import { lazy, Suspense, useState } from "react";
 import { DICT } from "../dict";
 import { StoryCover } from "./StoryCover";
 import { RESEARCH_MODE } from "../research/mode";
+import type { AuthMode } from "../utils/entry";
 
 const PrivacyPolicySheet = lazy(() => import("./PrivacyPolicy").then((m) => ({ default: m.PrivacyPolicySheet })));
 const DICT_EN = DICT.en;
@@ -69,7 +70,7 @@ function ClassicIntro({ onFinish, t }: { onFinish: () => void; t: (typeof DICT)[
 /* --- Landing (redesign stage 7, "Шаңырақ 2.0"): night hero with the main action, a live
    "tap a word" sample from the real glossary, three steps, teachers, an honest note, footer.
    Two columns from 1024 px. The research build keeps ClassicIntro: no guest mode there. --- */
-function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => void; t: (typeof DICT)["kk"] }) {
+function Landing({ onFinish, onTry, t }: { onFinish: (mode?: AuthMode) => void; onTry?: () => void; t: (typeof DICT)["kk"] }) {
   const [showPolicy, setShowPolicy] = useState(false);
   const steps = [
     { n: 1, title: t.step1Title, text: t.step1Text },
@@ -89,7 +90,7 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
                 </span>
                 <span className="font-display font-black text-[17px] tracking-[0.02em] leading-none">ERTEGI ENGLISH</span>
               </span>
-              <button type="button" onClick={onFinish} className="btn btn-sm btn-night border-2 border-white/30">
+              <button type="button" onClick={() => onFinish("signin")} className="btn btn-sm btn-night border-2 border-white/30">
                 {t.signIn}
               </button>
             </div>
@@ -101,15 +102,27 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
                   <span className="text-sun">{t.landingTitle2}</span>
                 </h1>
                 <p className="mt-4 text-[17px] leading-relaxed text-white/85 max-w-[460px]">{t.landingSub}</p>
+                {/* Entry-flow stage (18.12.2026): one big «Бастау» for a newcomer, "try" beside it,
+                    then one line each for a learner with an account and one with a class code. */}
                 <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3 [&>button]:whitespace-nowrap">
+                  <button type="button" onClick={() => onFinish("signup")} className="btn btn-ember min-h-[60px] px-8 text-[18px] shadow-[0_10px_28px_-10px_rgb(237_176_53/0.55)] ring-2 ring-sun/70">
+                    {t.startFree} <ArrowRight size={20} strokeWidth={3} aria-hidden="true" />
+                  </button>
                   {onTry && (
-                    <button type="button" onClick={onTry} className="btn btn-ember min-h-[56px] px-6">
-                      {t.tryWithoutSignup} <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+                    <button type="button" onClick={onTry} className="btn btn-night border-2 border-white/30 min-h-[60px] px-6">
+                      <BookOpen size={18} strokeWidth={2.5} aria-hidden="true" /> {t.tryWithoutSignup}
                     </button>
                   )}
-                  <button type="button" onClick={onFinish} className="btn btn-night border-2 border-white/30 min-h-[56px] px-6">
-                    {t.haveClassCode}
-                  </button>
+                </div>
+                <div className="mt-4 flex flex-col gap-0.5 text-[15px] text-white/80">
+                  <p className="flex flex-wrap items-center gap-x-1">
+                    {t.haveAccountQ}
+                    <button type="button" onClick={() => onFinish("signin")} className="font-bold text-sun underline underline-offset-4 min-h-[44px] px-1">{t.signIn}</button>
+                  </p>
+                  <p className="flex flex-wrap items-center gap-x-1">
+                    {t.classCodeQ}
+                    <button type="button" onClick={() => onFinish("join")} className="font-bold text-sun underline underline-offset-4 min-h-[44px] px-1">{t.joinAction}</button>
+                  </p>
                 </div>
               </div>
               <Suspense fallback={<div className="mx-auto w-full max-w-[340px] min-h-[560px] rounded-[44px] bg-white/5" />}>
@@ -186,6 +199,23 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
               ))}
             </dl>
           </section>
+
+          {/* The page ends on the action, not on a fact: one more «Бастау» after the proof. */}
+          <section aria-labelledby="cta" className="text-center bg-card rounded-[28px] px-6 py-10 shadow-[var(--elev-1)] relative overflow-hidden">
+            <KilimStrip className="absolute top-0 inset-x-0 h-2 w-full" />
+            <span className="mx-auto w-16 h-16 rounded-[20px] bg-ember bg-linear-to-b from-[#2459B0] to-ember-deep flex items-center justify-center lift" aria-hidden="true">
+              <Shanyraq className="w-11 h-11 text-white" tickClassName="text-sun" strokeWidth={4} />
+            </span>
+            <h2 id="cta" className="mt-5 font-display font-black text-[28px] md:text-[34px] text-ink leading-tight">{t.ctaTitle}</h2>
+            <p className="mt-2 text-[16px] text-ink-2">{t.ctaText}</p>
+            <button type="button" onClick={() => onFinish("signup")} className="btn btn-ember mt-6 min-h-[60px] px-10 text-[18px] mx-auto">
+              {t.startFree} <ArrowRight size={20} strokeWidth={3} aria-hidden="true" />
+            </button>
+            <p className="mt-3 text-[15px] text-ink-2">
+              {t.haveAccountQ}{" "}
+              <button type="button" onClick={() => onFinish("signin")} className="font-bold text-sky-ink underline underline-offset-4 min-h-[44px] px-1">{t.signIn}</button>
+            </p>
+          </section>
         </div>
       </main>
 
@@ -207,6 +237,6 @@ function Landing({ onFinish, onTry, t }: { onFinish: () => void; onTry?: () => v
   );
 }
 
-export function IntroScreen(props: { onFinish: () => void; onTry?: () => void; t: (typeof DICT)["kk"] }) {
-  return RESEARCH_MODE ? <ClassicIntro onFinish={props.onFinish} t={props.t} /> : <Landing {...props} />;
+export function IntroScreen(props: { onFinish: (mode?: AuthMode) => void; onTry?: () => void; t: (typeof DICT)["kk"] }) {
+  return RESEARCH_MODE ? <ClassicIntro onFinish={() => props.onFinish()} t={props.t} /> : <Landing {...props} />;
 }
